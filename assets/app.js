@@ -357,6 +357,23 @@
   }
 
   /* ---------- pages ---------- */
+  /* "Per-book participation, free" reassurance: short badges + a longer block. */
+  function perksHTML(club) {
+    const list = (club.perks || []).filter(Boolean);
+    return list.length ? `<ul class="perks" aria-label="Kulüp hakkında">${list.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+  }
+
+  function commitmentHTML(club, id) {
+    const c = club.commitment;
+    if (!c || !c.title) return '';
+    const points = (c.points || []).filter(Boolean);
+    return `<div class="commit" role="region" aria-labelledby="${id}">
+        <h2 id="${id}">${esc(c.title)}</h2>
+        ${c.text ? `<p>${esc(c.text)}</p>` : ''}
+        ${points.length ? `<ul class="commit-points">${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+  }
+
   function pageHome(d) {
     const { club, books } = d;
     const current = books.find((b) => b.status === 'current');
@@ -392,11 +409,13 @@
         <h1>${esc(club.name)}</h1>
         <p class="slogan">${esc(club.tagline || '')}</p>
         <p class="lede">${esc(club.about || '')}</p>
+        ${perksHTML(club)}
         ${join && club.joinQuestion ? `<p class="ask">${esc(club.joinQuestion)}</p>` : ''}
         <div class="btn-row">${join}<a class="btn btn-lg" href="start.html">Nasıl işliyoruz?</a></div>
         ${join && club.joinNote ? `<p class="join-note">${esc(club.joinNote)} <a href="start.html#katilim">Adımları görün →</a></p>` : ''}
         <ul class="stats">${stats}</ul>
       </div></section>
+      ${commitmentHTML(club, 'taahhut') ? `<section class="wrap commit-wrap">${commitmentHTML(club, 'taahhut')}</section>` : ''}
       <section class="wrap grid-2" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
       ${(club.highlights || []).length ? `<section class="wrap" aria-labelledby="neler"><h2 id="neler">Kulüpte neler var?</h2>
         <div class="tiles">${club.highlights.map((h) => `<div class="tile"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div></section>` : ''}
@@ -500,6 +519,7 @@
       <h1>Buradan başlayın</h1>
       <p class="lede">${esc(club.about || '')}</p>
       ${club.audience ? `<p>${esc(club.audience)}</p>` : ''}
+      ${commitmentHTML(club, 'taahhut')}
       ${joinSteps(club)}
 
       <h2>Nasıl işliyor?</h2>

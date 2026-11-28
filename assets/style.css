@@ -249,3 +249,15 @@ input[type="checkbox"] { accent-color: var(--plum); width: 1.15rem; height: 1.15
 .meet-note { margin: .5rem 0 0; padding: .55rem .8rem; background: rgba(247, 172, 207, .3); border-left: 4px solid var(--plum); border-radius: 0 10px 10px 0; font-size: .95rem; }
 .steps li > .btn-row { grid-column: 2; margin-top: .5rem; }
 .steps li > span:not(:only-child) { grid-row: auto; }
+
+/* ───────────── Per-book participation / free ───────────── */
+.perks { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.perks li { background: var(--plum); color: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: .15rem 1rem; font: 700 1rem var(--display); }
+.commit { background: var(--paper); border: 2.5px solid var(--plum); border-radius: var(--radius); padding: 1.25rem 1.4rem; box-shadow: 6px 6px 0 var(--pink); }
+.commit h2 { margin: 0 0 .5rem -.25em; }
+.commit > p { margin: 0 0 .75rem; }
+.commit-points { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.commit-points li { position: relative; padding-left: 1.9rem; }
+.commit-points li::before { content: ""; position: absolute; left: .1rem; top: .35em; width: 1em; height: 1em; background: var(--red); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.commit-wrap { margin-top: 2rem; }
+.narrow .commit { margin: 1.5rem 0; }
