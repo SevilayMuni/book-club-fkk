@@ -1,0 +1,81 @@
+[
+  {
+    "status": "current",
+    "title": "Karanlığın Yüreği",
+    "author": "Joseph Conrad",
+    "cover": "assets/img/covers/karanligin-yuregi.webp",
+    "isbn": "",
+    "pages": "",
+    "month": "",
+    "blurb": "Bir denizcinin Afrika'da bir nehrin yukarısına yaptığı yolculuğu anlatan kısa roman; sömürgeciliği ve insanın ahlaki sınırlarını sorgular.",
+    "link": "",
+    "questions": [],
+    "kunye": [
+      [
+        "Özgün adı",
+        "Heart of Darkness (İngilizce)"
+      ],
+      [
+        "Yazar",
+        "Joseph Conrad (1857–1924)"
+      ],
+      [
+        "Tür",
+        "Kısa roman (novella), üç bölüm"
+      ],
+      [
+        "İlk yayın",
+        "1899, Blackwood's Magazine'de tefrika"
+      ],
+      [
+        "Kitap olarak",
+        "1902, iki başka anlatıyla aynı ciltte"
+      ]
+    ],
+    "materials": [
+      {
+        "title": "Tanıtıcı kitap kartı (1/2)",
+        "image": "assets/img/karanligin-yuregi-kart-1.webp",
+        "alt": "Karanlığın Yüreği tanıtıcı kitap kartı, 1. sayfa: künye, yazar ve tarihsel bağlam (Kongo yolculuğu, Kongo Özgür Devleti)."
+      },
+      {
+        "title": "Tanıtıcı kitap kartı (2/2)",
+        "image": "assets/img/karanligin-yuregi-kart-2.webp",
+        "alt": "Karanlığın Yüreği tanıtıcı kitap kartı, 2. sayfa: hikâyeye giriş, yolculuğun durakları ve kişiler tablosu."
+      }
+    ]
+  },
+  {
+    "status": "past",
+    "title": "Küçük Şeylerin Tanrısı",
+    "author": "Arundhati Roy",
+    "cover": "assets/img/covers/kucuk-seylerin-tanrisi.webp",
+    "isbn": "",
+    "pages": "",
+    "month": "",
+    "blurb": "Hindistan'ın Kerala eyaletinde, ikiz kardeşler Estha ve Rahel'in çocukluğu etrafında şekillenen; aile, kast ve toplumsal sınırları anlatan bir roman.",
+    "link": "",
+    "questions": [],
+    "kunye": [
+      [
+        "Özgün adı",
+        "The God of Small Things (İngilizce)"
+      ],
+      [
+        "Yazar",
+        "Arundhati Roy"
+      ],
+      [
+        "İlk yayın",
+        "1997"
+      ]
+    ],
+    "materials": [
+      {
+        "title": "Karakter şeması",
+        "image": "assets/img/kucuk-seylerin-tanrisi-karakterler.webp",
+        "alt": "Küçük Şeylerin Tanrısı karakter şeması: Ipe ailesi, ikizler Estha ve Rahel, Paravan kastından Velutha ve aile dışı kişiler arasındaki evlilik, boşanma, ebeveyn–çocuk, kardeşlik ve dostluk ilişkileri."
+      }
+    ]
+  }
+]
