@@ -416,7 +416,7 @@
             <p class="byline">${esc(feature.author)}</p>
             ${current && feature.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(feature.finishBy)}</p>` : ''}
             <p class="muted">${esc(feature.blurb || '')}</p>
-            <p><a href="books.html#${esc(bookId(feature))}">Tanıtıcı kitap kartı ve ayrıntılar →</a></p>
+            <p><a href="books.html#${esc(bookId(feature))}">Kitap kartı, tartışma soruları ve okuma günlüğü →</a></p>
           </div>
         </article>`
       : `<article class="card"><p class="label">Şu an okuyoruz</p><h3>Yakında duyurulacak</h3><p class="muted">Sıradaki kitap için Duyurular sayfasına göz atın.</p></article>`;
@@ -475,6 +475,192 @@
     });
   }
 
+  /* ---------- reading journal: plan, score and notes, kept only in this browser ---------- */
+  const JOURNAL_KEY = 'fkk-okuma-gunlugu-v1';
+  const JOURNAL_FIELDS = ['points', 'comments', 'questions'];
+  const JOURNAL_MAX = 20000;
+  const BOOK_KEY = /^kitap-[a-z0-9-]{1,120}$/;
+  let journalMemory = {};
+  let journalOK = true;
+  const journalTimers = new Map();
+
+  function journalLoad() {
+    try {
+      const raw = localStorage.getItem(JOURNAL_KEY);
+      const data = raw ? JSON.parse(raw) : {};
+      journalOK = true;
+      journalMemory = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    } catch { journalOK = false; }
+    return journalMemory;
+  }
+
+  function journalSave(data) {
+    journalMemory = data;
+    try { localStorage.setItem(JOURNAL_KEY, JSON.stringify(data)); journalOK = true; } catch { journalOK = false; }
+    return journalOK;
+  }
+
+  function cleanEntry(e) {
+    const out = { done: {}, score: '', points: '', comments: '', questions: '' };
+    if (!e || typeof e !== 'object') return out;
+    if (e.done && typeof e.done === 'object') {
+      Object.keys(e.done).forEach((k) => { if (/^\d{1,3}$/.test(k) && e.done[k] === true) out.done[k] = true; });
+    }
+    const sc = Number(e.score);
+    if (e.score !== '' && e.score != null && isFinite(sc) && sc >= 1 && sc <= 10) out.score = Math.round(sc * 10) / 10;
+    JOURNAL_FIELDS.forEach((f) => { if (typeof e[f] === 'string') out[f] = e[f].slice(0, JOURNAL_MAX); });
+    return out;
+  }
+
+  const entryEmpty = (e) => !Object.keys(e.done).length && e.score === '' && !JOURNAL_FIELDS.some((f) => e[f].trim());
+
+  function journalHTML(b) {
+    const plan = (b.readingPlan || []).filter((p) => p && p.label);
+    const planHTML = plan.length
+      ? `<fieldset class="j-plan"><legend>Okuma planım <span class="badge" data-j-progress></span></legend>
+          <ul class="j-list">${plan.map((p, i) => `<li><label class="check"><input type="checkbox" data-j-plan="${i}"> <span>${esc(p.label)}${p.by ? ` <span class="muted">(${fmtDate(p.by)} tarihine kadar)</span>` : ''}</span></label></li>`).join('')}</ul></fieldset>`
+      : '<label class="check"><input type="checkbox" data-j-plan="0"> <span>Kitabı bitirdim</span></label>';
+    return `<details class="journal" data-journal="${esc(bookId(b))}" data-title="${esc(b.title)}" data-author="${esc(b.author || '')}" data-plan="${plan.length}">
+      <summary>Okuma günlüğüm <span class="muted j-summary"></span></summary>
+      <div class="j-body">
+        <p class="muted">Bu not defteri yalnızca bu cihazdaki tarayıcınızda saklanır. Sitede yayınlanmaz, kimse göremez. Tarayıcı verisi silinirse notlarınız da silinir; bu yüzden ara sıra <strong>Yedek indir</strong> ile saklayın.</p>
+        ${planHTML}
+        <label>Puanım (10 üzerinden) <input type="number" class="j-score" min="1" max="10" step="0.5" inputmode="decimal" data-j-field="score"></label>
+        <label>Konuşmak istediğim noktalar <textarea rows="3" maxlength="${JOURNAL_MAX}" data-j-field="points" placeholder="Buluşmada açmak istediğiniz konular, ilginç bulduğunuz yerler…"></textarea></label>
+        <label>Yorumlarım <textarea rows="3" maxlength="${JOURNAL_MAX}" data-j-field="comments" placeholder="Okurken aklınızdan geçenler, sevdiğiniz ya da sevmediğiniz yerler…"></textarea></label>
+        <label>Aklımdaki sorular <textarea rows="3" maxlength="${JOURNAL_MAX}" data-j-field="questions" placeholder="Merak ettiğiniz, anlamadığınız, gruba sormak istediğiniz şeyler…"></textarea></label>
+        <p class="j-status muted" role="status" aria-live="polite"></p>
+        <div class="btn-row">
+          <button class="btn btn-small" type="button" data-j-act="copy">Notlarımı kopyala</button>
+          <button class="btn btn-small" type="button" data-j-act="backup">Yedek indir</button>
+          <button class="btn btn-small" type="button" data-j-act="restore">Yedekten yükle</button>
+          <input type="file" accept=".json,application/json" hidden data-j-file>
+        </div>
+      </div></details>`;
+  }
+
+  function journalRead(box) {
+    const e = { done: {}, score: '', points: '', comments: '', questions: '' };
+    box.querySelectorAll('[data-j-plan]').forEach((cb) => { if (cb.checked) e.done[cb.dataset.jPlan] = true; });
+    box.querySelectorAll('[data-j-field]').forEach((el) => { e[el.dataset.jField] = el.value; });
+    return cleanEntry(e);
+  }
+
+  function journalFill(box, entry) {
+    box.querySelectorAll('[data-j-plan]').forEach((cb) => { cb.checked = !!entry.done[cb.dataset.jPlan]; });
+    box.querySelectorAll('[data-j-field]').forEach((el) => { el.value = String(entry[el.dataset.jField] ?? ''); });
+    journalSummary(box, entry);
+  }
+
+  function journalSummary(box, entry) {
+    const e = entry || journalRead(box);
+    const total = Number(box.dataset.plan) || 0;
+    const done = Object.keys(e.done).length;
+    const bits = [];
+    if (total && done) { bits.push(`${Math.min(done, total)}/${total} bölüm`); } else if (!total && done) { bits.push('bitirdim'); }
+    if (e.score !== '') bits.push(`puanım ${String(e.score).replace('.', ',')}`);
+    if (JOURNAL_FIELDS.some((f) => e[f].trim())) bits.push('notlar var');
+    const sum = box.querySelector('.j-summary');
+    if (sum) sum.textContent = bits.length ? `· ${bits.join(' · ')}` : '· not al, puanla, soru biriktir';
+    const prog = box.querySelector('[data-j-progress]');
+    if (prog) prog.textContent = `${Math.min(done, total)}/${total}`;
+  }
+
+  function journalPersist(box) {
+    clearTimeout(journalTimers.get(box));
+    journalTimers.delete(box);
+    const data = journalLoad();
+    const entry = journalRead(box);
+    if (entryEmpty(entry)) delete data[box.dataset.journal]; else data[box.dataset.journal] = entry;
+    const ok = journalSave(data);
+    journalSummary(box, entry);
+    const st = box.querySelector('.j-status');
+    if (st) {
+      st.textContent = ok
+        ? `Kaydedildi (${new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' }).format(new Date())})`
+        : 'Kaydedilemedi: tarayıcınız not saklamaya izin vermiyor olabilir (gizli sekme gibi). Notlarınızı kopyalayın ya da yedek indirin.';
+    }
+  }
+
+  function journalText(box) {
+    const e = journalRead(box);
+    const lines = [`Okuma günlüğüm: ${box.dataset.title}${box.dataset.author ? ' · ' + box.dataset.author : ''}`];
+    const plan = [...box.querySelectorAll('[data-j-plan]')];
+    if (plan.length) {
+      lines.push('', 'Okuma planım:');
+      plan.forEach((cb) => lines.push(`${cb.checked ? '[x]' : '[ ]'} ${cb.closest('label').textContent.replace(/\s+/g, ' ').trim()}`));
+    }
+    if (e.score !== '') lines.push('', `Puanım: ${String(e.score).replace('.', ',')} / 10`);
+    [['points', 'Konuşmak istediğim noktalar'], ['comments', 'Yorumlarım'], ['questions', 'Aklımdaki sorular']].forEach(([f, label]) => {
+      if (e[f].trim()) lines.push('', `${label}:`, e[f].trim());
+    });
+    return lines.join('\n');
+  }
+
+  function initJournals() {
+    const data = journalLoad();
+    document.querySelectorAll('.journal').forEach((box) => journalFill(box, cleanEntry(data[box.dataset.journal])));
+  }
+
+  function journalRestore(box, file) {
+    const reader = new FileReader();
+    reader.onerror = () => toast('Dosya okunamadı');
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        if (!obj || obj.uygulama !== 'fkk-okuma-gunlugu' || !obj.gunlukler || typeof obj.gunlukler !== 'object') throw new Error('format');
+        const incoming = {};
+        Object.keys(obj.gunlukler).forEach((k) => {
+          if (!BOOK_KEY.test(k)) return;
+          const c = cleanEntry(obj.gunlukler[k]);
+          if (!entryEmpty(c)) incoming[k] = c;
+        });
+        const n = Object.keys(incoming).length;
+        if (!n) { toast('Yedekte kayıtlı günlük bulunamadı'); return; }
+        if (!window.confirm(`Yedekteki ${n} kitabın günlüğü yüklenecek. Bu cihazdaki aynı kitaplara ait notların üzerine yazılır. Devam edilsin mi?`)) return;
+        const data = journalLoad();
+        Object.keys(incoming).forEach((k) => { data[k] = incoming[k]; });
+        journalSave(data);
+        initJournals();
+        toast('Yedek yüklendi');
+      } catch {
+        toast('Bu dosya bir okuma günlüğü yedeği değil');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  document.addEventListener('input', (e) => {
+    const box = e.target.closest && e.target.closest('.journal');
+    if (!box || !e.target.matches('[data-j-field], [data-j-plan]')) return;
+    journalSummary(box);
+    clearTimeout(journalTimers.get(box));
+    journalTimers.set(box, setTimeout(() => journalPersist(box), 400));
+  });
+  document.addEventListener('change', (e) => {
+    const box = e.target.closest && e.target.closest('.journal');
+    if (box && e.target.matches('[data-j-field], [data-j-plan]')) journalPersist(box);
+    if (box && e.target.matches('[data-j-file]')) {
+      const f = e.target.files && e.target.files[0];
+      if (f) journalRestore(box, f);
+      e.target.value = '';
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-j-act]');
+    if (!btn) return;
+    const box = btn.closest('.journal');
+    journalTimers.forEach((_, b) => journalPersist(b));
+    if (btn.dataset.jAct === 'copy') copyText(journalText(box));
+    if (btn.dataset.jAct === 'backup') {
+      const stamp = todayInTz(State.tz);
+      const payload = { uygulama: 'fkk-okuma-gunlugu', surum: 1, tarih: new Date().toISOString(), gunlukler: journalLoad() };
+      downloadFile(`okuma-gunlugum-${stamp}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    }
+    if (btn.dataset.jAct === 'restore') box.querySelector('[data-j-file]').click();
+  });
+  window.addEventListener('pagehide', () => journalTimers.forEach((_, b) => journalPersist(b)));
+
   function bookDetail(b) {
     const link = safeUrl(b.link);
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
@@ -495,7 +681,8 @@
       </div>
       ${sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : ''}
       ${kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
-      ${(b.questions || []).length ? `<details><summary>Tartışma soruları</summary><ol>${b.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
+      ${(b.questions || []).length ? `<details class="questions"><summary>Tartışma soruları</summary><p class="muted">Kitabı okurken ya da bitirince göz atın. Aklınıza gelenleri aşağıdaki okuma günlüğüne yazabilirsiniz.</p><ol>${b.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
+      ${journalHTML(b)}
       ${materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
           <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
           <figcaption>${esc(m.title || '')} <span class="muted">(büyütmek için tıklayın)</span></figcaption></figure>`).join('')}</div>` : ''}
@@ -520,12 +707,13 @@
 
     $('#app').innerHTML = `<div class="wrap narrow">
       <h1>Kitaplar</h1>
-      <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz.</p>
+      <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz. Her kitapta kendi okuma günlüğünüzü de tutabilirsiniz: plan, puan, notlar ve aklınızdaki sorular.</p>
       ${current.length ? `<h2>Şu an okuyoruz</h2><div class="stack">${current.map(bookDetail).join('')}</div>` : ''}
       ${next.length ? `<h2>Sıradaki kitaplar</h2><div class="stack">${next.map(bookDetail).join('')}</div>` : ''}
       ${embed ? suggestions : suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : ''}
       ${past.length ? `<h2>Okuduğumuz kitaplar</h2><div class="stack">${past.map(bookDetail).join('')}</div>` : ''}
     </div>`;
+    initJournals();
     scrollToHash((el) => el.classList.contains('book-detail'));
   }
 

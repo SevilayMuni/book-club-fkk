@@ -9,7 +9,14 @@
     "month": "",
     "blurb": "Bir denizcinin Afrika'da bir nehrin yukarısına yaptığı yolculuğu anlatan kısa roman; sömürgeciliği ve insanın ahlaki sınırlarını sorgular.",
     "link": "",
-    "questions": [],
+    "questions": [
+      "Marlow hikâyeyi bir geminin güvertesinde, akşam karanlığında arkadaşlarına anlatıyor. Bir hikâyeyi başka birinin ağzından dinlemek, olaylara bakışınızı nasıl değiştirdi?",
+      "Sizce kitaptaki \"karanlık\" nedir: bir yer mi, bir düzen mi, yoksa insanın kendi içi mi? Okurken hangi anlamı öne çıktı?",
+      "Kitap, sömürgeciliğin \"uygarlaştırma\" iddiasını nerelerde sorguluyor? Sizin dikkatinizi en çok çeken an hangisiydi?",
+      "Kitabın Afrika'yı ve orada yaşayanları anlatış biçimi tartışmalıdır. Siz bu anlatımda ne gördünüz; bu, okuma deneyiminizi etkiledi mi?",
+      "Kısa bir roman olmasına rağmen yoğun bir okuma sundu. Dil ve atmosfer sizi çekti mi, yoksa zorladı mı?",
+      "Bu kitabı bir arkadaşınıza önerir miydiniz? Kime ve neden?"
+    ],
     "kunye": [
       [
         "Özgün adı",
@@ -42,6 +49,17 @@
         "title": "Tanıtıcı kitap kartı (2/2)",
         "image": "assets/img/karanligin-yuregi-kart-2.webp",
         "alt": "Karanlığın Yüreği tanıtıcı kitap kartı, 2. sayfa: hikâyeye giriş, yolculuğun durakları ve kişiler tablosu."
+      }
+    ],
+    "readingPlan": [
+      {
+        "label": "1. bölüm"
+      },
+      {
+        "label": "2. bölüm"
+      },
+      {
+        "label": "3. bölüm"
       }
     ]
   },
