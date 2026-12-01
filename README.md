@@ -63,46 +63,6 @@ Add an entry at the **top** of `data/books.json` (newest first). `status` is `cu
 
 If no book is `current`, the home page shows your most recent `past` book as "Son okuduğumuz kitap".
 
-## Book suggestions (members see each other's suggestions)
-
-Members propose books in a Google Form. A published tab of the form's Google Sheet is shown on the Books page, so everyone sees what has been suggested. If someone wants a book that is already on the list, they suggest it again with the same title and the count goes up. When the list has settled, make a short vote form from the top titles and post its link as an update, like the date poll.
-
-**1. Create the form** (forms.google.com). Title: *Kitap önerisi · Kız Kıza Kitap Kulübü*. In Settings, do not require sign-in, do not collect email addresses, and do not limit to one response.
-
-Description (shown at the top):
-> Önerdiğiniz kitabın adı, yazarı ve nedeni kulüp sitesinde herkese açık görünür; adınız görünmez. Başka birinin önerdiği kitabı siz de istiyorsanız aynı adla yeniden önerin, öneri sayısı artar.
-
-| # | Question | Type | Required |
-|---|---|---|---|
-| 1 | Önermek istediğiniz kitabın adı | Short answer | Yes |
-| 2 | Yazarı | Short answer | Yes |
-| 3 | Neden bu kitabı öneriyorsunuz? (Bu kısım sitede herkese açık görünür.) | Paragraph | No |
-| 4 | Adınız (isteğe bağlı; sitede görünmez) | Short answer | No |
-
-Confirmation message: *Teşekkürler! Önerinizi birkaç dakika içinde sitede, Kitaplar sayfasında görebilirsiniz.*
-
-**2. Link it to a Sheet:** Responses tab, **Link to Sheets**. Columns are: A time, B book, C author, D reason, E name. Add a header **Gizle** in column F. Typing any value in F hides that row from the site (for example an off-topic or inappropriate entry).
-
-**3. Make the public tab:** add a new tab called `Site`. In `A1` paste the formula below. Use your responses tab's real name (for example `Form Yanıtları 1` or `Form Responses 1`). If your spreadsheet language is Turkish, separate the arguments with `;` instead of `,`.
-
-```
-=QUERY('Form Responses 1'!B:F, "select B, C, D where B is not null and F is null order by B", 1)
-```
-
-In `D1` type `Öneri sayısı`, and in `D2` paste:
-
-```
-=ARRAYFORMULA(IF(A2:A="", "", COUNTIF(A2:A, A2:A)))
-```
-
-Because the list is sorted by title, repeated suggestions of one book sit together and show the same count. If the same book is spelled two ways, correct the cell on the responses tab.
-
-**4. Publish only that tab:** **File → Share → Publish to web**, choose the **`Site`** tab (not "Entire document"), then open the **Embed** tab and copy the address inside `src="..."` of the code it gives you. Put it in `data/club.json` as `suggestionsEmbed`. Do not publish the responses tab: it holds the names.
-
-**5. The form link:** in the form click **Send → link** and put it in `suggestBookLink`. The Books page then shows the list under "Kitap önerileri" with a "Siz de önerin" button.
-
-Notes: everything in columns B to D is public, and entries appear on the site a few minutes after they are submitted, before you see them. To approve first instead, change `F is null` to `F is not null` and type a value in F to publish a row. To stop sharing, un-publish the tab under **Publish to web**.
-
 ## Posting an update
 
 1. Open `https://YOUR-USERNAME.github.io/kitap-kulubu/admin.html` (not in the menu), write the post, press **Kopyala**.
