@@ -283,3 +283,4 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 .j-status { min-height: 1.4em; font-size: .9rem; }
 .questions ol { padding-left: 1.3rem; }
 .questions li { margin-bottom: .5rem; }
+.questions-after { margin-top: .75rem; padding-left: .75rem; border-left: 4px solid var(--plum); }

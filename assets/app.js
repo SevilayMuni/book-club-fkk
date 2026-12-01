@@ -661,6 +661,20 @@
   });
   window.addEventListener('pagehide', () => journalTimers.forEach((_, b) => journalPersist(b)));
 
+  /* Discussion questions: "questions" are free of plot details; "questionsAfter" are for people who finished the book. */
+  function questionsHTML(b) {
+    const first = (b.questions || []).filter(Boolean);
+    const after = (b.questionsAfter || []).filter(Boolean);
+    if (!first.length && !after.length) return '';
+    const note = after.length
+      ? 'Kitabı okurken ya da bitirince göz atın. Alttaki bölüm olay örgüsüne değinir; kitabı bitirmediyseniz açmayın.'
+      : 'Kitabı okurken ya da bitirince göz atın. Aklınıza gelenleri aşağıdaki okuma günlüğüne yazabilirsiniz.';
+    return `<details class="questions"><summary>Tartışma soruları</summary><p class="muted">${note}</p>
+      ${first.length ? `<ol>${first.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>` : ''}
+      ${after.length ? `<details class="questions-after"><summary>Kitabı bitirenlere: olay örgüsüne değinen sorular</summary><ol start="${first.length + 1}">${after.map((q) => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
+    </details>`;
+  }
+
   function bookDetail(b) {
     const link = safeUrl(b.link);
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
@@ -681,7 +695,7 @@
       </div>
       ${sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : ''}
       ${kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
-      ${(b.questions || []).length ? `<details class="questions"><summary>Tartışma soruları</summary><p class="muted">Kitabı okurken ya da bitirince göz atın. Aklınıza gelenleri aşağıdaki okuma günlüğüne yazabilirsiniz.</p><ol>${b.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
+      ${questionsHTML(b)}
       ${journalHTML(b)}
       ${materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
           <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>

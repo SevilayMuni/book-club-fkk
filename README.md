@@ -61,7 +61,7 @@ Add an entry at the **top** of `data/books.json` (newest first). `status` is `cu
 5. **Several meetings for one book (optional):** list them under `sessions`, each with `date` (`YYYY-MM-DD`), `time` (`HH:MM`) and an optional `label`, plus an optional `sessionsNote` (why it took several meetings). They show as "Buluşmalar" on the book's card. Past meetings are listed there too.
 6. **Member rating (optional):** `"rating": { "score": 8.5, "max": 10 }` shows a "★ 8,5 / 10, Üyelerin puan ortalaması" badge.
 
-7. **Discussion questions (optional):** `"questions": ["Soru 1", "Soru 2"]` shows a collapsed "Tartışma soruları" list on the book card. Write them in your own words and keep them free of plot details, since the cards promise no spoilers.
+7. **Discussion questions (optional):** `"questions": ["Soru 1", "Soru 2"]` shows a collapsed "Tartışma soruları" list on the book card. Write them in your own words. Keep this list free of plot details, since the cards promise no spoilers. Questions that reveal the plot go in `"questionsAfter": [...]`, which appears as a second, collapsed list for people who finished the book. Numbering continues from the first list.
 8. **Reading plan (optional):** `"readingPlan": [{ "label": "1. bölüm" }, { "label": "2. bölüm", "by": "2026-12-10" }]` gives members a checklist in their reading journal (`by` is an optional date). Without a plan the journal has a single "Kitabı bitirdim" box.
 
 If no book is `current`, the home page shows your most recent `past` book as "Son okuduğumuz kitap".
