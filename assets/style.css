@@ -421,3 +421,10 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
   .questions-after { padding-left: .6rem; }
   .card { padding: 1.1rem 1.1rem; }
 }
+
+/* Single-column screens (phones, small tablets): about the book (künye) first, then questions and journal, then the card images */
+@media (max-width: 899px) {
+  .book-body > .b-col:first-child:not(:last-child) { order: 2; }
+  .book-body > .b-col + .b-col { order: 1; }
+  .book-body > .b-wide { order: 3; }
+}
