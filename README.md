@@ -87,3 +87,5 @@ If no book is `current`, the home page shows your most recent `past` book as "So
 - **Previewing on your computer:** run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`. Double-clicking the HTML files will not work.
 
 **Announcements.** Keep old announcements in `data/updates.json`; the Duyurular page lists all of them (pinned first, then newest). When something is outdated (a closed poll, say), edit its text and set `"pinned": false` rather than deleting it.
+
+**After changing `assets/app.js` or `assets/style.css`:** browsers keep these two files for up to ten minutes and an ordinary refresh does not re-check them. Change the `?v=` number in the `<link>`/`<script>` tags of every `.html` file (for example `?v=20261215a`) in the same commit, so everyone gets the new version at once. Changes to files in `data/` need nothing, since they are always fetched fresh.
