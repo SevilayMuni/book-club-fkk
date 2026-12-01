@@ -445,7 +445,7 @@
         <div class="tiles">${club.highlights.map((h) => `<div class="tile"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div></section>` : ''}
       <section class="wrap" aria-labelledby="latest">
         <div class="section-head"><h2 id="latest">Son duyurular</h2><a href="updates.html">Tüm duyurular →</a></div>
-        <div class="stack">${updates.length ? updates.map((u) => updateCard(u, false)).join('') : '<p class="muted">Henüz duyuru yok.</p>'}</div>
+        <div class="stack cards-grid">${updates.length ? updates.map((u) => updateCard(u, false)).join('') : '<p class="muted">Henüz duyuru yok.</p>'}</div>
       </section>
       ${next ? `<section class="wrap" aria-labelledby="upnext"><h2 id="upnext">Sıradaki kitap</h2>
         <article class="card next-book">${coverHTML(next, 'small')}<div><h3>${esc(next.title)}</h3><p class="byline">${esc(next.author)}</p><p class="muted">${esc(next.blurb || '')}</p>${next.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(next.finishBy)}</p>` : ''}</div></article></section>` : ''}
@@ -976,6 +976,14 @@
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
     const materials = (b.materials || []).filter((m) => m && safeUrl(m.image));
     const sessions = (b.sessions || []).filter((x) => x && x.date);
+    const sessionsPart = sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : '';
+    const kunyePart = kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
+    const materialsPart = materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
+          <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
+          <figcaption>${esc(m.title || '')} <span class="muted">(büyütmek için tıklayın)</span></figcaption></figure>`).join('')}</div>` : '';
+    const left = [sessionsPart, questionsHTML(b), b.status === 'past' ? '' : journalHTML(b)].join('');
+    const right = kunyePart;
+    const solo = !left.trim() || !right.trim();
     return `<article class="card book-detail" id="${esc(bookId(b))}">
       <div class="book-head">
         ${coverHTML(b, 'large')}
@@ -989,13 +997,11 @@
           ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Kitabı nereden bulabilirim →</a></p>` : ''}
         </div>
       </div>
-      ${sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : ''}
-      ${kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
-      ${questionsHTML(b)}
-      ${b.status === 'past' ? '' : journalHTML(b)}
-      ${materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
-          <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
-          <figcaption>${esc(m.title || '')} <span class="muted">(büyütmek için tıklayın)</span></figcaption></figure>`).join('')}</div>` : ''}
+      <div class="book-body${solo ? ' solo' : ''}">
+        ${left.trim() ? `<div class="b-col">${left}</div>` : ''}
+        ${right.trim() ? `<div class="b-col">${right}</div>` : ''}
+        ${materialsPart ? `<div class="b-wide">${materialsPart}</div>` : ''}
+      </div>
     </article>`;
   }
 
@@ -1014,7 +1020,7 @@
       <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
       <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>` : '';
 
-    const suggestBox = suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : '';
+    const suggestBox = suggest ? `<div class="callout"><div class="callout-text"><strong>Aklınızda bir kitap mı var?</strong><span>Gelecek aylar için bir kitap önerin.</span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin →</a></div>` : '';
     $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>
       <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplarda kendi okuma günlüğünüzü de tutabilirsiniz: plan, notlar, aklınızdaki sorular ve puan.</p>
@@ -1049,24 +1055,31 @@
   function pageStart(d) {
     const { club } = d;
     const poster = safeUrl(club.poster);
-    $('#app').innerHTML = `<div class="wrap narrow">
+    const rules = (club.rules || []).length ? `<section><h2>Temel kurallar</h2><ul class="plain">${club.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>` : '';
+    const posterBox = poster ? `<section><h2>Davet afişi</h2><figure class="poster"><a href="${esc(poster)}" target="_blank" rel="noopener noreferrer"><img src="${esc(poster)}" alt="${esc(club.posterAlt || 'Kulüp davet afişi')}" loading="lazy"></a><figcaption><a href="${esc(poster)}" download>Afişi indirin</a> ve arkadaşlarınızla paylaşın.</figcaption></figure></section>` : '';
+    const meeting = State.polls.length || State.upcoming[0] ? `<section><h2>Buluşma ve anket</h2>${meetingColumn()}</section>` : '';
+    $('#app').innerHTML = `<div class="wrap">
       <h1>Buradan başlayın</h1>
-      <p class="lede">${esc(club.about || '')}</p>
-      ${club.audience ? `<p>${esc(club.audience)}</p>` : ''}
-      ${commitmentHTML(club, 'taahhut')}
+      <div class="start-intro">
+        <div>
+          <p class="lede">${esc(club.about || '')}</p>
+          ${club.audience ? `<p>${esc(club.audience)}</p>` : ''}
+          ${joinButton(club, 'btn btn-cta btn-lg') ? `<div class="btn-row">${joinButton(club, 'btn btn-cta btn-lg')}<a class="btn btn-lg" href="#katilim">Adımları görün</a></div>` : ''}
+        </div>
+        ${commitmentHTML(club, 'taahhut')}
+      </div>
       ${joinSteps(club)}
 
       <h2>Nasıl işliyor?</h2>
-      <ol class="steps">${(club.howItWorks || []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join('')}</ol>
+      <ol class="steps how-steps">${(club.howItWorks || []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join('')}</ol>
 
-      <h2>İlk haftanız</h2>
-      <ul class="checklist">${(club.firstSteps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="two-up">
+        <section><h2>İlk haftanız</h2>
+          <ul class="checklist">${(club.firstSteps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
+        ${meeting}
+      </div>
 
-      ${State.polls.length || State.upcoming[0] ? `<h2>Buluşma ve anket</h2>${meetingColumn()}` : ''}
-
-      ${poster ? `<h2>Davet afişi</h2><figure class="poster"><a href="${esc(poster)}" target="_blank" rel="noopener noreferrer"><img src="${esc(poster)}" alt="${esc(club.posterAlt || 'Kulüp davet afişi')}" loading="lazy"></a><figcaption><a href="${esc(poster)}" download>Afişi indirin</a> ve arkadaşlarınızla paylaşın.</figcaption></figure>` : ''}
-
-      ${(club.rules || []).length ? `<h2>Temel kurallar</h2><ul class="plain">${club.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      <div class="two-up">${rules}${posterBox}</div>
 
       ${(club.faq || []).length ? `<h2>Sorular</h2><div class="faq">${club.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>` : ''}
     </div>`;

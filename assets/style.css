@@ -303,3 +303,109 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 .cd-body img { width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--ink); }
 .cd-body p { margin: 0; font-size: .92rem; }
 .questions-after { margin-top: .75rem; padding-left: .75rem; border-left: 4px solid var(--plum); }
+
+/* ═════════════ Layout & hierarchy pass ═════════════
+   Rules: content never stretches a short line across the whole page; every card has a clear title,
+   labelled sections and a calm grid; sub-headings are clearly different from paragraph text. */
+
+/* Section labels inside cards: bar + large dark title + divider */
+.book-detail h4 { display: flex; align-items: center; gap: .6rem; font: 800 1.25rem/1.2 var(--display); color: var(--ink); margin: 0 0 .75rem; }
+.book-detail h4::before { content: ""; flex: none; width: .5rem; height: 1.35rem; border-radius: 4px; background: var(--plum); box-shadow: 4px 0 0 var(--pink); margin-right: 4px; }
+.b-col > * + h4 { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid var(--line); }
+.b-col > h4 + p { margin-top: -.25rem; }
+
+/* Book card: tinted header band + two columns */
+.book-detail { padding: 0; overflow: hidden; }
+.book-detail > .book-head { padding: 1.5rem 1.6rem; background: rgba(247, 172, 207, .2); border-bottom: 2.5px solid var(--plum); gap: 1.5rem; align-items: center; }
+.book-head h3 { font-size: 1.75rem; line-height: 1.15; margin-bottom: .3rem; }
+.book-head p { max-width: 62ch; }
+.book-head p:last-child { margin-bottom: 0; }
+.book-body { display: grid; gap: 2rem; padding: 1.75rem 1.6rem 2rem; }
+.b-col { min-width: 0; }
+@media (min-width: 900px) {
+  .book-body:not(.solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .book-body:not(.solo) > .b-col:first-child { padding-right: 2rem; }
+  .book-body:not(.solo) > .b-col + .b-col { padding-left: 2rem; border-left: 2px dashed var(--line); }
+}
+.book-body.solo .materials { grid-template-columns: repeat(auto-fill, minmax(200px, 280px)); }
+.b-col .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); margin-top: .75rem; gap: 1rem; }
+.materials figcaption { font-size: .95rem; line-height: 1.3; }
+.materials figcaption .muted { display: block; font: 400 .85rem var(--body); }
+
+/* Dates as compact chips, not full-width bars */
+.sessions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 0; }
+.sessions li { padding: .4rem 1rem; border-radius: 999px; background: rgba(247, 219, 167, .6); border: 1.5px solid rgba(47, 50, 58, .22); }
+
+/* Accordion panels in the book card */
+.b-col > details { margin-top: 1rem; border: 2.5px solid var(--plum); border-radius: 16px; background: #fff; padding: .1rem 1.1rem; }
+.b-col > details > summary { padding: .75rem 0; font-size: 1.1rem; }
+.b-col > details.journal { border-style: dashed; background: rgba(247, 172, 207, .16); }
+.b-col > details[open] > summary { border-bottom: 2px solid var(--line); margin-bottom: .75rem; }
+.b-col > h4 ~ details:first-of-type { margin-top: 1.25rem; }
+
+/* Suggestion call-to-action: a banner with a button instead of a stretched line of text */
+.callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+.callout-text strong { display: block; font: 800 1.2rem var(--display); color: var(--ink); }
+.callout-text span { color: var(--muted); }
+.callout .btn { flex: none; }
+
+/* Announcements: date column on the left, readable measure on the right */
+@media (min-width: 760px) {
+  #feed .update { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 1.75rem; align-items: start; padding: 1.4rem 1.6rem; }
+  #feed .update > .label { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; margin: 0; padding-right: 1.25rem; border-right: 2px dashed var(--line); }
+  #feed .update > .label time { order: -1; font: 800 1.1rem/1.25 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  #feed .update > h3, #feed .update > .prose, #feed .update > .share { grid-column: 2; }
+  #feed .update > h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+  #feed .update .prose { max-width: 68ch; }
+}
+.cards-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: stretch; }
+.cards-grid .update h3 { font-size: 1.25rem; }
+
+/* Home: commitment card as two columns on wide screens */
+@media (min-width: 860px) {
+  .commit-wrap .commit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: center; padding: 1.6rem 1.8rem; }
+  .commit-wrap .commit > h2, .commit-wrap .commit > p { grid-column: 1; }
+  .commit-wrap .commit > .commit-points { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* Start page */
+.start-intro { display: grid; gap: 1.5rem 3rem; align-items: start; }
+.start-intro .commit { margin: 0; }
+.start-intro .lede { max-width: 40ch; }
+@media (min-width: 900px) { .start-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.steps.join-steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.steps.join-steps > li { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; background: var(--paper); border: 2.5px solid var(--plum); border-radius: var(--radius); padding: 1.2rem 1.3rem 1.3rem; box-shadow: 5px 5px 0 var(--pink); }
+.steps.join-steps > li::before { grid-row: auto; flex: none; width: 2.6rem; height: 2.6rem; }
+.steps.join-steps > li > strong { font-size: 1.2rem; }
+.steps.join-steps > li > span { grid-column: auto; }
+.steps.join-steps > li > .btn-row { grid-column: auto; margin: auto 0 0; padding-top: .5rem; }
+.steps.how-steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.6rem 2.5rem; margin-top: 1.25rem; }
+.two-up { display: grid; gap: 0 3rem; align-items: start; }
+@media (min-width: 900px) { .two-up { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.two-up > section > h2 { margin-top: 3rem; }
+.two-up .stack { margin-top: 1rem; }
+.two-up .plain { margin-top: 1rem; }
+.faq { display: grid; gap: .75rem 1.25rem; align-items: start; margin-top: 1rem; }
+@media (min-width: 900px) { .faq { grid-template-columns: 1fr 1fr; } }
+.faq details { background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: .15rem 1.1rem; }
+.faq details:last-child { border-bottom: 2px solid var(--line); }
+.faq details[open] { border-color: var(--plum); }
+.faq summary { padding: .7rem 0; }
+.faq details p { margin: 0 0 .9rem; }
+
+/* second pass */
+.b-wide { grid-column: 1 / -1; margin-top: .5rem; padding-top: 1.75rem; border-top: 2px dashed var(--line); }
+.b-wide .materials { grid-template-columns: repeat(auto-fill, minmax(200px, 270px)); gap: 1.5rem; margin-top: .75rem; }
+.book-body.solo .b-wide { margin-top: 0; padding-top: 0; border-top: 0; }
+.b-col .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
+
+/* step titles line up with their number badge */
+.steps li > strong { align-self: start; }
+.steps.how-steps > li { grid-template-rows: 2.4rem auto; }
+.steps.how-steps > li > strong { align-self: center; }
+.steps.how-steps > li > span { grid-row: 2; }
+.steps.join-steps > li > strong, .steps.join-steps > li > span { align-self: flex-start; }
+
+/* top cards on the home page share one height */
+.grid-2 { align-items: stretch; }
+.start-intro .btn-row { margin-top: 1.5rem; }
