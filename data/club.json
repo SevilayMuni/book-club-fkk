@@ -2,20 +2,20 @@
   "name": "Kız Kıza Kitap Kulübü",
   "shortName": "FKK",
   "tagline": "Sayfalar çevrilsin, sohbet coşsun!",
-  "about": "Kitap okumayı sohbetle birleştirmek isteyen kadınların bir araya geldiği çevrimiçi bir okuma kulübüyüz. Okunacak kitaplar önceden belirlenir; kitabı okuyup toplantıda birlikte tartışırız. Katılım kitap bazlıdır: yalnızca ilginizi çeken kitabın buluşmasına katılabilirsiniz. Kulüp ücretsizdir.",
+  "about": "Kitap okumayı sohbetle birleştirmek isteyen kadınların bir araya geldiği çevrimiçi bir okuma kulübüyüz. Okunacak kitaplar önceden belirlenir; kitabı okuyup toplantıda birlikte tartışırız. Katılım kitap bazlıdır: ilginizi çeken kitabı seçip o kitabın buluşmalarına düzenli katılırsınız. Kulüp ücretsizdir.",
   "audience": "Okumayı sevenlere ve düzenli bir okuma alışkanlığı kazanmak isteyenlere hitap ediyoruz. Çevrimiçi olduğumuz için şehir fark etmeksizin katılabilirsiniz. Kitap hakkında konuşmak, farklı yorumları dinlemek ve samimi bir ortamda yeni arkadaşlıklar kurmak isteyen herkes için uygundur.",
   "perks": [
     "Tamamen ücretsiz",
     "İstediğiniz kitaba katılın",
-    "Düzenli katılım zorunlu değil"
+    "Katıldığınız kitaba düzenli katılım"
   ],
   "commitment": {
     "title": "Her kitap yeni bir başlangıç",
-    "text": "Kulübe katılmak, her buluşmaya gelmek anlamına gelmez. Katılım kitap bazlıdır: ilginizi çeken kitabı okuyup o kitabın buluşmasına katılabilir, diğerlerini atlayabilirsiniz.",
+    "text": "Kulübe katılmak, her kitabı okumak zorunda olmak demek değildir. Katılım kitap bazlıdır: ilginizi çeken kitabı seçersiniz. Seçtiğiniz kitabın buluşmalarına ise düzenli katılmanızı bekleriz.",
     "points": [
-      "Sadece tek bir kitabın buluşmasına katılabilirsiniz.",
-      "Düzenli ya da sürekli katılım şartı yoktur.",
-      "Bir kitaba ara verirseniz, ilginizi çeken bir sonraki kitapla dilediğiniz zaman geri dönebilirsiniz.",
+      "İstediğiniz kitabı seçip yalnızca onun buluşmalarına katılabilirsiniz.",
+      "Bir kitaba katıldıysanız, o kitabın tüm buluşmalarına düzenli katılmanızı bekleriz; bazı kitaplar birkaç oturumda okunur.",
+      "Bir kitabın ardından ara verebilir, ilginizi çeken bir sonraki kitapla geri dönebilirsiniz.",
       "Kulüp tamamen ücretsizdir; üyelik ücreti yoktur."
     ]
   },
@@ -26,7 +26,7 @@
   "whatsappGroupLink": "https://chat.whatsapp.com/L1R4UO2Va6MD2xALlA6szG",
   "joinNote": "Önce katılım formunu doldurun, ardından WhatsApp grubuna katılma isteği gönderin. Gruba giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.",
   "contactEmail": "",
-  "suggestBookLink": "",
+  "suggestBookLink": "https://forms.gle/RTQTNtrtxGArAbRa8",
   "suggestionsEmbed": "",
   "poster": "assets/img/davet-afisi.webp",
   "posterAlt": "Kız Kıza Kitap Kulübü davet afişi: Online buluşma. Sayfalar çevrilsin, sohbet coşsun! Aramıza katılmak ister misiniz? Bana ulaşın!",
@@ -53,7 +53,7 @@
     },
     {
       "title": "İstediğiniz kitaba katılın",
-      "text": "Her buluşma tek bir kitap üzerine. İlginizi çeken kitabı okuyup o buluşmaya katılabilir, diğerlerini atlayabilirsiniz. Düzenli katılım şartı yoktur."
+      "text": "Her kitap için ayrı katılırsınız. İlginizi çeken kitabı seçin; katıldığınız kitabın buluşmalarına düzenli katılmanızı bekleriz. Diğer kitapları atlayabilirsiniz."
     },
     {
       "title": "Tarihi anketle seçiyoruz",
@@ -71,23 +71,24 @@
   "firstSteps": [
     "Katılım formunu doldurun, ardından WhatsApp grubuna katılma isteği gönderin.",
     "Yöneticiler isteğinizi onaylayınca gruba girersiniz. Tarih anketleri ve toplantı bağlantısı orada paylaşılır.",
-    "Kitaplar sayfasından okunacak kitabı ve tanıtıcı kitap kartını inceleyin. Kitap ilginizi çekmiyorsa o buluşmayı atlayabilirsiniz.",
+    "Kitaplar sayfasından okunacak kitabı ve tanıtıcı kitap kartını inceleyin. Kitap ilginizi çekmiyorsa o kitabı atlayıp bir sonrakini bekleyebilirsiniz.",
     "Tarih anketini doldurun. En çok seçilen tarihte buluşuyoruz.",
     "Buluşmayı takviminize ekleyin; toplantıdan önce WhatsApp grubuna gelen Google Meet bağlantısıyla katılın."
   ],
   "rules": [
     "Samimi ve saygılı bir ortam: farklı yorumları dinlemek için buradayız.",
+    "Bir kitaba katıldıysanız, o kitabın buluşmalarına düzenli katılın.",
     "Anketleri zamanında doldurun; tarih, en çok seçilene göre belirleniyor.",
     "Kitabın sonunu henüz okumamış arkadaşlarınız için yazılı kanallarda spoiler vermeyelim."
   ],
   "faq": [
     {
-      "q": "Her toplantıya katılmak zorunda mıyım?",
-      "a": "Hayır. Katılım kitap bazlıdır: ilginizi çeken kitabın buluşmasına katılabilir, diğerlerini atlayabilirsiniz. Düzenli ya da sürekli katılım şartı yoktur."
+      "q": "Tüm kitaplara katılmak zorunda mıyım?",
+      "a": "Hayır. Katılım kitap bazlıdır: ilginizi çeken kitabı seçersiniz. Ancak bir kitaba katıldıysanız, o kitabın buluşmalarına düzenli katılmanızı bekleriz; bazı kitaplar birkaç oturumda okunur."
     },
     {
       "q": "Sadece tek bir kitaba katılabilir miyim?",
-      "a": "Evet. Tek bir kitabın buluşmasına katılıp sonrasında ara verebilir, ilginizi çeken bir kitapla istediğiniz zaman geri dönebilirsiniz."
+      "a": "Evet. Bir kitabı seçip onun buluşmalarına katılabilir, ardından ara verebilir ve ilginizi çeken başka bir kitapla geri dönebilirsiniz."
     },
     {
       "q": "Kulüp ücretli mi?",

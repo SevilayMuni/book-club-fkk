@@ -52,13 +52,30 @@
     ],
     "readingPlan": [
       {
-        "label": "1. bölüm"
+        "label": "Önsöz",
+        "pages": "11–35",
+        "by": "2026-12-04",
+        "optional": true,
+        "note": "Baskıdaki önsöz. Önsözler bazen olay örgüsüne değinir; isterseniz öyküyü okuduktan sonra bakın."
       },
       {
-        "label": "2. bölüm"
+        "label": "1. bölüm",
+        "pages": "35–98",
+        "by": "2026-12-08",
+        "note": "Öykünün ilk yarısı."
       },
       {
-        "label": "3. bölüm"
+        "label": "2. bölüm",
+        "pages": "98–161",
+        "by": "2026-12-12",
+        "note": "Öykünün ikinci yarısı."
+      },
+      {
+        "label": "Kongo Günlüğü",
+        "pages": "161–177",
+        "by": "2026-12-14",
+        "optional": true,
+        "note": "Conrad'ın 1890'daki Kongo yolculuğuna ait günlük."
       }
     ],
     "questionsAfter": [
@@ -68,7 +85,8 @@
       "Kitaptaki kadınlar (Marlow'a işini ayarlayan teyzesi, Kurtz'un nişanlısı) size nasıl göründü? Bazı eleştirmenler kitabın kadınlara bakışını küçümseyici buluyor. Siz bu eleştiriye katılıyor musunuz?",
       "Kitap, Marlow'un hikâyesini bitirmesi ve Thames'in uçsuz bir karanlığa akıyormuş gibi görünmesiyle sona eriyor. Sizce bu son, başlıktaki \"karanlık\"ın kimin karanlığı olduğunu nasıl cevaplıyor? Bir okumaya göre kitap, sömürgeciliğin yalnızca sömürülen toprakları ve halkları değil, onu yürüten Batılıları da lekelediğini gösteriyor. Siz buna katılıyor musunuz?",
       "Puanınız kaç? Puanınızı en çok etkileyen sahne, cümle ya da düşünce hangisiydi? Bu kitabı kime önerirdiniz, kime önermezdiniz?"
-    ]
+    ],
+    "readingPlanNote": "15 Aralık buluşmasına rahatça yetişmeniz için önerilen okuma takvimi. Önsöz ve Kongo Günlüğü isteğe bağlıdır."
   },
   {
     "status": "past",
