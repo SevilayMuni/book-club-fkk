@@ -58,6 +58,8 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 p { margin: 0 0 1rem; }
 .muted { color: var(--muted); }
 .lede { font-size: 1.25rem; color: var(--muted); max-width: 44ch; }
+/* Books and announcements use the full page width, so the intro runs the whole width too */
+body[data-page="books"] .lede, body[data-page="updates"] .lede { max-width: none; }
 
 .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
 .narrow { max-width: 720px; }
@@ -295,7 +297,7 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 .q-group + p, .questions-after > p { margin: 0 0 .5rem; font-size: .95rem; }
 .questions-after > summary { font-weight: 700; }
 .badge-warn { background: var(--sand); }
-.card-dialog { border: 4px solid #4831a3; border-radius: 24px; padding: 0; max-width: min(94vw, 560px); width: 100%; background: #fff4f3; box-shadow: 10px 10px 0 #f952ac; }
+.card-dialog { border: 4px solid #4831a3; border-radius: 24px; padding: 0; max-width: min(94vw, 1000px); width: 100%; background: #fffaf8; box-shadow: 10px 10px 0 #9b8ed6; }
 .card-dialog::backdrop { background: rgba(47, 42, 90, .55); }
 .cd-body { padding: 1rem; display: grid; gap: .75rem; max-height: 90vh; overflow: auto; }
 .cd-body img { width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--ink); }

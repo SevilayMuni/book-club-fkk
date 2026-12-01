@@ -455,7 +455,7 @@
   function pageUpdates(d) {
     const list = sortUpdates(d.updates);
     const tags = [...new Set(list.map((u) => u.tag).filter(Boolean))];
-    $('#app').innerHTML = `<div class="wrap narrow">
+    $('#app').innerHTML = `<div class="wrap">
       <h1>Duyurular</h1>
       <p class="lede">Kulübün bilmesi gereken her şey tek yerde. Her duyurunun kendi bağlantısı var; WhatsApp'a tek bir mesaj yeterli.</p>
       ${tags.length ? `<div class="chips" role="group" aria-label="Konuya göre filtreleyin"><button class="chip" type="button" aria-pressed="true" data-filter="">Tümü</button>${tags.map((t) => `<button class="chip" type="button" aria-pressed="false" data-filter="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
@@ -628,10 +628,19 @@
     return lines.join('\n');
   }
 
-  /* ---- journal card: a picture in the poster's colours that members can save or share ---- */
-  const CARD_W = 1080;
-  const CARD_MAX_LINES = 70;
-  const POSTER = { violet: '#4831a3', violetDark: '#2f2a5a', blue: '#296ffd', pink: '#f952ac', pinkSoft: '#f9a6d6', yellow: '#ffd33e', lilac: '#f6f0ff', paper: '#fff4f3', muted: '#6b5fa8' };
+  /* ---- journal card: a picture in the look of the introductory book cards (calm, no festive decoration) ---- */
+  const CARD_W = 1500;
+  const CARD_M = 44;                 /* outer margin */
+  const CARD_PAD = 52;               /* padding inside the card */
+  const CARD_SHADOW = 16;
+  const CARD_MAX_LINES = 60;
+  const CK = { violet: '#4831a3', bright: '#4b2fc5', ink: '#2f2a5a', muted: '#5d52a0', yellow: '#ffd33e', paper: '#fffaf8', lilac: '#efe9ff', blue: '#e6edff', cream: '#fff1c6', shadow: '#9b8ed6' };
+  const CF = {
+    head: (px) => `800 ${px}px "Baloo 2", "Nunito", sans-serif`,
+    headM: (px) => `700 ${px}px "Baloo 2", "Nunito", sans-serif`,
+    body: (px) => `400 ${px}px Nunito, sans-serif`,
+    bodyB: (px) => `700 ${px}px Nunito, sans-serif`,
+  };
 
   function roundRectPath(ctx, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
@@ -644,59 +653,6 @@
     ctx.closePath();
   }
 
-  function cardFlower(ctx, cx, cy, r) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.lineWidth = Math.max(3, r * 0.045);
-    ctx.strokeStyle = '#6a2f8f';
-    for (let i = 0; i < 8; i++) {
-      ctx.rotate(Math.PI / 4);
-      ctx.beginPath();
-      ctx.ellipse(0, -r * 0.62, r * 0.3, r * 0.42, 0, 0, Math.PI * 2);
-      ctx.fillStyle = i % 2 ? '#fb8fcb' : '#f66bb8';
-      ctx.fill();
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
-    ctx.fillStyle = '#c8f23a';
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function cardSparkle(ctx, cx, cy, r, fill) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - r);
-    ctx.quadraticCurveTo(cx, cy, cx + r, cy);
-    ctx.quadraticCurveTo(cx, cy, cx, cy + r);
-    ctx.quadraticCurveTo(cx, cy, cx - r, cy);
-    ctx.quadraticCurveTo(cx, cy, cx, cy - r);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = Math.max(2.5, r * 0.09);
-    ctx.strokeStyle = '#6a2f8f';
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function cardHeart(ctx, cx, cy, s, fill) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    ctx.moveTo(0, s * 0.35);
-    ctx.bezierCurveTo(-s, -s * 0.1, -s * 0.5, -s * 0.8, 0, -s * 0.35);
-    ctx.bezierCurveTo(s * 0.5, -s * 0.8, s, -s * 0.1, 0, s * 0.35);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#6a2f8f';
-    ctx.stroke();
-    ctx.restore();
-  }
-
   function wrapLines(ctx, text, maxW) {
     const out = [];
     String(text).split(/\r?\n/).forEach((para) => {
@@ -704,7 +660,7 @@
       let line = '';
       para.trim().split(/\s+/).forEach((word) => {
         let w = word;
-        while (ctx.measureText(w).width > maxW) {      /* a single very long word */
+        while (ctx.measureText(w).width > maxW) {      /* one very long word */
           let cut = w.length;
           while (cut > 1 && ctx.measureText(w.slice(0, cut)).width > maxW) cut--;
           if (line) { out.push(line); line = ''; }
@@ -719,158 +675,155 @@
     return out;
   }
 
-  /* One function does both jobs: with draw=false it only measures, with draw=true it paints. */
-  function paintCard(ctx, d, draw, cardH) {
-    const W = CARD_W;
-    const P = 48;                      /* page margin */
-    const cardX = P, cardW = W - P * 2, pad = 56, textW = cardW - pad * 2;
-    const cardTop = 200;
-    const cx = W / 2;
-    let y = cardTop + 60;
+  function cText(ctx, str, x, y, font, color, align = 'left') {
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(str, x, y);
+  }
 
-    const text = (str, x, yy, font, color, align = 'left') => {
-      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(str, x, yy);
-    };
-    const chip = (label, yy) => {
-      ctx.font = '700 32px "Baloo 2", "Nunito", sans-serif';
-      const w = ctx.measureText(label).width + 56;
-      if (draw) {
-        roundRectPath(ctx, cardX + pad, yy, w, 56, 28);
-        ctx.fillStyle = POSTER.yellow; ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = POSTER.violet; ctx.stroke();
-        text(label, cardX + pad + 28, yy + 39, '700 32px "Baloo 2", "Nunito", sans-serif', '#4f438e');
-      }
-      return 56;
-    };
+  /* dark-violet or yellow label, like "Tanıtıcı kitap kartı" and "FKK · 1/2" on the book cards */
+  function cPill(ctx, x, y, text, { fill, color, border, h = 58, px = 32, padX = 30 }) {
+    ctx.font = CF.headM(px);
+    const w = ctx.measureText(text).width + padX * 2;
+    roundRectPath(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = fill; ctx.fill();
+    if (border) { ctx.lineWidth = 4; ctx.strokeStyle = border; ctx.stroke(); }
+    cText(ctx, text, x + padX, y + h / 2 + px * 0.34, CF.headM(px), color);
+    return w;
+  }
 
-    if (draw) {
-      /* page background: the poster's pink to peach to lilac */
-      const g = ctx.createLinearGradient(0, 0, 0, d.height);
-      g.addColorStop(0, '#f1b0df'); g.addColorStop(0.16, '#f8c9ed'); g.addColorStop(0.5, '#ebc4e8');
-      g.addColorStop(0.8, '#eddecd'); g.addColorStop(1, '#c9b9dc');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, d.height);
-      /* decorations behind the card */
-      cardFlower(ctx, 70, 70, 150);
-      cardFlower(ctx, W - 40, d.height - 60, 140);
-      cardSparkle(ctx, W - 150, 80, 46, '#ffd33e');
-      cardSparkle(ctx, 260, 150, 26, '#fff3b0');
-      cardSparkle(ctx, 110, d.height - 120, 40, '#ffd33e');
-      cardHeart(ctx, W - 260, 140, 34, '#ff7ac0');
-      /* club name above the card */
-      text('Kız Kıza Kitap Kulübü', cx + 3, 118 + 3, '800 54px "Baloo 2", "Nunito", sans-serif', POSTER.pinkSoft, 'center');
-      text('Kız Kıza Kitap Kulübü', cx, 118, '800 54px "Baloo 2", "Nunito", sans-serif', '#492cc5', 'center');
-      /* card with the poster's pink offset shadow */
-      roundRectPath(ctx, cardX + 14, cardTop + 14, cardW, cardH, 48);
-      ctx.fillStyle = POSTER.pink; ctx.fill();
-      roundRectPath(ctx, cardX, cardTop, cardW, cardH, 48);
-      ctx.fillStyle = POSTER.paper; ctx.fill();
-      ctx.lineWidth = 7; ctx.strokeStyle = POSTER.violet; ctx.stroke();
-    }
-
-    /* pill: "Okuma günlüğüm" */
-    ctx.font = '700 34px "Baloo 2", "Nunito", sans-serif';
-    const pillW = ctx.measureText('Okuma günlüğüm').width + 72;
-    if (draw) {
-      roundRectPath(ctx, cx - pillW / 2, y, pillW, 62, 31);
-      ctx.fillStyle = '#5135c5'; ctx.fill();
-      text('Okuma günlüğüm', cx, y + 44, '700 34px "Baloo 2", "Nunito", sans-serif', '#ffffff', 'center');
-    }
-    y += 62 + 28;
-
-    /* book title: blue to violet with a pink shadow, like the poster */
-    ctx.font = '800 76px "Baloo 2", "Nunito", sans-serif';
-    const titleLines = wrapLines(ctx, d.title, textW);
-    const titleH = titleLines.length * 86;
-    if (draw) {
-      const tg = ctx.createLinearGradient(0, y, 0, y + titleH);
-      tg.addColorStop(0, POSTER.blue); tg.addColorStop(1, '#492cc5');
-      titleLines.forEach((ln, i) => {
-        const base = y + 68 + i * 86;
-        text(ln, cx + 5, base + 5, '800 76px "Baloo 2", "Nunito", sans-serif', POSTER.pinkSoft, 'center');
-        text(ln, cx, base, '800 76px "Baloo 2", "Nunito", sans-serif', tg, 'center');
-      });
-    }
-    y += titleH + 8;
-    if (d.author) {
-      if (draw) text(d.author, cx, y + 36, '700 38px Nunito, sans-serif', '#4f438e', 'center');
-      y += 60;
-    }
-    y += 24;
-
-    /* reading plan */
-    if (d.plan.length) {
-      const req = d.plan.filter((p) => !p.optional);
-      const doneReq = req.filter((p) => p.done).length;
-      y += chip(req.length ? `Okuma planım · ${doneReq}/${req.length} bölüm okundu` : 'Okuma planım', y) + 20;
-      d.plan.forEach((p) => {
-        ctx.font = '700 33px Nunito, sans-serif';
-        const labelLines = wrapLines(ctx, p.label + (p.optional ? ' (isteğe bağlı)' : ''), textW - 64);
-        ctx.font = '400 27px Nunito, sans-serif';
-        const metaLines = p.meta ? wrapLines(ctx, p.meta, textW - 64) : [];
-        const h = labelLines.length * 44 + metaLines.length * 36 + 12;
-        if (draw) {
-          roundRectPath(ctx, cardX + pad, y + 4, 38, 38, 10);
-          ctx.fillStyle = p.done ? POSTER.violet : '#ffffff'; ctx.fill();
-          ctx.lineWidth = 4; ctx.strokeStyle = POSTER.violet; ctx.stroke();
-          if (p.done) {
-            ctx.beginPath(); ctx.moveTo(cardX + pad + 9, y + 24); ctx.lineTo(cardX + pad + 17, y + 32); ctx.lineTo(cardX + pad + 30, y + 15);
+  /* Each block measures itself for a given width, then paints. */
+  function planBlock(ctx, d, w) {
+    const req = d.plan.filter((p) => !p.optional);
+    const done = req.filter((p) => p.done).length;
+    const title = d.simple ? 'Okuma durumum' : (req.length ? `Okuma planım · ${done}/${req.length} bölüm okundu` : 'Okuma planım');
+    const headH = 66, textX = 84, textW = w - textX - 24;
+    const rows = d.plan.map((p) => {
+      ctx.font = CF.bodyB(31);
+      const labelLines = wrapLines(ctx, p.label + (p.optional ? ' (isteğe bağlı)' : ''), textW);
+      ctx.font = CF.body(26);
+      const metaLines = [];
+      (p.meta ? p.meta.split(' · ') : []).forEach((m) => wrapLines(ctx, m, textW).forEach((l) => metaLines.push(l)));
+      return { p, labelLines, metaLines, h: 20 + labelLines.length * 42 + metaLines.length * 34 + 16 };
+    });
+    const h = headH + rows.reduce((s, r) => s + r.h, 0);
+    return {
+      h: h + 30,
+      draw(x, y) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, 28); ctx.clip();
+        ctx.fillStyle = CK.bright; ctx.fillRect(x, y, w, headH);
+        let ry = y + headH;
+        rows.forEach((r, i) => { ctx.fillStyle = i % 2 ? CK.lilac : '#ffffff'; ctx.fillRect(x, ry, w, r.h); ry += r.h; });
+        ctx.restore();
+        cText(ctx, title, x + 28, y + 43, CF.headM(31), '#ffffff');
+        ry = y + headH;
+        rows.forEach((r) => {
+          const bx = x + 26, by = ry + 20;
+          roundRectPath(ctx, bx, by, 36, 36, 10);
+          ctx.fillStyle = r.p.done ? CK.violet : '#ffffff'; ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = CK.violet; ctx.stroke();
+          if (r.p.done) {
+            ctx.beginPath(); ctx.moveTo(bx + 8, by + 19); ctx.lineTo(bx + 15, by + 26); ctx.lineTo(bx + 28, by + 10);
             ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
           }
-          let ly = y + 36;
-          labelLines.forEach((ln) => { text(ln, cardX + pad + 64, ly, '700 33px Nunito, sans-serif', POSTER.violetDark); ly += 44; });
-          metaLines.forEach((ln) => { text(ln, cardX + pad + 64, ly - 6, '400 27px Nunito, sans-serif', POSTER.muted); ly += 36; });
-        }
-        y += h;
-      });
-      y += 20;
-    }
+          let ly = ry + 20 + 30;
+          r.labelLines.forEach((ln) => { cText(ctx, ln, x + textX, ly, CF.bodyB(31), CK.ink); ly += 42; });
+          ly -= 6;
+          r.metaLines.forEach((ln) => { cText(ctx, ln, x + textX, ly, CF.body(26), CK.muted); ly += 34; });
+          ry += r.h;
+        });
+        roundRectPath(ctx, x, y, w, h, 28);
+        ctx.lineWidth = 5; ctx.strokeStyle = CK.violet; ctx.stroke();
+      },
+    };
+  }
 
-    /* notes */
-    JOURNAL_FIELDS.forEach((f) => {
-      const raw = d.entry[f].trim();
-      if (!raw) return;
-      y += chip(JOURNAL_LABELS[f], y) + 14;
-      ctx.font = '400 32px Nunito, sans-serif';
-      let lines = wrapLines(ctx, raw, textW - 56);
-      if (lines.length > CARD_MAX_LINES) lines = lines.slice(0, CARD_MAX_LINES).concat(['… (devamı için "Notlarımı kopyala")']);
-      const boxH = lines.length * 46 + 44;
-      if (draw) {
-        roundRectPath(ctx, cardX + pad, y, textW, boxH, 28);
-        ctx.fillStyle = POSTER.lilac; ctx.fill();
-        lines.forEach((ln, i) => text(ln, cardX + pad + 28, y + 52 + i * 46, '400 32px Nunito, sans-serif', POSTER.violetDark));
-      }
-      y += boxH + 32;
-    });
+  function noteBlock(ctx, label, text, fill, w) {
+    ctx.font = CF.body(30);
+    let lines = wrapLines(ctx, text, w - 60);
+    if (lines.length > CARD_MAX_LINES) lines = lines.slice(0, CARD_MAX_LINES).concat(['… (devamı için "Notlarımı kopyala")']);
+    const pillH = 52, boxTop = 26, textTop = pillH + 14;
+    const boxH = textTop - boxTop + lines.length * 42 + 22;
+    return {
+      h: boxTop + boxH + 30,
+      draw(x, y) {
+        roundRectPath(ctx, x, y + boxTop, w, boxH, 28);
+        ctx.fillStyle = fill; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = CK.violet; ctx.stroke();
+        cPill(ctx, x + 26, y, label, { fill: CK.bright, color: '#ffffff', h: pillH, px: 29, padX: 24 });
+        lines.forEach((ln, i) => cText(ctx, ln, x + 30, y + textTop + 30 + i * 42, CF.body(30), CK.ink));
+      },
+    };
+  }
 
-    /* score comes last */
-    if (d.entry.score !== '') {
-      y += chip('Puanım', y) + 24;
-      if (draw) {
-        const r = 92;
-        ctx.beginPath(); ctx.arc(cx + 8, y + r + 8, r, 0, Math.PI * 2); ctx.fillStyle = POSTER.yellow; ctx.fill();
-        const sg = ctx.createLinearGradient(0, y, 0, y + r * 2);
-        sg.addColorStop(0, '#ff6fbd'); sg.addColorStop(1, '#f2218f');
-        ctx.beginPath(); ctx.arc(cx, y + r, r, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
-        ctx.lineWidth = 7; ctx.strokeStyle = POSTER.violet; ctx.stroke();
-        text(fmtScore(d.entry.score), cx, y + r + 6, '800 78px "Baloo 2", "Nunito", sans-serif', '#ffffff', 'center');
-        text('/ 10', cx, y + r + 50, '700 34px "Baloo 2", "Nunito", sans-serif', '#ffffff', 'center');
-      }
-      y += 92 * 2 + 24;
-    }
+  function scoreBlock(ctx, score, w) {
+    const h = 150;
+    return {
+      h,
+      draw(x, y) {
+        roundRectPath(ctx, x, y, w, h, 32);
+        ctx.fillStyle = CK.yellow; ctx.fill();
+        ctx.lineWidth = 5; ctx.strokeStyle = CK.violet; ctx.stroke();
+        cText(ctx, 'Puanım', x + 44, y + h / 2 + 18, CF.head(56), CK.violet);
+        cText(ctx, '/ 10', x + w - 44, y + h / 2 + 30, CF.headM(48), CK.violet, 'right');
+        ctx.font = CF.headM(48);
+        const sw = ctx.measureText('/ 10').width;
+        cText(ctx, fmtScore(score), x + w - 44 - sw - 16, y + h / 2 + 34, CF.head(104), CK.bright, 'right');
+      },
+    };
+  }
 
-    const cardBottom = y + 20;
-    /* footer under the card */
-    const footTop = cardBottom + 14 + 40;
-    if (draw) {
-      text('Sayfalar çevrilsin, sohbet coşsun!', cx, footTop + 30, '800 40px "Baloo 2", "Nunito", sans-serif', '#e0218f', 'center');
-      ctx.save();
-      ctx.translate(cx, footTop + 100); ctx.rotate(-0.06);
-      roundRectPath(ctx, -62, -30, 124, 60, 30); ctx.fillStyle = '#5135c5'; ctx.fill();
-      text('FKK', 0, 13, 'italic 800 38px "Baloo 2", "Nunito", sans-serif', '#ffffff', 'center');
-      ctx.restore();
-    }
-    return { cardH: cardBottom - cardTop, height: footTop + 170 };
+  function buildCard(ctx, d) {
+    const cardX = CARD_M, cardTop = CARD_M, cardW = CARD_W - CARD_M * 2, inner = cardW - CARD_PAD * 2;
+    const x0 = cardX + CARD_PAD;
+    /* header: pills, title, author */
+    ctx.font = CF.head(84);
+    const titleLines = wrapLines(ctx, d.title, inner);
+    const headH = 58 + 18 + titleLines.length * 96 + (d.author ? 54 : 0) + 26;
+    /* columns */
+    const fills = { points: CK.lilac, comments: CK.blue, questions: CK.cream };
+    const notes = JOURNAL_FIELDS.filter((f) => d.entry[f].trim());
+    const hasLeft = d.plan.length > 0, hasRight = notes.length > 0;
+    const gap = 48, leftW = hasRight ? 540 : inner, rightW = hasLeft ? inner - leftW - gap : inner;
+    const left = hasLeft ? [planBlock(ctx, d, leftW)] : [];
+    const right = notes.map((f) => noteBlock(ctx, JOURNAL_LABELS[f], d.entry[f].trim(), fills[f], rightW));
+    const colH = Math.max(left.reduce((s, b) => s + b.h, 0), right.reduce((s, b) => s + b.h, 0));
+    const score = d.entry.score !== '' ? scoreBlock(ctx, d.entry.score, inner) : null;
+    const bodyH = colH + (score ? score.h + (colH ? 6 : 0) : 0);
+    const cardH = CARD_PAD + headH + bodyH + CARD_PAD - (colH && !score ? 30 : 0);
+    const height = cardTop + cardH + CARD_SHADOW + CARD_M;
+
+    return {
+      height,
+      draw(c) {
+        const g = c.createLinearGradient(0, 0, CARD_W, height);
+        g.addColorStop(0, '#f9bfeb'); g.addColorStop(0.45, '#f0cde6'); g.addColorStop(0.75, '#dfbfea'); g.addColorStop(1, '#b8a8e2');
+        c.fillStyle = g; c.fillRect(0, 0, CARD_W, height);
+        roundRectPath(c, cardX + CARD_SHADOW, cardTop + CARD_SHADOW, cardW, cardH, 48);
+        c.fillStyle = CK.shadow; c.fill();
+        roundRectPath(c, cardX, cardTop, cardW, cardH, 48);
+        c.fillStyle = CK.paper; c.fill();
+        c.lineWidth = 7; c.strokeStyle = CK.violet; c.stroke();
+
+        let y = cardTop + CARD_PAD;
+        cPill(c, x0, y, 'Okuma günlüğüm', { fill: CK.bright, color: '#ffffff' });
+        c.font = CF.headM(32);
+        const rw = c.measureText('Kız Kıza Kitap Kulübü · FKK').width + 60;
+        cPill(c, x0 + inner - rw, y, 'Kız Kıza Kitap Kulübü · FKK', { fill: CK.yellow, color: CK.violet, border: CK.violet });
+        y += 58 + 18;
+        titleLines.forEach((ln, i) => {
+          const base = y + 76 + i * 96;
+          cText(c, ln, x0 + 4, base + 4, CF.head(84), CK.yellow);
+          cText(c, ln, x0, base, CF.head(84), CK.bright);
+        });
+        y += titleLines.length * 96;
+        if (d.author) { cText(c, d.author, x0, y + 34, CF.bodyB(38), CK.muted); y += 54; }
+        y += 26;
+        let ly = y; left.forEach((b) => { b.draw(x0, ly); ly += b.h; });
+        let ry = y; right.forEach((b) => { b.draw(x0 + (hasLeft ? leftW + gap : 0), ry); ry += b.h; });
+        if (score) score.draw(x0, y + colH + (colH ? 6 : 0));
+      },
+    };
   }
 
   async function journalCardBlob(box) {
@@ -879,16 +832,15 @@
     } catch { /* fall back to system fonts */ }
     const d = {
       title: box.dataset.title, author: box.dataset.author, entry: journalRead(box),
-      plan: journalPlanItems(box), height: 0,
+      plan: journalPlanItems(box), simple: !box.querySelector('.j-plan'),
     };
-    if (!d.plan.some((p) => p.done) && d.plan.length === 1) d.plan = [];     /* "Kitabı bitirdim" only when ticked */
-    const probe = document.createElement('canvas').getContext('2d');
-    const m = paintCard(probe, d, false, 0);
-    d.height = m.height;
+    if (d.simple && !d.plan.some((p) => p.done)) d.plan = [];      /* "Kitabı bitirdim" only when ticked */
     const canvas = document.createElement('canvas');
-    canvas.width = CARD_W;
-    canvas.height = Math.min(m.height, 14000);
-    paintCard(canvas.getContext('2d'), d, true, m.cardH);
+    canvas.width = CARD_W; canvas.height = 10;
+    const ctx = canvas.getContext('2d');
+    const card = buildCard(ctx, d);                               /* measure first ... */
+    canvas.height = Math.min(Math.ceil(card.height), 12000);       /* ... then size the canvas (same context object) */
+    card.draw(ctx);
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }
 
@@ -1040,7 +992,7 @@
       ${sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : ''}
       ${kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
       ${questionsHTML(b)}
-      ${journalHTML(b)}
+      ${b.status === 'past' ? '' : journalHTML(b)}
       ${materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
           <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
           <figcaption>${esc(m.title || '')} <span class="muted">(büyütmek için tıklayın)</span></figcaption></figure>`).join('')}</div>` : ''}
@@ -1060,15 +1012,16 @@
     const suggestions = embed ? `<h2 id="oneriler">Kitap önerileri</h2>
       <p>Arkadaşlarınızın önerdiği kitaplara göz atın. Siz de aynı kitabı istiyorsanız aynı adla yeniden önerin; öneri sayısı artar. Liste birkaç dakika gecikmeyle güncellenir.</p>
       <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
-      <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>
-      ${suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Siz de önerin →</a></p>` : ''}` : '';
+      <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>` : '';
 
-    $('#app').innerHTML = `<div class="wrap narrow">
+    const suggestBox = suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : '';
+    $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>
-      <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz. Her kitapta kendi okuma günlüğünüzü de tutabilirsiniz: plan, puan, notlar ve aklınızdaki sorular.</p>
+      <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplarda kendi okuma günlüğünüzü de tutabilirsiniz: plan, notlar, aklınızdaki sorular ve puan.</p>
+      ${suggestBox}
       ${current.length ? `<h2>Şu an okuyoruz</h2><div class="stack">${current.map(bookDetail).join('')}</div>` : ''}
       ${next.length ? `<h2>Sıradaki kitaplar</h2><div class="stack">${next.map(bookDetail).join('')}</div>` : ''}
-      ${embed ? suggestions : suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : ''}
+      ${embed ? suggestions : ''}
       ${past.length ? `<h2>Okuduğumuz kitaplar</h2><div class="stack">${past.map(bookDetail).join('')}</div>` : ''}
     </div>`;
     initJournals();
