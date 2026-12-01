@@ -409,3 +409,15 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 /* top cards on the home page share one height */
 .grid-2 { align-items: stretch; }
 .start-intro .btn-row { margin-top: 1.5rem; }
+
+/* Small phones: spend less width on nested padding so notes and questions get room */
+@media (max-width: 560px) {
+  .wrap { width: min(1040px, 100% - 28px); }
+  .book-detail > .book-head { padding: 1.1rem 1rem; }
+  .book-body { padding: 1.25rem 1rem 1.5rem; }
+  .b-col > details { margin-inline: -1rem; border-inline-width: 0; border-radius: 0; padding-inline: 1rem; }
+  .j-plan { padding: .3rem .75rem .75rem; }
+  .questions ol { padding-left: 1.1rem; }
+  .questions-after { padding-left: .6rem; }
+  .card { padding: 1.1rem 1.1rem; }
+}
