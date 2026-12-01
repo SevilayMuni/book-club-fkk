@@ -27,6 +27,7 @@
   "joinNote": "Önce katılım formunu doldurun, ardından WhatsApp grubuna katılma isteği gönderin. Gruba giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.",
   "contactEmail": "",
   "suggestBookLink": "",
+  "suggestionsEmbed": "",
   "poster": "assets/img/davet-afisi.webp",
   "posterAlt": "Kız Kıza Kitap Kulübü davet afişi: Online buluşma. Sayfalar çevrilsin, sohbet coşsun! Aramıza katılmak ister misiniz? Bana ulaşın!",
   "timezone": "Europe/Istanbul",

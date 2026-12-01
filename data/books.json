@@ -76,6 +76,28 @@
         "image": "assets/img/kucuk-seylerin-tanrisi-karakterler.webp",
         "alt": "Küçük Şeylerin Tanrısı karakter şeması: Ipe ailesi, ikizler Estha ve Rahel, Paravan kastından Velutha ve aile dışı kişiler arasındaki evlilik, boşanma, ebeveyn–çocuk, kardeşlik ve dostluk ilişkileri."
       }
-    ]
+    ],
+    "sessionsNote": "Kitabın hem sayfa sayısı hem de içeriği yoğun olduğu için üç oturumda konuştuk.",
+    "sessions": [
+      {
+        "label": "1. oturum",
+        "date": "2026-11-03",
+        "time": "20:30"
+      },
+      {
+        "label": "2. oturum",
+        "date": "2026-11-13",
+        "time": "20:30"
+      },
+      {
+        "label": "3. oturum",
+        "date": "2026-11-26",
+        "time": "20:30"
+      }
+    ],
+    "rating": {
+      "score": 8.5,
+      "max": 10
+    }
   }
 ]

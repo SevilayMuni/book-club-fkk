@@ -143,6 +143,25 @@
     return `${days} gün sonra`;
   }
 
+  /* A book's meeting dates (e.g. a long book read over several sessions), with the year. */
+  function fmtSession(s) {
+    if (!s.time) return fmtDate(s.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const { start } = meetingTimes(s, State.tz);
+    const text = new Intl.DateTimeFormat(LOCALE, {
+      timeZone: State.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+    }).format(new Date(start));
+    return State.tz === 'Europe/Istanbul' ? text.replace('GMT+3', 'TSİ') : text;
+  }
+
+  function ratingHTML(r) {
+    const score = Number(r && r.score);
+    const max = Number(r && r.max) || 10;
+    if (!isFinite(score) || score <= 0 || score > max) return '';
+    const fmt = (n) => n.toLocaleString(LOCALE, { maximumFractionDigits: 1 });
+    return `<p class="rating"><span class="badge badge-accent">★ ${fmt(score)} / ${fmt(max)}</span> <span class="muted">Üyelerin puan ortalaması</span></p>`;
+  }
+
   /* ---------- calendar files ---------- */
   const icsEscape = (s) =>
     String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
@@ -241,10 +260,15 @@
     return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(club.joinLabel || 'Katılım isteği gönderin')}</a>` : '';
   }
 
+  function meetingShareUrl(m) {
+    return 'https://wa.me/?text=' + encodeURIComponent(`${m.title}\n${fmtMeeting(m, State.tz)}\n${pageUrl('./')}`);
+  }
+
   function calendarButtons(i) {
     return `<div class="btn-row">
       <button class="btn btn-small" type="button" data-ics="${i}">Takvime ekle (.ics)</button>
       <a class="btn btn-small" href="${esc(googleCalUrl(State.upcoming[i], State.tz))}" target="_blank" rel="noopener noreferrer">Google Takvim</a>
+      <a class="btn btn-small" href="${esc(meetingShareUrl(State.upcoming[i]))}" target="_blank" rel="noopener noreferrer">WhatsApp'ta paylaş</a>
     </div>`;
   }
 
@@ -455,6 +479,7 @@
     const link = safeUrl(b.link);
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
     const materials = (b.materials || []).filter((m) => m && safeUrl(m.image));
+    const sessions = (b.sessions || []).filter((x) => x && x.date);
     return `<article class="card book-detail" id="${esc(bookId(b))}">
       <div class="book-head">
         ${coverHTML(b, 'large')}
@@ -462,11 +487,13 @@
           <h3>${esc(b.title)}</h3>
           <p class="byline">${esc(b.author)}${b.pages ? ` · ${esc(b.pages)} sayfa` : ''}</p>
           ${b.month ? `<p class="muted">${esc(b.month)}</p>` : ''}
+          ${ratingHTML(b.rating)}
           ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
           <p>${esc(b.blurb || '')}</p>
           ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Kitabı nereden bulabilirim →</a></p>` : ''}
         </div>
       </div>
+      ${sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : ''}
       ${kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
       ${(b.questions || []).length ? `<details><summary>Tartışma soruları</summary><ol>${b.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
       ${materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
@@ -482,13 +509,21 @@
     const past = books.filter((b) => b.status === 'past');
     const suggest = safeUrl(club.suggestBookLink) ||
       (club.contactEmail ? safeUrl('mailto:' + club.contactEmail + '?subject=' + encodeURIComponent('Kitap önerisi')) : '');
+    /* Published Google Sheet tab (Publish to web -> Embed), shown as-is so members see each other's suggestions. */
+    const embedRaw = safeUrl(club.suggestionsEmbed);
+    const embed = embedRaw.startsWith('https://docs.google.com/spreadsheets/') ? embedRaw : '';
+    const suggestions = embed ? `<h2 id="oneriler">Kitap önerileri</h2>
+      <p>Arkadaşlarınızın önerdiği kitaplara göz atın. Siz de aynı kitabı istiyorsanız aynı adla yeniden önerin; öneri sayısı artar. Liste birkaç dakika gecikmeyle güncellenir.</p>
+      <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>
+      ${suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Siz de önerin →</a></p>` : ''}` : '';
 
     $('#app').innerHTML = `<div class="wrap narrow">
       <h1>Kitaplar</h1>
       <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz.</p>
       ${current.length ? `<h2>Şu an okuyoruz</h2><div class="stack">${current.map(bookDetail).join('')}</div>` : ''}
       ${next.length ? `<h2>Sıradaki kitaplar</h2><div class="stack">${next.map(bookDetail).join('')}</div>` : ''}
-      ${suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : ''}
+      ${embed ? suggestions : suggest ? `<p class="callout">Aklınızda bir kitap mı var? <a href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Gelecek aylar için önerin →</a></p>` : ''}
       ${past.length ? `<h2>Okuduğumuz kitaplar</h2><div class="stack">${past.map(bookDetail).join('')}</div>` : ''}
     </div>`;
     scrollToHash((el) => el.classList.contains('book-detail'));
