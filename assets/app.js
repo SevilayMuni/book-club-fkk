@@ -1023,7 +1023,7 @@
     const suggestBox = suggest ? `<div class="callout"><div class="callout-text"><strong>Aklınızda bir kitap mı var?</strong><span>Gelecek aylar için bir kitap önerin.</span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin →</a></div>` : '';
     $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>
-      <p class="lede">Her kitap için bir tanıtıcı kitap kartı hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplarda kendi okuma günlüğünüzü de tutabilirsiniz: plan, notlar, aklınızdaki sorular ve puan.</p>
+      <p class="lede">${esc(club.booksIntro || 'Her kitap için tanıtıcı kitap kartları hazırlıyoruz.')}</p>
       ${suggestBox}
       ${current.length ? `<h2>Şu an okuyoruz</h2><div class="stack">${current.map(bookDetail).join('')}</div>` : ''}
       ${next.length ? `<h2>Sıradaki kitaplar</h2><div class="stack">${next.map(bookDetail).join('')}</div>` : ''}
