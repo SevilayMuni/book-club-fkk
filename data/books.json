@@ -170,33 +170,23 @@
       }
     ],
     "questions": [
-      "\"Barbar\" sözcüğü bugün kimler için, hangi amaçla kullanılıyor? Kitaba başlamadan önce bu sözcük size ne çağrıştırıyor? Okudukça bu çağrışım değişti mi?",
-      "Roman adını İskenderiyeli Yunan şair Konstantinos Kavafis'in aynı adlı şiirinden alıyor; şiirde bir şehir, barbarların gelişine göre bütün hayatını askıya alıyor. Başlıktaki \"beklemek\" size neyi anlatıyor: korkuyu mu, ertelemeyi mi, yoksa bir bahaneyi mi? Şiiri toplantıdan önce okuduysanız, romanla arasında nasıl bir ilişki kurdunuz?",
-      "Roman, adı verilmeyen bir hâkimin ağzından, birinci tekil kişiyle ve şimdiki zamanda anlatılıyor; her şeyi onun gözünden görüyoruz. Bu seçim ona karşı hislerinizi nasıl etkiledi? Anlatıcının kendini nasıl gösterdiğine ve neleri anlatmadığına dair kuşkularınız oldu mu?",
-      "Romanın ilk sayfasında hâkim, Albay Joll'un koyu gözlüğüne takılıyor ve onun görüp görmediğini bile merak ediyor. Gözlük, bakmak, görmek ve görmek istememek üzerine okurken başka nerelerde izler buldunuz?",
-      "Roman 1980'de, Güney Afrika'da ırk ayrımı rejiminin sürdüğü dönemde yayımlandı; ama ne ülke ne çağ ne de kişiler adıyla anılıyor. Belirsizlik size neyi kazandırdı, neyi kaybettirdi? Bu belirsizlik romanı güçlendiriyor mu, yoksa siyasi sorumluluktan uzaklaştırıyor mu?",
-      "Romanın başında Albay Joll, \"barbarların\" saldırıya hazırlandığını söylüyor; hâkim ise bu söylentiye pek inanmıyor ve bunu açıkça dile getiriyor. Korku neden bu kadar kolay yayılıyor? Bir toplumun (ya da bir yönetimin) \"dış düşman\" fikrine neden ihtiyacı olabilir? Bugünden ya da tarihten örnekler aklınıza geliyor mu?",
-      "Hâkim, Joll'dan rahatsız olmasına ve onun yöntemlerine kuşkuyla bakmasına rağmen ona adam, at ve erzak sağlıyor. Bu, bir suç ortaklığı mı yoksa bir memurun \"emre uyma\" refleksi mi? Siz onun yerinde olsaydınız ne yapardınız? Bir devlet görevlisinin \"hayır\" demesi ne kadar mümkün?",
-      "Haksızlığa tanık olan ama doğrudan yapmayan kişi ne kadar sorumludur? Okurken, hâkimin \"sadece görevini yapan bir memur\" olarak kalabileceği anlarda kendi kendinize ne düşündünüz?",
-      "Albay Joll sorguyu \"hakikati bulmak\" diye sunuyor; hâkim ise kendini sakin bir emekliliği bekleyen sıradan bir memur olarak görüyor. Resmî dil ve \"prosedür\" şiddeti nasıl örtüyor? Günlük hayatta bu tür bir dil gördüğünüz oldu mu?",
-      "Joll'a göre acı gerçektir, gerisi kuşkuya açıktır; bu yüzden sorgu altında söylenenler ona \"hakikat\" gibi görünüyor. İşkenceyle elde edilen bir itiraf neyin kanıtıdır? Birine istediği cevabı verdirmek ile doğruyu öğrenmek arasındaki fark romanın ilk sayfalarında nasıl görünüyor?"
+      "\"Barbar\" sözcüğü bugün kimler için, hangi amaçla kullanılıyor? Kitaba başlamadan önce size ne çağrıştırıyor?",
+      "Roman adını Kavafis'in aynı adlı şiirinden alıyor. Başlıktaki \"beklemek\" size neyi anlatıyor: korkuyu mu, ertelemeyi mi, bir bahaneyi mi?",
+      "Hikâyeyi adı verilmeyen bir hâkim, birinci tekil kişiyle ve şimdiki zamanda anlatıyor. Bu seçim ona duyduğunuz güveni nasıl etkiledi?",
+      "Ülke, çağ ve kişilerin çoğu adsız; roman ise 1980'de, apartheid döneminde yayımlandı. Bu belirsizlik romanı güçlendiriyor mu, yoksa siyasi sorumluluktan mı uzaklaştırıyor?",
+      "Bir toplum ya da yönetim neden bir \"dış düşman\" fikrine ihtiyaç duyar? Korku kimin işine yarar?",
+      "Haksızlığa tanık olan ama doğrudan yapmayan kişi ne kadar sorumludur?"
     ],
     "questionsAfter": [
-      "Hâkime güveniyor musunuz? Güveniniz hangi sahnede sarsıldı ya da arttı? Anlatıcıya duyduğunuz güven, romanı bitirdiğinizde ilk sayfalardakinden farklı mı?",
-      "Hâkim bir noktada kendisiyle Albay Joll'u İmparatorluğun iki yüzü olarak görüyor: kendisi rahat zamanların yalanı, Joll ise zor zamanların hakikati. Hâkim ile Joll sandığımız kadar farklı mı? Bu cümlede hâkim kendine karşı dürüst mü, yoksa yine bir bahane mi arıyor?",
-      "Hâkimin barbar kızı evine alması, her gece onun bedenine yağ sürmesi ve işkence izlerine takılması romanın en tartışmalı hattı. Bu, gerçek bir şefkat mi, kefaret arayışı mı, yoksa başka bir sahiplenme biçimi mi? Hâkim kızı anlamaya çalışırken onu bir \"okunacak yazı\" gibi görüyor olabilir mi?",
-      "Kızın kendi sesini neredeyse hiç duymuyoruz; ne düşündüğünü ve ne istediğini hâkimin yorumundan öğreniyoruz. Hâkim onu halkına götürmeye karar verdiğinde ve kız onunla dönmeyi reddettiğinde bu sessizlik sizce ne anlatıyor? Kız hakkında gerçekten ne biliyoruz?",
-      "Hâkim, kızı halkına götürdükten sonra ihanetle suçlanıyor, tutuklanıyor, aşağılanıyor ve işkence görüyor. Acı çekmesi onu aklıyor mu? Coetzee romanı sonradan \"işkence odasının vicdan sahibi bir insanın hayatındaki etkisi\" olarak özetlemiş; hâkimin vicdanı sizce ne kadar temiz?",
-      "Hâkim, tutuklu barbarlara yapılan işkenceye herkesin önünde karşı çıkıyor ve bunun bedelini ağır ödüyor. Bu itiraz bir şeyi değiştiriyor mu, yoksa yalnızca hâkimin kendi vicdanını mı rahatlatıyor? \"Doğru olanı\" yapmak ile işe yarar bir şey yapmak arasındaki fark bu romanda nerede ortaya çıkıyor?",
-      "Hâkimin rüyalarında tekrar eden kar ve çocuklar, bir yandan kızla ilişkisini yansıtıyor gibi görünüyor. Rüyalar, hâkimin uyanıkken söyleyemediği neyi söylüyor? Rüyaların romandaki yerini nasıl yorumladınız?",
-      "Hâkim, kazıdan çıkan tahta parçalarının üzerindeki yazıları çözmeye çalışıyor ve sonunda bunları kendi isteğine göre \"okuyor\". Okunamayan bir geçmişe anlam yükleyen kim? Hâkimin \"tarih yazma\" çabası neden sonuçsuz kalıyor ve bu sonuçsuzluk sizce bir yenilgi mi, bir dürüstlük mü?",
-      "Romanda hâkimin cinsel arzusu, yaşlanma kaygısı ve iktidar bir arada ilerliyor. Hâkimin kasabadaki ve kızla olan ilişkilerinde cinsellik ile iktidar nasıl iç içe? Bu bağı kitapta nerelerde gördünüz ve okurken sizi rahatsız eden ya da düşündüren neydi?",
-      "Ordu barbarları yenmek şöyle dursun, çölde kaybolup dağılıyor; kasabadaki çöküş içeriden başlıyor. Kavafis'in şiiri gibi, beklenen şey gelmeyince asıl sorun ortaya çıkıyor. Sizce asıl soru barbarların gelip gelmeyeceği mi, yoksa onları bekleyenlerin beklerken neye dönüştüğü mü? Kim ya da ne \"çözüm\" olmuştu?",
-      "Coetzee başka bir yerde işkencecileri tek boyutlu göstermenin (saf kötülük, vicdan azabı çeken biri ya da yüzsüz bir bürokrat) klişe olduğunu söylemiş. Joll sizce bu kalıplardan hangisine uyuyor, hangisine uymuyor? Onu \"anlamaya\" çalışmak, onu aklamak anlamına gelir mi?",
-      "Romanı okuyan bazıları \"asıl barbarlar sömürgecilerdir\" sonucuna varıyor; bazı eleştirmenler ise bu sonucun fazla kolay olabileceğini söylüyor. Siz ne düşünüyorsunuz? Kitap yalnızca \"imparatorluk kötü, barbarlar masum\" mu diyor? Hâkimin ve barbarların romandaki konumu, bu basit ayrımı nerede bozuyor?",
-      "Bazı okurlara göre Coetzee acıyı bir gösteri hâline getirmekten kaçınıyor. İşkence ve şiddetin romanda anlatılış biçimi (ayrıntılı gösterilmesi ya da gösterilmemesi) size ne hissettirdi? Daha az görmek daha çok mu etkiledi, yoksa daha mı rahatsız etti?",
-      "Romanın sonunda \"barbar\" sözcüğü sizin için kimi anlatıyor? Son sahne sizi umutlu mu, umutsuz mu bıraktı? Hâkim bir şey öğrendi mi, yoksa olduğu yerde mi kaldı?",
-      "Puanınız kaç? Puanınızı en çok etkileyen sahne, cümle ya da düşünce hangisiydi? Bu kitabı kime önerirdiniz, kime önermezdiniz?"
+      "Hâkime güveniyor musunuz? Güveniniz hangi sahnede değişti?",
+      "Hâkim kendini İmparatorluğun rahat zamanlardaki yalanı, Joll'u ise zor zamanlardaki hakikati olarak görüyor. Hâkim ile Joll sandığımız kadar farklı mı?",
+      "Hâkimin barbar kızla ilişkisi sizce gerçek bir şefkat mi, kefaret arayışı mı, yoksa başka bir sahiplenme biçimi mi?",
+      "Kızın sesini neredeyse hiç duymuyoruz; ne istediğini hâkimin yorumundan öğreniyoruz. Bu sessizlik ne anlatıyor? Kız hakkında gerçekten ne biliyoruz?",
+      "Coetzee romanı, işkence odasının vicdan sahibi bir insanın hayatındaki etkisi olarak özetlemiş. Hâkimin acı çekmesi onu aklıyor mu? Vicdanı sizce ne kadar temiz?",
+      "Hâkim tahta parçalarındaki yazıyı çözemiyor, kasabanın tarihini yazmaya çalışıp başaramıyor. Bu sizce bir yenilgi mi, bir dürüstlük mü?",
+      "Ordu çölde dağılıyor, barbarlar gelmeden çöküş içeriden başlıyor. Sizce asıl soru barbarların gelip gelmeyeceği mi, yoksa bekleyenlerin neye dönüştüğü mü?",
+      "Romanın sonunda \"barbar\" sözcüğü sizin için kimi anlatıyor? \"Asıl barbarlar sömürgecilerdir\" demek fazla kolay mı?",
+      "Puanınız kaç? Sizi en çok etkileyen sahne ya da cümle hangisiydi?"
     ]
   },
   {
