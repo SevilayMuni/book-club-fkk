@@ -312,7 +312,7 @@
     return list
       .filter((u) => u && u.title && u.date)
       .map((u) => ({ ...u, id: u.id || slugify(u.title + '-' + u.date) }))
-      .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));   /* newest first; "pinned" only highlights */
   }
 
   function updateCard(u, full) {
@@ -321,7 +321,7 @@
     const first = String(u.body || '').split(/\n{2,}/)[0] || '';
     const excerpt = first.length > 170 ? first.slice(0, 170).replace(/\s+\S*$/, '') + '…' : first;
     return `<article class="card update${u.pinned ? ' pinned' : ''}" id="${esc(u.id)}" data-tag="${esc(u.tag || '')}">
-      <p class="label">${u.pinned ? '<span class="badge badge-accent">Sabitlenmiş</span> ' : ''}${u.tag ? `<span class="tag">${esc(u.tag)}</span> ` : ''}<time datetime="${esc(u.date)}">${fmtDate(u.date)}</time></p>
+      <p class="label">${u.pinned ? '<span class="badge badge-accent">Önemli</span> ' : ''}${u.tag ? `<span class="tag">${esc(u.tag)}</span> ` : ''}<time datetime="${esc(u.date)}">${fmtDate(u.date)}</time></p>
       <h3>${full ? esc(u.title) : `<a href="updates.html#${esc(u.id)}">${esc(u.title)}</a>`}</h3>
       ${full ? `<div class="prose">${bodyHTML(u.body)}</div>
         <div class="btn-row share">
@@ -1104,7 +1104,7 @@
           <label>Konu<input name="tag" list="tags" placeholder="Anket, Kitaplar, Buluşma…"><datalist id="tags">${existingTags.map((t) => `<option value="${esc(t)}">`).join('')}</datalist></label>
         </div>
         <label>Mesaj<textarea name="body" rows="7" required placeholder="Paragraflar arasında bir boş satır bırakın. Bağlantılar otomatik olarak tıklanabilir olur."></textarea></label>
-        <label class="check"><input type="checkbox" name="pinned"> En üste sabitle</label>
+        <label class="check"><input type="checkbox" name="pinned"> Önemli olarak işaretle</label>
       </form>
 
       <h2>Bunu kopyalayın</h2>

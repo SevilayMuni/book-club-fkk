@@ -94,9 +94,9 @@
     "author": "J. M. Coetzee",
     "cover": "assets/img/covers/barbarlari-beklerken.webp",
     "isbn": "",
-    "pages": "",
+    "pages": "200",
     "month": "",
-    "blurb": "Belirsiz bir imparatorluğun sınır kasabasında görev yapan yaşlı bir yargıç, \"barbarlar\" korkusu ve devletin buna verdiği sert karşılık karşısında vicdanıyla yüzleşir; baskı ve suç ortaklığı üzerine bir alegori.",
+    "blurb": "Belirsiz bir imparatorluğun sınır kasabasında görev yapan yaşlı bir hâkim, \"barbarlar\" korkusu ve devletin buna verdiği sert karşılık karşısında vicdanıyla yüzleşir; baskı ve suç ortaklığı üzerine bir alegori.",
     "link": "",
     "kunye": [
       [
@@ -109,11 +109,19 @@
       ],
       [
         "Tür",
-        "Roman"
+        "Alegorik, politik roman"
       ],
       [
         "İlk yayın",
         "1980, Secker & Warburg (Londra)"
+      ],
+      [
+        "Türkçe baskı",
+        "Can Çağdaş, çeviri: Dost Körpe"
+      ],
+      [
+        "Hacim",
+        "Yaklaşık 200 sayfa, 6 bölüm"
       ],
       [
         "Ödüller",
@@ -122,11 +130,69 @@
       [
         "Yazar hakkında",
         "2003 Nobel Edebiyat Ödülü; iki kez Booker Ödülü (1983, 1999)"
-      ],
-      [
-        "Türkçe baskı",
-        "Can Çağdaş, çeviri: Dost Körpe"
       ]
+    ],
+    "readingPlan": [
+      {
+        "label": "I–II. bölüm",
+        "note": "Kasaba, hâkim ve Albay Joll'un gelişi."
+      },
+      {
+        "label": "III–IV. bölüm",
+        "note": "Hikâyenin ortası."
+      },
+      {
+        "label": "V–VI. bölüm",
+        "note": "Romanın son bölümleri."
+      }
+    ],
+    "readingPlanNote": "Roman 6 bölümden oluşuyor; üç adımda okuyoruz. Sayfa numaraları baskıya göre değiştiği için bölüm numaralarını takip edin.",
+    "materials": [
+      {
+        "title": "Okuma kartı (1/4): Künye",
+        "image": "assets/img/barbarlari-beklerken-kart-1.webp",
+        "alt": "Barbarları Beklerken okuma kartı, 1. sayfa: kısa tanıtım, yazar, künye tablosu (özgün adı, ilk yayın, Türkçe baskı, hacim, tür, ödüller) ve içerik notu."
+      },
+      {
+        "title": "Okuma kartı (2/4): Yazar ve romanın adı",
+        "image": "assets/img/barbarlari-beklerken-kart-2.webp",
+        "alt": "Barbarları Beklerken okuma kartı, 2. sayfa: yazar Coetzee, romanın yazıldığı dönem, adını Kavafis'in şiirinden alması ve bir okuma anahtarı."
+      },
+      {
+        "title": "Okuma kartı (3/4): Konu ve kişiler",
+        "image": "assets/img/barbarlari-beklerken-kart-3.webp",
+        "alt": "Barbarları Beklerken okuma kartı, 3. sayfa: spoilersız konu özeti, mekân ve zaman, anlatım ile kişiler tablosu (hâkim, Albay Joll, barbar kız, barbarlar)."
+      },
+      {
+        "title": "Okuma kartı (4/4): Okurken ve konuşurken",
+        "image": "assets/img/barbarlari-beklerken-kart-4.webp",
+        "alt": "Barbarları Beklerken okuma kartı, 4. sayfa: okurken işaretlenecek motifler tablosu ve altı tartışma sorusu."
+      }
+    ],
+    "questions": [
+      "\"Barbar\" sözcüğü bugün kimler için, hangi amaçla kullanılıyor? Kitaba başlamadan önce bu sözcük size ne çağrıştırıyor? Okudukça bu çağrışım değişti mi?",
+      "Roman adını İskenderiyeli Yunan şair Konstantinos Kavafis'in aynı adlı şiirinden alıyor; şiirde bir şehir, barbarların gelişine göre bütün hayatını askıya alıyor. Başlıktaki \"beklemek\" size neyi anlatıyor: korkuyu mu, ertelemeyi mi, yoksa bir bahaneyi mi? Şiiri toplantıdan önce okuduysanız, romanla arasında nasıl bir ilişki kurdunuz?",
+      "Roman, adı verilmeyen bir hâkimin ağzından, birinci tekil kişiyle ve şimdiki zamanda anlatılıyor; her şeyi onun gözünden görüyoruz. Bu seçim ona karşı hislerinizi nasıl etkiledi? Anlatıcının kendini nasıl gösterdiğine ve neleri anlatmadığına dair kuşkularınız oldu mu?",
+      "Romanın ilk sayfasında hâkim, Albay Joll'un koyu gözlüğüne takılıyor ve onun görüp görmediğini bile merak ediyor. Gözlük, bakmak, görmek ve görmek istememek üzerine okurken başka nerelerde izler buldunuz?",
+      "Roman 1980'de, Güney Afrika'da ırk ayrımı rejiminin sürdüğü dönemde yayımlandı; ama ne ülke ne çağ ne de kişiler adıyla anılıyor. Belirsizlik size neyi kazandırdı, neyi kaybettirdi? Bu belirsizlik romanı güçlendiriyor mu, yoksa siyasi sorumluluktan uzaklaştırıyor mu?",
+      "Romanın başında Albay Joll, \"barbarların\" saldırıya hazırlandığını söylüyor; hâkim ise bu söylentiye pek inanmıyor ve bunu açıkça dile getiriyor. Korku neden bu kadar kolay yayılıyor? Bir toplumun (ya da bir yönetimin) \"dış düşman\" fikrine neden ihtiyacı olabilir? Bugünden ya da tarihten örnekler aklınıza geliyor mu?",
+      "Haksızlığa tanık olan ama doğrudan yapmayan kişi ne kadar sorumludur? Okurken, hâkimin \"sadece görevini yapan bir memur\" olarak kalabileceği anlarda kendi kendinize ne düşündünüz?",
+      "Albay Joll sorguyu \"hakikati bulmak\" diye sunuyor; hâkim ise kendini sakin bir emekliliği bekleyen sıradan bir memur olarak görüyor. Resmî dil ve \"prosedür\" şiddeti nasıl örtüyor? Günlük hayatta bu tür bir dil gördüğünüz oldu mu?"
+    ],
+    "questionsAfter": [
+      "Hâkime güveniyor musunuz? Güveniniz hangi sahnede sarsıldı ya da arttı? Anlatıcıya duyduğunuz güven, romanı bitirdiğinizde ilk sayfalardakinden farklı mı?",
+      "Hâkim bir noktada kendisiyle Albay Joll'u İmparatorluğun iki yüzü olarak görüyor: kendisi rahat zamanların yalanı, Joll ise zor zamanların hakikati. Hâkim ile Joll sandığımız kadar farklı mı? Bu cümlede hâkim kendine karşı dürüst mü, yoksa yine bir bahane mi arıyor?",
+      "Hâkimin barbar kızı evine alması, her gece onun bedenine yağ sürmesi ve işkence izlerine takılması romanın en tartışmalı hattı. Bu, gerçek bir şefkat mi, kefaret arayışı mı, yoksa başka bir sahiplenme biçimi mi? Hâkim kızı anlamaya çalışırken onu bir \"okunacak yazı\" gibi görüyor olabilir mi?",
+      "Kızın kendi sesini neredeyse hiç duymuyoruz; ne düşündüğünü ve ne istediğini hâkimin yorumundan öğreniyoruz. Hâkim onu halkına götürmeye karar verdiğinde ve kız onunla dönmeyi reddettiğinde bu sessizlik sizce ne anlatıyor? Kız hakkında gerçekten ne biliyoruz?",
+      "Hâkim, kızı halkına götürdükten sonra ihanetle suçlanıyor, tutuklanıyor, aşağılanıyor ve işkence görüyor. Acı çekmesi onu aklıyor mu? Coetzee romanı sonradan \"işkence odasının vicdan sahibi bir insanın hayatındaki etkisi\" olarak özetlemiş; hâkimin vicdanı sizce ne kadar temiz?",
+      "Hâkim, tutuklu barbarlara yapılan işkenceye herkesin önünde karşı çıkıyor ve bunun bedelini ağır ödüyor. Bu itiraz bir şeyi değiştiriyor mu, yoksa yalnızca hâkimin kendi vicdanını mı rahatlatıyor? \"Doğru olanı\" yapmak ile işe yarar bir şey yapmak arasındaki fark bu romanda nerede ortaya çıkıyor?",
+      "Hâkimin rüyalarında tekrar eden kar ve çocuklar, bir yandan kızla ilişkisini yansıtıyor gibi görünüyor. Rüyalar, hâkimin uyanıkken söyleyemediği neyi söylüyor? Rüyaların romandaki yerini nasıl yorumladınız?",
+      "Hâkim, kazıdan çıkan tahta parçalarının üzerindeki yazıları çözmeye çalışıyor ve sonunda bunları kendi isteğine göre \"okuyor\". Okunamayan bir geçmişe anlam yükleyen kim? Hâkimin \"tarih yazma\" çabası neden sonuçsuz kalıyor ve bu sonuçsuzluk sizce bir yenilgi mi, bir dürüstlük mü?",
+      "Romanda hâkimin cinsel arzusu, yaşlanma kaygısı ve iktidar bir arada ilerliyor. Hâkimin kasabadaki ve kızla olan ilişkilerinde cinsellik ile iktidar nasıl iç içe? Bu bağı kitapta nerelerde gördünüz ve okurken sizi rahatsız eden ya da düşündüren neydi?",
+      "Ordu barbarları yenmek şöyle dursun, çölde kaybolup dağılıyor; kasabadaki çöküş içeriden başlıyor. Kavafis'in şiiri gibi, beklenen şey gelmeyince asıl sorun ortaya çıkıyor. Siz bu \"gelmeyen barbarları\" nasıl yorumladınız? Kim ya da ne \"çözüm\" olmuştu?",
+      "Bazı okurlara göre Coetzee acıyı bir gösteri hâline getirmekten kaçınıyor. İşkence ve şiddetin romanda anlatılış biçimi (ayrıntılı gösterilmesi ya da gösterilmemesi) size ne hissettirdi? Daha az görmek daha çok mu etkiledi, yoksa daha mı rahatsız etti?",
+      "Romanın sonunda \"barbar\" sözcüğü sizin için kimi anlatıyor? Son sahne sizi umutlu mu, umutsuz mu bıraktı? Hâkim bir şey öğrendi mi, yoksa olduğu yerde mi kaldı?",
+      "Puanınız kaç? Puanınızı en çok etkileyen sahne, cümle ya da düşünce hangisiydi? Bu kitabı kime önerirdiniz, kime önermezdiniz?"
     ]
   },
   {
