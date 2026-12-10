@@ -89,6 +89,47 @@
     "readingPlanNote": "15 Aralık buluşmasına rahatça yetişmeniz için önerilen okuma takvimi. Önsöz ve Kongo Günlüğü isteğe bağlıdır."
   },
   {
+    "status": "next",
+    "title": "Barbarları Beklerken",
+    "author": "J. M. Coetzee",
+    "cover": "assets/img/covers/barbarlari-beklerken.webp",
+    "isbn": "",
+    "pages": "",
+    "month": "",
+    "blurb": "Belirsiz bir imparatorluğun sınır kasabasında görev yapan yaşlı bir yargıç, \"barbarlar\" korkusu ve devletin buna verdiği sert karşılık karşısında vicdanıyla yüzleşir; baskı ve suç ortaklığı üzerine bir alegori.",
+    "link": "",
+    "kunye": [
+      [
+        "Özgün adı",
+        "Waiting for the Barbarians (İngilizce)"
+      ],
+      [
+        "Yazar",
+        "J. M. Coetzee (d. 1940, Cape Town)"
+      ],
+      [
+        "Tür",
+        "Roman"
+      ],
+      [
+        "İlk yayın",
+        "1980, Secker & Warburg (Londra)"
+      ],
+      [
+        "Ödüller",
+        "1980 James Tait Black Memorial Prize ve Geoffrey Faber Memorial Prize; Güney Afrika'nın CNA Ödülü"
+      ],
+      [
+        "Yazar hakkında",
+        "2003 Nobel Edebiyat Ödülü; iki kez Booker Ödülü (1983, 1999)"
+      ],
+      [
+        "Türkçe baskı",
+        "Can Çağdaş, çeviri: Dost Körpe"
+      ]
+    ]
+  },
+  {
     "status": "past",
     "title": "Küçük Şeylerin Tanrısı",
     "author": "Arundhati Roy",
