@@ -1074,7 +1074,7 @@
       <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
       <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>` : '';
 
-    const suggestBox = suggest ? `<div class="callout"><div class="callout-text"><strong>Aklınızda bir kitap mı var?</strong><span>Gelecek aylar için bir kitap önerin.</span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin →</a></div>` : '';
+    const suggestBox = suggest ? `<div class="callout callout-suggest"><div class="callout-text"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><strong>Aklınızda bir kitap mı var?</strong><span class="callout-sub">Gelecek aylar için bir kitap önerin.</span></span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin →</a></div>` : '';
     $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>
       <p class="lede">${esc(club.booksIntro || 'Her kitap için tanıtıcı kitap kartları hazırlıyoruz.')}</p>
