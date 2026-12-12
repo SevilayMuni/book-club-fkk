@@ -422,9 +422,37 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
   .card { padding: 1.1rem 1.1rem; }
 }
 
-/* Single-column screens (phones, small tablets): about the book (künye) first, then questions and journal, then the card images */
-@media (max-width: 899px) {
-  .book-body > .b-col:first-child:not(:last-child) { order: 2; }
-  .book-body > .b-col + .b-col { order: 1; }
-  .book-body > .b-wide { order: 3; }
-}
+/* Single column: sessions and the three panels (card, questions, journal) come first, then the künye. */
+
+/* ═════════════ Book panels (card images, discussion questions, reading journal) ═════════════
+   One look for all three: round icon, big title, one-line description and an explicit "Aç / Kapat" label,
+   so they read as buttons and not as plain text. */
+.panel > summary { list-style: none; display: flex; align-items: center; gap: .85rem; cursor: pointer; padding: .8rem 0; font: inherit; }
+.panel > summary::-webkit-details-marker { display: none; }
+.panel > summary::marker { content: ""; }
+.b-col > details.panel > summary { padding: .8rem 0; font-size: 1rem; }
+.p-ico { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--plum); color: #fff; border: 2px solid var(--ink); display: grid; place-items: center; }
+.p-ico svg, .tool svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.p-ico svg { width: 1.35rem; height: 1.35rem; }
+.p-text { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.p-title { font: 800 1.15rem/1.2 var(--display); color: var(--ink); }
+.p-meta { font: 400 .92rem/1.35 var(--body); color: var(--muted); }
+.p-chev { flex: none; display: inline-flex; align-items: center; gap: .4rem; font: 700 .95rem var(--display); color: var(--plum); }
+.p-chev::before { content: "Aç"; }
+.p-chev::after { content: ""; width: .55rem; height: .55rem; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s; }
+.panel[open] > summary .p-chev::before { content: "Kapat"; }
+.panel[open] > summary .p-chev::after { transform: rotate(-135deg) translate(-1px, -1px); }
+.panel > summary:hover .p-title { color: var(--plum); }
+.panel { scroll-margin-top: 130px; }
+.panel .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: .25rem; }
+.panel .materials figcaption { font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .p-chev::after { transition: none; } }
+@media (max-width: 400px) { .p-chev::before { display: none; } }
+
+/* Quick-link buttons under the book's description */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1rem 0 0; }
+.tools-title { font: 800 .95rem var(--display); margin-right: .15rem; }
+.tool { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 .95rem var(--display); text-decoration: none; box-shadow: 3px 3px 0 var(--pink); }
+.tool svg { width: 1.15rem; height: 1.15rem; stroke-width: 2.2; color: var(--plum); }
+.tool:hover { background: var(--pink); }
+.tool:hover svg { color: var(--ink); }

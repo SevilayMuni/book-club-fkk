@@ -416,7 +416,8 @@
             <p class="byline">${esc(feature.author)}</p>
             ${current && feature.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(feature.finishBy)}</p>` : ''}
             <p class="muted">${esc(feature.blurb || '')}</p>
-            <p><a href="books.html#${esc(bookId(feature))}">Kitap kartı, tartışma soruları ve okuma günlüğü →</a></p>
+            ${toolsHTML(feature)}
+            <p><a href="books.html#${esc(bookId(feature))}">Kitabın tüm ayrıntıları →</a></p>
           </div>
         </article>`
       : `<article class="card"><p class="label">Şu an okuyoruz</p><h3>Yakında duyurulacak</h3><p class="muted">Sıradaki kitap için Duyurular sayfasına göz atın.</p></article>`;
@@ -538,8 +539,8 @@
               ${meta ? `<span class="j-meta">${esc(meta)}</span>` : ''}${p.note ? `<span class="j-meta muted">${esc(p.note)}</span>` : ''}</span></label></li>`;
           }).join('')}</ul></fieldset>`
       : '<label class="check"><input type="checkbox" data-j-plan="0" data-label="Kitabı bitirdim" data-meta=""> <span>Kitabı bitirdim</span></label>';
-    return `<details class="journal" data-journal="${esc(bookId(b))}" data-title="${esc(b.title)}" data-author="${esc(b.author || '')}" data-plan="${required}">
-      <summary>Okuma günlüğüm <span class="muted j-summary"></span></summary>
+    return `<details class="journal panel" id="${esc(panelId(b, 'gunluk'))}" data-journal="${esc(bookId(b))}" data-title="${esc(b.title)}" data-author="${esc(b.author || '')}" data-plan="${required}">
+      ${panelSummary('journal', 'Okuma günlüğüm', 'Okuma planı, notlarınız ve puanınız', 'j-summary')}
       <div class="j-body">
         <p class="muted">Bu not defteri yalnızca bu cihazdaki tarayıcınızda saklanır. Sitede yayınlanmaz, kimse göremez. Notlarınızı kaybetmemek için ara sıra <strong>Günlük kartımı oluştur</strong> ile resim olarak kaydedebilirsiniz.</p>
         ${planHTML}
@@ -588,7 +589,7 @@
     if (e.score !== '') bits.push(`puanım ${fmtScore(e.score)}`);
     if (JOURNAL_FIELDS.some((f) => e[f].trim())) bits.push('notlar var');
     const sum = box.querySelector('.j-summary');
-    if (sum) sum.textContent = bits.length ? `· ${bits.join(' · ')}` : '· plan, not ve puan';
+    if (sum) sum.textContent = bits.length ? bits.join(' · ') : 'Okuma planı, notlarınız ve puanınız';
     const prog = box.querySelector('[data-j-progress]');
     if (prog) prog.textContent = `${done}/${total} bölüm okundu`;
   }
@@ -955,13 +956,59 @@
   });
   window.addEventListener('pagehide', () => journalTimers.forEach((_, b) => journalPersist(b)));
 
+  /* ---------- book panels: card images, discussion questions and reading journal share one look ---------- */
+  const ICONS = {
+    card: '<svg viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
+    questions: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 17h.01"/></svg>',
+    journal: '<svg viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.2 4.6a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.2 19z"/><path d="M14.5 6.5l3 3"/></svg>',
+  };
+  const panelId = (b, key) => `${bookId(b)}-${key}`;
+
+  function panelSummary(icon, title, meta, metaClass = '') {
+    return `<summary><span class="p-ico" aria-hidden="true">${ICONS[icon]}</span>
+      <span class="p-text"><span class="p-title">${esc(title)}</span><span class="p-meta${metaClass ? ' ' + metaClass : ''}">${esc(meta)}</span></span>
+      <span class="p-chev" aria-hidden="true"></span></summary>`;
+  }
+
+  /* Which panels a book has, in display order. Used for the quick-link buttons and the panels themselves. */
+  function bookPanels(b) {
+    const out = [];
+    if ((b.materials || []).some((m) => m && safeUrl(m.image))) out.push({ key: 'kart', icon: 'card', label: 'Tanıtıcı kitap kartı' });
+    if ((b.questions || []).some(Boolean) || (b.questionsAfter || []).some(Boolean)) out.push({ key: 'sorular', icon: 'questions', label: 'Tartışma soruları' });
+    if (b.status !== 'past') out.push({ key: 'gunluk', icon: 'journal', label: 'Okuma günlüğüm' });
+    return out;
+  }
+
+  /* Row of buttons that jump to (and open) a panel. On the Books page they open it in place; on the home page they go there. */
+  function toolsHTML(b) {
+    const list = bookPanels(b);
+    if (!list.length) return '';
+    return `<nav class="tools" aria-label="${esc(b.title)} için bölümler"><span class="tools-title">Bu kitap için:</span>${list.map((t) =>
+      `<a class="tool" href="books.html#${esc(panelId(b, t.key))}" data-panel="${esc(panelId(b, t.key))}"><span aria-hidden="true">${ICONS[t.icon]}</span>${esc(t.label)}</a>`).join('')}</nav>`;
+  }
+
+  function materialsHTML(b) {
+    const materials = (b.materials || []).filter((m) => m && safeUrl(m.image));
+    if (!materials.length) return '';
+    const n = materials.length;
+    return `<details class="panel panel-cards" id="${esc(panelId(b, 'kart'))}">
+      ${panelSummary('card', 'Tanıtıcı kitap kartı ve ekler', `${n} görsel · büyütmek için resme tıklayın`)}
+      <div class="materials">${materials.map((m) => `<figure>
+          <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
+          <figcaption>${esc(m.title || '')}</figcaption></figure>`).join('')}</div>
+    </details>`;
+  }
+
   /* Discussion questions: group 1 is free of plot details (for everyone); group 2 discusses the plot (only for people who finished). */
   function questionsHTML(b) {
     const first = (b.questions || []).filter(Boolean);
     const after = (b.questionsAfter || []).filter(Boolean);
     if (!first.length && !after.length) return '';
-    return `<details class="questions"><summary>Tartışma soruları</summary>
-      <p class="muted">Buluşmada konuşabileceğimiz sorular iki gruba ayrıldı. Aklınıza gelenleri aşağıdaki okuma günlüğüne not edebilirsiniz.</p>
+    const meta = first.length && after.length
+      ? `${first.length} soru herkes için, ${after.length} soru kitabı bitirenler için`
+      : `${first.length + after.length} soru`;
+    return `<details class="questions panel" id="${esc(panelId(b, 'sorular'))}">${panelSummary('questions', 'Tartışma soruları', meta)}
+      <p class="muted">Buluşmada konuşabileceğimiz sorular iki gruba ayrıldı. Aklınıza gelenleri okuma günlüğüne not edebilirsiniz.</p>
       ${first.length ? `<h5 class="q-group">Herkes için <span class="badge">spoiler yok</span></h5>
         <p class="muted">Kitabı okurken ya da henüz başlamadan bile bakabilirsiniz; olay örgüsünü açık etmez.</p>
         <ol>${first.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>` : ''}
@@ -974,14 +1021,11 @@
   function bookDetail(b) {
     const link = safeUrl(b.link);
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
-    const materials = (b.materials || []).filter((m) => m && safeUrl(m.image));
     const sessions = (b.sessions || []).filter((x) => x && x.date);
     const sessionsPart = sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : '';
     const kunyePart = kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
-    const materialsPart = materials.length ? `<h4>Tanıtıcı kitap kartı ve ekler</h4><div class="materials">${materials.map((m) => `<figure>
-          <a href="${esc(safeUrl(m.image))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeUrl(m.image))}" alt="${esc(m.alt || m.title || '')}" loading="lazy"></a>
-          <figcaption>${esc(m.title || '')} <span class="muted">(büyütmek için tıklayın)</span></figcaption></figure>`).join('')}</div>` : '';
-    const left = [sessionsPart, questionsHTML(b), b.status === 'past' ? '' : journalHTML(b)].join('');
+    const panels = [materialsHTML(b), questionsHTML(b), b.status === 'past' ? '' : journalHTML(b)].join('');
+    const left = [sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
     const right = kunyePart;
     const solo = !left.trim() || !right.trim();
     return `<article class="card book-detail" id="${esc(bookId(b))}">
@@ -995,15 +1039,28 @@
           ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
           <p>${esc(b.blurb || '')}</p>
           ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Kitabı nereden bulabilirim →</a></p>` : ''}
+          ${toolsHTML(b)}
         </div>
       </div>
       <div class="book-body${solo ? ' solo' : ''}">
         ${left.trim() ? `<div class="b-col">${left}</div>` : ''}
         ${right.trim() ? `<div class="b-col">${right}</div>` : ''}
-        ${materialsPart ? `<div class="b-wide">${materialsPart}</div>` : ''}
       </div>
     </article>`;
   }
+
+  /* Quick-link buttons: open the panel even if the address already ends with the same #hash. */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[data-panel]');
+    const panel = a && document.getElementById(a.dataset.panel);
+    if (!panel || !panel.matches('details.panel')) return;   /* other page (home): normal link */
+    e.preventDefault();
+    panel.open = true;
+    panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    try { history.replaceState(null, '', '#' + a.dataset.panel); } catch { /* ignore */ }
+    const sum = panel.querySelector(':scope > summary');
+    if (sum) sum.focus({ preventScroll: true });
+  });
 
   function pageBooks(d) {
     const { club, books } = d;
@@ -1031,7 +1088,10 @@
       ${past.length ? `<h2>Okuduğumuz kitaplar</h2><div class="stack">${past.map(bookDetail).join('')}</div>` : ''}
     </div>`;
     initJournals();
-    scrollToHash((el) => el.classList.contains('book-detail'));
+    scrollToHash((el) => {
+      if (el.classList.contains('panel')) { el.open = true; return true; }
+      return el.classList.contains('book-detail');
+    });
   }
 
   /* Join flow: 1) request form, 2) WhatsApp group request, 3) admin approval. */
