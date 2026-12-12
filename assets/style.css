@@ -188,9 +188,12 @@ nav a[aria-current="page"] { background: var(--plum); color: #fff; }
 .book-detail:target { box-shadow: 0 0 0 4px var(--sand), 6px 6px 0 4px var(--plum); }
 
 /* künye table + materials */
-.kunye { width: 100%; border-collapse: collapse; margin: .5rem 0; font-size: .98rem; }
-.kunye th, .kunye td { text-align: left; padding: .4rem .6rem; border-bottom: 1.5px solid var(--line); vertical-align: top; }
-.kunye th { font: 700 1rem var(--display); color: var(--plum); width: 8.5rem; }
+/* Künye: label/value pairs, two columns on wider screens (reading order: left to right, row by row), one column on phones */
+.kunye { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; margin: .5rem 0; font-size: .98rem; }
+@media (min-width: 720px) { .kunye { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kunye > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .6rem; padding: .4rem .6rem; border-bottom: 1.5px solid var(--line); }
+.kunye dt { font: 700 1rem var(--display); color: var(--plum); }
+.kunye dd { margin: 0; }
 .materials { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-top: 1.25rem; }
 .materials figure { margin: 0; }
 .materials figcaption { font: 700 1rem var(--display); margin: .5rem 0 0; }
@@ -453,7 +456,8 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1rem 0 0; }
 .tools-title { font: 800 .95rem var(--display); margin-right: .15rem; }
 .tool { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 .95rem var(--display); text-decoration: none; box-shadow: 3px 3px 0 var(--plum); }
-.tool svg { width: 1.15rem; height: 1.15rem; stroke-width: 2.2; color: var(--plum); }
+.tool svg { display: block; width: 1.15rem; height: 1.15rem; stroke-width: 2.2; color: var(--plum); }
+.tool-ico { display: flex; flex: none; }   /* a block box, so the icon is centred on the pill instead of sitting on the text baseline */
 .tool:hover { background: var(--pink); }
 .tool:hover svg { color: var(--ink); }
 

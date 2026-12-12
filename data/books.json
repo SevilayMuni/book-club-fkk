@@ -36,6 +36,10 @@
       [
         "Kitap olarak",
         "1902, iki başka anlatıyla aynı ciltte"
+      ],
+      [
+        "Sayfa sayısı",
+        "177 sayfa (okuma takvimindeki baskı; önsöz ve Kongo Günlüğü dahil)"
       ]
     ],
     "materials": [
@@ -94,7 +98,7 @@
     "author": "J. M. Coetzee",
     "cover": "assets/img/covers/barbarlari-beklerken.webp",
     "isbn": "",
-    "pages": "200",
+    "pages": "",
     "month": "",
     "blurb": "Belirsiz bir imparatorluğun sınır kasabasında görev yapan yaşlı bir hâkim, \"barbarlar\" korkusu ve devletin buna verdiği sert karşılık karşısında vicdanıyla yüzleşir; baskı ve suç ortaklığı üzerine bir alegori.",
     "link": "",
@@ -120,8 +124,8 @@
         "Can Çağdaş, çeviri: Dost Körpe"
       ],
       [
-        "Hacim",
-        "Yaklaşık 200 sayfa, 6 bölüm"
+        "Sayfa sayısı",
+        "200 sayfa (Can Yayınları baskısı), 6 bölüm"
       ],
       [
         "Ödüller",
@@ -212,6 +216,14 @@
       [
         "İlk yayın",
         "1997"
+      ],
+      [
+        "Türkçe baskı",
+        "Can Yayınları, çeviri: İlknur Özdemir"
+      ],
+      [
+        "Sayfa sayısı",
+        "362–400 sayfa (Can Yayınları; baskıya göre değişir)"
       ]
     ],
     "materials": [

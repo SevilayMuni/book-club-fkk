@@ -984,7 +984,7 @@
     const list = bookPanels(b);
     if (!list.length) return '';
     return `<nav class="tools" aria-label="${esc(b.title)} için bölümler"><span class="tools-title">Bu kitap için:</span>${list.map((t) =>
-      `<a class="tool" href="books.html#${esc(panelId(b, t.key))}" data-panel="${esc(panelId(b, t.key))}"><span aria-hidden="true">${ICONS[t.icon]}</span>${esc(t.label)}</a>`).join('')}</nav>`;
+      `<a class="tool" href="books.html#${esc(panelId(b, t.key))}" data-panel="${esc(panelId(b, t.key))}"><span class="tool-ico" aria-hidden="true">${ICONS[t.icon]}</span><span class="tool-label">${esc(t.label)}</span></a>`).join('')}</nav>`;
   }
 
   function materialsHTML(b) {
@@ -1023,7 +1023,7 @@
     const kunye = (b.kunye || []).filter((r) => Array.isArray(r) && r.length >= 2);
     const sessions = (b.sessions || []).filter((x) => x && x.date);
     const sessionsPart = sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : '';
-    const kunyePart = kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
+    const kunyePart = kunye.length ? `<h4>Künye</h4><dl class="kunye">${kunye.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>` : '';
     const panels = [materialsHTML(b), b.status === 'past' ? '' : journalHTML(b), questionsHTML(b)].join('');
     const body = [kunyePart, sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
     return `<article class="card book-detail" id="${esc(bookId(b))}">
@@ -1031,7 +1031,7 @@
         ${coverHTML(b, 'large')}
         <div>
           <h3>${esc(b.title)}</h3>
-          <p class="byline">${esc(b.author)}${b.pages ? ` · ${esc(b.pages)} sayfa` : ''}</p>
+          <p class="byline">${esc(b.author)}</p>
           ${b.month ? `<p class="muted">${esc(b.month)}</p>` : ''}
           ${ratingHTML(b.rating)}
           ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
