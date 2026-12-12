@@ -478,3 +478,12 @@ nav a { border-radius: 10px; }
 nav a:hover { background: var(--sand); }
 nav a[aria-current="page"] { background: var(--pink); color: var(--ink); box-shadow: inset 0 -3px 0 var(--plum); }
 @media (max-width: 480px) { .brand-mark { width: 2.5rem; height: 2.5rem; font-size: .85rem; } }
+
+/* ═════════════ Single-column book card, and paragraphs that use the width they are given ═════════════
+   Order inside a book: künye, meetings, then card images, reading journal, discussion questions. */
+.book-body { grid-template-columns: minmax(0, 1fr); }
+.book-head p { max-width: none; }                 /* the short description fills the header band */
+.lede { max-width: 70ch; }                         /* page intro: was 44ch, left a wide gap on the right */
+.start-intro .lede { max-width: none; }            /* fills its own column next to the "Her kitap yeni bir başlangıç" card */
+.panel .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; }
+.book-body.solo .panel .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }

@@ -974,8 +974,8 @@
   function bookPanels(b) {
     const out = [];
     if ((b.materials || []).some((m) => m && safeUrl(m.image))) out.push({ key: 'kart', icon: 'card', label: 'Tanıtıcı kitap kartı' });
-    if ((b.questions || []).some(Boolean) || (b.questionsAfter || []).some(Boolean)) out.push({ key: 'sorular', icon: 'questions', label: 'Tartışma soruları' });
     if (b.status !== 'past') out.push({ key: 'gunluk', icon: 'journal', label: 'Okuma günlüğüm' });
+    if ((b.questions || []).some(Boolean) || (b.questionsAfter || []).some(Boolean)) out.push({ key: 'sorular', icon: 'questions', label: 'Tartışma soruları' });
     return out;
   }
 
@@ -1024,10 +1024,8 @@
     const sessions = (b.sessions || []).filter((x) => x && x.date);
     const sessionsPart = sessions.length ? `<h4>Buluşmalar</h4>${b.sessionsNote ? `<p class="muted">${esc(b.sessionsNote)}</p>` : ''}<ul class="sessions">${sessions.map((x) => `<li>${x.label ? `<strong>${esc(x.label)}</strong> · ` : ''}${esc(fmtSession(x))}</li>`).join('')}</ul>` : '';
     const kunyePart = kunye.length ? `<h4>Künye</h4><table class="kunye"><tbody>${kunye.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
-    const panels = [materialsHTML(b), questionsHTML(b), b.status === 'past' ? '' : journalHTML(b)].join('');
-    const left = [sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
-    const right = kunyePart;
-    const solo = !left.trim() || !right.trim();
+    const panels = [materialsHTML(b), b.status === 'past' ? '' : journalHTML(b), questionsHTML(b)].join('');
+    const body = [kunyePart, sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
     return `<article class="card book-detail" id="${esc(bookId(b))}">
       <div class="book-head">
         ${coverHTML(b, 'large')}
@@ -1042,9 +1040,8 @@
           ${toolsHTML(b)}
         </div>
       </div>
-      <div class="book-body${solo ? ' solo' : ''}">
-        ${left.trim() ? `<div class="b-col">${left}</div>` : ''}
-        ${right.trim() ? `<div class="b-col">${right}</div>` : ''}
+      <div class="book-body solo">
+        <div class="b-col">${body}</div>
       </div>
     </article>`;
   }
