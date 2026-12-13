@@ -500,3 +500,35 @@ nav a[aria-current="page"] { background: var(--pink); color: var(--ink); box-sha
 .start-intro .lede { max-width: none; }            /* fills its own column next to the "Her kitap yeni bir başlangıç" card */
 .panel .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; }
 .book-body.solo .panel .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+
+/* ───────────── Easier navigation (Dec 2026) ───────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Hero facts: plain text with check marks, not pills (pills on this site are clickable) */
+.facts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font: 700 1.05rem var(--display); color: var(--ink); }
+.facts li { display: inline-flex; align-items: center; gap: .4rem; }
+.facts li::before { content: "✓"; color: var(--plum); font-weight: 800; }
+.facts strong { color: var(--plum); font-weight: 800; }
+
+/* Outside links: small arrow on the button, one line saying where it opens */
+.ext { margin-left: .35rem; font-size: .9em; }
+.ext-note { margin: .1rem 0 0; font-size: .9rem; color: var(--muted); }
+.callout-suggest .callout-ext { flex-basis: 100%; text-align: right; margin-top: -.5rem; }
+@media (max-width: 480px) { .callout-suggest .callout-ext { text-align: center; } }
+
+/* Home book cards: the title is a link and there is one clear button */
+.title-link { color: inherit; text-decoration: none; }
+.title-link:hover, .title-link:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.card-hint { font-size: .92rem; color: var(--muted); margin: 0; }
+.next-book .btn-row { margin-bottom: 0; }
+
+/* Books page jump menu */
+.jump { margin: 1.25rem 0 0; }
+.jump-label { font: 800 1rem var(--display); color: var(--ink); margin: 0 0 .5rem; }
+.jump ul { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; padding: 0; list-style: none; }
+.jump a { display: flex; flex-direction: column; padding: .45rem 1.1rem; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--plum); color: var(--ink); text-decoration: none; line-height: 1.25; }
+.jump a:hover, .jump a:focus-visible { background: var(--pink); }
+.jump-status { font: 700 .8rem var(--display); color: var(--plum); text-transform: uppercase; letter-spacing: .04em; }
+.jump-title { font: 800 1.05rem var(--display); }
+#oneriler { scroll-margin-top: 130px; }   /* .book-detail already has 130px; keeps the jumped-to section clear of the sticky header */
+@media (max-width: 480px) { .jump a { flex: 1 1 100%; } .book-detail, #oneriler { scroll-margin-top: 10rem; } }

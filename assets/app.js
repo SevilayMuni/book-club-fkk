@@ -227,7 +227,7 @@
     { id: 'home', href: 'index.html', label: 'Ana sayfa' },
     { id: 'updates', href: 'updates.html', label: 'Duyurular' },
     { id: 'books', href: 'books.html', label: 'Kitaplar' },
-    { id: 'start', href: 'start.html', label: 'Buradan başlayın' },
+    { id: 'start', href: 'start.html', label: 'Nasıl katılırım?' },
   ];
 
   /* Decorative flower and sparkles for the hero (purely visual) */
@@ -255,9 +255,27 @@
     return `<div class="cover v${hue(b.title) % 3} ${size}${src ? ' has-img' : ''}" aria-hidden="true">${img}<span class="cover-title">${esc(b.title)}</span><span class="cover-author">${esc(b.author)}</span></div>`;
   }
 
+  /* Where an outside link leads, said next to it so the new tab is no surprise. */
+  function extWhere(url) {
+    const u = String(url || '');
+    if (/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(u)) return 'Google Form';
+    if (/^https:\/\/(chat\.whatsapp\.com|wa\.me|api\.whatsapp\.com)\//.test(u)) return 'WhatsApp';
+    if (/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u)) return 'Google E-Tablolar';
+    return '';
+  }
+  /* Visible "↗" plus spoken text; `where` is e.g. "Google Form". */
+  const extMark = (url) => {
+    const w = extWhere(url);
+    return `<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (${w ? w + ', ' : ''}yeni sekmede açılır)</span>`;
+  };
+  const extNote = (url) => {
+    const w = extWhere(url);
+    return w ? `<p class="ext-note">${esc(w)} yeni sekmede açılır.</p>` : '';
+  };
+
   function joinButton(club, cls = 'btn btn-cta btn-lg') {
     const url = safeUrl(club.joinFormLink);
-    return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(club.joinLabel || 'Katılım isteği gönderin')}</a>` : '';
+    return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(club.joinLabel || 'Katılım isteği gönderin')}${extMark(url)}</a>` : '';
   }
 
   function meetingShareUrl(m) {
@@ -382,9 +400,10 @@
 
   /* ---------- pages ---------- */
   /* "Per-book participation, free" reassurance: short badges + a longer block. */
-  function perksHTML(club) {
-    const list = (club.perks || []).filter(Boolean);
-    return list.length ? `<ul class="perks" aria-label="Kulüp hakkında">${list.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+  /* Plain text with check marks, deliberately not pill-shaped: pills on this site are buttons. */
+  function factsHTML(items) {
+    const list = items.filter(Boolean);
+    return list.length ? `<ul class="facts" aria-label="Kulüp hakkında">${list.map((p) => `<li>${p}</li>`).join('')}</ul>` : '';
   }
 
   function commitmentHTML(club, id) {
@@ -412,21 +431,22 @@
           ${coverHTML(feature)}
           <div>
             <p class="label">${current ? 'Şu an okuyoruz' : 'Son okuduğumuz kitap'}</p>
-            <h3>${esc(feature.title)}</h3>
+            <h3><a class="title-link" href="books.html#${esc(bookId(feature))}">${esc(feature.title)}</a></h3>
             <p class="byline">${esc(feature.author)}</p>
             ${current && feature.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(feature.finishBy)}</p>` : ''}
             <p class="muted">${esc(feature.blurb || '')}</p>
-            ${toolsHTML(feature)}
-            <p><a href="books.html#${esc(bookId(feature))}">Kitabın tüm ayrıntıları →</a></p>
+            <div class="btn-row"><a class="btn btn-primary" href="books.html#${esc(bookId(feature))}">Kitaba git →</a></div>
+            <p class="card-hint">Kitap kartı, okuma günlüğü ve tartışma soruları kitabın sayfasında.</p>
           </div>
         </article>`
       : `<article class="card"><p class="label">Şu an okuyoruz</p><h3>Yakında duyurulacak</h3><p class="muted">Sıradaki kitap için Duyurular sayfasına göz atın.</p></article>`;
 
-    const stats = [
-      club.memberCount ? `<li><strong>${esc(club.memberCount)}</strong> okur</li>` : '',
-      readCount ? `<li><strong>${readCount}</strong> kitap</li>` : '',
-      '<li>Çevrimiçi buluşma</li>',
-    ].join('');
+    const facts = factsHTML([
+      ...(club.perks || []).filter(Boolean).map(esc),
+      'Çevrimiçi buluşma',
+      club.memberCount ? `<strong>${esc(club.memberCount)}</strong> okur` : '',
+      readCount ? `<strong>${readCount}</strong> kitap` : '',
+    ]);
 
     const join = joinButton(club);
     $('#app').innerHTML = `
@@ -434,22 +454,20 @@
         <h1>${esc(club.name)}</h1>
         <p class="slogan">${esc(club.tagline || '')}</p>
         <p class="lede">${esc(club.about || '')}</p>
-        ${perksHTML(club)}
+        ${facts}
         ${join && club.joinQuestion ? `<p class="ask">${esc(club.joinQuestion)}</p>` : ''}
-        <div class="btn-row">${join}<a class="btn btn-lg" href="start.html">Nasıl işliyoruz?</a></div>
-        ${join && club.joinNote ? `<p class="join-note">${esc(club.joinNote)} <a href="start.html#katilim">Adımları görün →</a></p>` : ''}
-        <ul class="stats">${stats}</ul>
+        <div class="btn-row">${join}<a class="btn btn-lg" href="start.html">Nasıl katılırım?</a></div>
+        ${join && club.joinNote ? `<p class="join-note">${esc(club.joinNote)} ${extWhere(club.joinFormLink) ? `Katılım formu ${esc(extWhere(club.joinFormLink))} olarak yeni sekmede açılır. ` : ''}<a href="start.html#katilim">Adımları görün →</a></p>` : ''}
       </div></section>
-      ${commitmentHTML(club, 'taahhut') ? `<section class="wrap commit-wrap">${commitmentHTML(club, 'taahhut')}</section>` : ''}
       <section class="wrap grid-2" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
-      ${(club.highlights || []).length ? `<section class="wrap" aria-labelledby="neler"><h2 id="neler">Kulüpte neler var?</h2>
-        <div class="tiles">${club.highlights.map((h) => `<div class="tile"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div></section>` : ''}
+      ${next ? `<section class="wrap" aria-labelledby="upnext"><h2 id="upnext">Sıradaki kitap</h2>
+        <article class="card next-book">${coverHTML(next, 'small')}<div><h3><a class="title-link" href="books.html#${esc(bookId(next))}">${esc(next.title)}</a></h3><p class="byline">${esc(next.author)}</p><p class="muted">${esc(next.blurb || '')}</p>${next.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(next.finishBy)}</p>` : ''}<div class="btn-row"><a class="btn" href="books.html#${esc(bookId(next))}">Kitaba göz atın →</a></div></div></article></section>` : ''}
       <section class="wrap" aria-labelledby="latest">
         <div class="section-head"><h2 id="latest">Son duyurular</h2><a href="updates.html">Tüm duyurular →</a></div>
         <div class="stack cards-grid">${updates.length ? updates.map((u) => updateCard(u, false)).join('') : '<p class="muted">Henüz duyuru yok.</p>'}</div>
       </section>
-      ${next ? `<section class="wrap" aria-labelledby="upnext"><h2 id="upnext">Sıradaki kitap</h2>
-        <article class="card next-book">${coverHTML(next, 'small')}<div><h3>${esc(next.title)}</h3><p class="byline">${esc(next.author)}</p><p class="muted">${esc(next.blurb || '')}</p>${next.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(next.finishBy)}</p>` : ''}</div></article></section>` : ''}
+      ${(club.highlights || []).length ? `<section class="wrap" aria-labelledby="neler"><h2 id="neler">Kulüpte neler var?</h2>
+        <div class="tiles">${club.highlights.map((h) => `<div class="tile"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div></section>` : ''}
     `;
   }
 
@@ -1074,10 +1092,15 @@
       <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
       <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>` : '';
 
-    const suggestBox = suggest ? `<div class="callout callout-suggest"><div class="callout-text"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><strong>Aklınızda bir kitap mı var?</strong><span class="callout-sub">Gelecek aylar için bir kitap önerin.</span></span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin →</a></div>` : '';
+    const suggestBox = suggest ? `<div class="callout callout-suggest"><div class="callout-text"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><strong>Aklınızda bir kitap mı var?</strong><span class="callout-sub">Gelecek aylar için bir kitap önerin.</span></span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin${extMark(suggest)}</a>${extWhere(suggest) ? `<p class="ext-note callout-ext">${esc(extWhere(suggest))} yeni sekmede açılır.</p>` : ''}</div>` : '';
+    /* Jump menu: the page is long (several books, each with panels), so let people go straight to one. */
+    const STATUS = { current: 'Şu an okuyoruz', next: 'Sıradaki', past: 'Okuduk' };
+    const jumpList = [...current, ...next, ...past];
+    const jump = jumpList.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki kitaplar"><p class="jump-label">Kitaba atlayın:</p><ul>${jumpList.map((b) => `<li><a href="#${esc(bookId(b))}"><span class="jump-status">${STATUS[b.status] || ''}</span><span class="jump-title">${esc(b.title)}</span></a></li>`).join('')}${embed ? '<li><a href="#oneriler"><span class="jump-status">Liste</span><span class="jump-title">Kitap önerileri</span></a></li>' : ''}</ul></nav>` : '';
     $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>
       <p class="lede">${esc(club.booksIntro || 'Her kitap için tanıtıcı kitap kartları hazırlıyoruz.')}</p>
+      ${jump}
       ${suggestBox}
       ${current.length ? `<h2>Şu an okuyoruz</h2><div class="stack">${current.map(bookDetail).join('')}</div>` : ''}
       ${next.length ? `<h2>Sıradaki kitaplar</h2><div class="stack">${next.map(bookDetail).join('')}</div>` : ''}
@@ -1100,10 +1123,10 @@
       <ol class="steps join-steps">
         <li><strong>Katılım formunu doldurun</strong>
           <span>Formda WhatsApp'ta görünen adınızı ve numaranızı yazın; grup isteğinizi bununla eşleştiriyoruz. Yanıtlarınız bu sitede yayınlanmaz.</span>
-          ${form ? `<div class="btn-row">${form}</div>` : ''}</li>
+          ${form ? `<div class="btn-row">${form}</div>${extNote(club.joinFormLink)}` : ''}</li>
         <li><strong>WhatsApp grubuna katılma isteği gönderin</strong>
           <span>${group ? 'Formu gönderdikten sonra gruba katılma isteği gönderin.' : 'Formu gönderdikten sonra size grup bağlantısı iletilir.'} Gruba giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.</span>
-          ${group ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(group)}" target="_blank" rel="noopener noreferrer">WhatsApp grubuna katılma isteği</a></div>` : ''}</li>
+          ${group ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(group)}" target="_blank" rel="noopener noreferrer">WhatsApp grubuna katılma isteği${extMark(group)}</a></div>${extNote(group)}` : ''}</li>
         <li><strong>Onaydan sonra gruptasınız</strong>
           <span>Tarih anketleri, kitap duyuruları ve toplantıdan önce Google Meet bağlantısı grupta paylaşılır.</span></li>
       </ol>`;
@@ -1116,12 +1139,12 @@
     const posterBox = poster ? `<section><h2>Davet afişi</h2><figure class="poster"><a href="${esc(poster)}" target="_blank" rel="noopener noreferrer"><img src="${esc(poster)}" alt="${esc(club.posterAlt || 'Kulüp davet afişi')}" loading="lazy"></a><figcaption><a href="${esc(poster)}" download>Afişi indirin</a> ve arkadaşlarınızla paylaşın.</figcaption></figure></section>` : '';
     const meeting = State.polls.length || State.upcoming[0] ? `<section><h2>Buluşma ve anket</h2>${meetingColumn()}</section>` : '';
     $('#app').innerHTML = `<div class="wrap">
-      <h1>Buradan başlayın</h1>
+      <h1>Nasıl katılırım?</h1>
       <div class="start-intro">
         <div>
           <p class="lede">${esc(club.about || '')}</p>
           ${club.audience ? `<p>${esc(club.audience)}</p>` : ''}
-          ${joinButton(club, 'btn btn-cta btn-lg') ? `<div class="btn-row">${joinButton(club, 'btn btn-cta btn-lg')}<a class="btn btn-lg" href="#katilim">Adımları görün</a></div>` : ''}
+          ${joinButton(club, 'btn btn-cta btn-lg') ? `<div class="btn-row">${joinButton(club, 'btn btn-cta btn-lg')}<a class="btn btn-lg" href="#katilim">Adımları görün</a></div>${extNote(club.joinFormLink)}` : ''}
         </div>
         ${commitmentHTML(club, 'taahhut')}
       </div>
@@ -1258,7 +1281,7 @@
       const today = todayInTz(State.tz);
       State.polls = meetings.filter((m) => m && !m.date && m.poll && (!m.poll.deadline || m.poll.deadline >= today));
 
-      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', start: 'Buradan başlayın', admin: 'Duyuru yazın' };
+      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', start: 'Nasıl katılırım?', admin: 'Duyuru yazın' };
       document.title = titles[page] ? `${titles[page]} · ${club.name}` : club.name;
       renderChrome(club, page, placeholdersLeft(club, meetings));
 

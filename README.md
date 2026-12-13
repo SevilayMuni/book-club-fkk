@@ -24,7 +24,7 @@ Everything you edit lives in four files in `data/`. The pages themselves do not 
   - `joinFormLink`: your Google Form for join requests (the red **Katılım isteği gönderin** button). In the form, ask for the name and phone number as they appear in WhatsApp, so you can match each group request to a form response.
   - `whatsappGroupLink`: the group invite link (`https://chat.whatsapp.com/...`). In WhatsApp, turn on **Group settings → Approve new participants**, so nobody enters without your approval. To keep the link off the site entirely, set it to `""` and paste it into the form's confirmation message instead; the Start page then says the link is sent after the form.
   - `joinNote` is the short rule under the home page button. `joinLabel` is the button text.
-  - `memberCount` (the "11 okur" badge), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
+  - `memberCount` (the "11 okur" fact in the home page hero), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
 - `data/meetings.json` and `data/updates.json`: replace the sample entries.
 - In the HTML files, the `<title>` and `og:` lines near the top control the WhatsApp link preview. The preview picture is `assets/img/og-kulup.jpg` (1200 x 630). The `og:image` address is written in full (`https://sevilaymuni.github.io/book-club-fkk/...`), so change it if you move to another address or a custom domain.
 
