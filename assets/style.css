@@ -156,6 +156,9 @@ nav a[aria-current="page"] { background: var(--plum); color: #fff; }
 .tile h3 { font-size: 1.2rem; }
 .tile h3::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .4em; vertical-align: -.12em; background: var(--red); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 .tile p { margin: 0; color: var(--muted); }
+/* Short feature tiles: centred, so the space left and right of every line is equal (ragged-right left a wider gap on the right) */
+.tile { text-align: center; }
+.tile p { text-wrap: balance; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0; }
 .chip { font: 700 .95rem var(--display); cursor: pointer; padding: .15rem .95rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
