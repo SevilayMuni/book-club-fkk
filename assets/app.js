@@ -423,7 +423,6 @@
     const lastRead = books.find((b) => b.status === 'past');   /* list newest first */
     const feature = current || lastRead;
     const next = books.find((b) => b.status === 'next');
-    const readCount = books.filter((b) => b.status === 'past' || b.status === 'current').length;
     const updates = sortUpdates(d.updates).slice(0, 3);
 
     const featureCard = feature
@@ -445,7 +444,6 @@
       ...(club.perks || []).filter(Boolean).map(esc),
       'Çevrimiçi buluşma',
       club.memberCount ? `<strong>${esc(club.memberCount)}</strong> okur` : '',
-      readCount ? `<strong>${readCount}</strong> kitap` : '',
     ]);
 
     const join = joinButton(club);
@@ -1122,13 +1120,13 @@
     return `<h2 id="katilim">${esc(club.joinQuestion || 'Nasıl katılırım?')}</h2>
       <ol class="steps join-steps">
         <li><strong>Katılım formunu doldurun</strong>
-          <span>Formda WhatsApp'ta görünen adınızı ve numaranızı yazın; grup isteğinizi bununla eşleştiriyoruz. Yanıtlarınız bu sitede yayınlanmaz.</span>
+          <span>Formda WhatsApp'ta görünen adınızı ve numaranızı yazın; katılma isteğinizi bununla eşleştiriyoruz. Yanıtlarınız bu sitede yayınlanmaz.</span>
           ${form ? `<div class="btn-row">${form}</div>${extNote(club.joinFormLink)}` : ''}</li>
-        <li><strong>WhatsApp grubuna katılma isteği gönderin</strong>
-          <span>${group ? 'Formu gönderdikten sonra gruba katılma isteği gönderin.' : 'Formu gönderdikten sonra size grup bağlantısı iletilir.'} Gruba giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.</span>
-          ${group ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(group)}" target="_blank" rel="noopener noreferrer">WhatsApp grubuna katılma isteği${extMark(group)}</a></div>${extNote(group)}` : ''}</li>
-        <li><strong>Onaydan sonra gruptasınız</strong>
-          <span>Tarih anketleri, kitap duyuruları ve toplantıdan önce Google Meet bağlantısı grupta paylaşılır.</span></li>
+        <li><strong>WhatsApp topluluğumuza katılma isteği gönderin</strong>
+          <span>${group ? 'Formu gönderdikten sonra topluluğa katılma isteği gönderin.' : 'Formu gönderdikten sonra size topluluk bağlantısı iletilir.'} Topluluğa giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.</span>
+          ${group ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(group)}" target="_blank" rel="noopener noreferrer">WhatsApp topluluğuna katılma isteği${extMark(group)}</a></div>${extNote(group)}` : ''}</li>
+        <li><strong>Onaydan sonra topluluktasınız</strong>
+          <span>Tarih anketleri, kitap duyuruları ve toplantıdan önce Google Meet bağlantısı topluluktaki kulüp grubunda paylaşılır.</span></li>
       </ol>`;
   }
 

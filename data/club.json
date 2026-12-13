@@ -18,12 +18,12 @@
       "Kulüp tamamen ücretsizdir; üyelik ücreti yoktur."
     ]
   },
-  "memberCount": 11,
+  "memberCount": 14,
   "joinQuestion": "Aramıza katılmak ister misiniz?",
   "joinLabel": "Katılım isteği gönderin",
   "joinFormLink": "https://forms.gle/ESTz6gam7A53D4ye6",
-  "whatsappGroupLink": "https://chat.whatsapp.com/L1R4UO2Va6MD2xALlA6szG",
-  "joinNote": "Önce katılım formunu doldurun, ardından WhatsApp grubuna katılma isteği gönderin. Gruba giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.",
+  "whatsappGroupLink": "https://chat.whatsapp.com/Hsjtsgm1O3g20wkEQKi41n",
+  "joinNote": "Önce katılım formunu doldurun, ardından WhatsApp topluluğumuza katılma isteği gönderin. Topluluğa giriş yönetici onayıyla olur; formu doldurmayanların istekleri onaylanmaz.",
   "contactEmail": "",
   "suggestBookLink": "https://forms.gle/RTQTNtrtxGArAbRa8",
   "suggestionsEmbed": "",
@@ -68,8 +68,8 @@
     }
   ],
   "firstSteps": [
-    "Katılım formunu doldurun, ardından WhatsApp grubuna katılma isteği gönderin.",
-    "Yöneticiler isteğinizi onaylayınca gruba girersiniz. Tarih anketleri ve toplantı bağlantısı orada paylaşılır.",
+    "Katılım formunu doldurun, ardından WhatsApp topluluğumuza katılma isteği gönderin.",
+    "Yöneticiler isteğinizi onaylayınca topluluğa girersiniz. Tarih anketleri ve toplantı bağlantısı topluluktaki kulüp grubunda paylaşılır.",
     "Kitaplar sayfasından okunacak kitabı ve tanıtıcı kitap kartını inceleyin. Kitap ilginizi çekmiyorsa o kitabı atlayıp bir sonrakini bekleyebilirsiniz.",
     "Tarih anketini doldurun. En çok seçilen tarihte buluşuyoruz.",
     "Buluşmayı takviminize ekleyin; toplantıdan önce WhatsApp grubuna gelen Google Meet bağlantısıyla katılın."
@@ -94,8 +94,8 @@
       "a": "Hayır, kulüp tamamen ücretsizdir. Üyelik ücreti yoktur."
     },
     {
-      "q": "Gruba nasıl katılırım?",
-      "a": "Önce katılım formunu doldurun, sonra WhatsApp grubuna katılma isteği gönderin. İstekler yönetici onayıyla kabul edilir; formu doldurmadan gelen istekler onaylanmaz."
+      "q": "WhatsApp topluluğuna nasıl katılırım?",
+      "a": "Önce katılım formunu doldurun, sonra WhatsApp topluluğumuza katılma isteği gönderin. İstekler yönetici onayıyla kabul edilir; formu doldurmadan gelen istekler onaylanmaz."
     },
     {
       "q": "Kimler katılabilir?",
