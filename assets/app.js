@@ -1092,10 +1092,10 @@
       <div class="embed"><iframe src="${esc(embed)}" title="Kitap önerileri listesi" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
       <p><a href="${esc(embed)}" target="_blank" rel="noopener noreferrer">Listeyi yeni sekmede açın →</a></p>` : '';
 
-    const suggestBox = suggest ? `<div class="callout callout-suggest"><div class="callout-text"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><strong>Aklınızda bir kitap mı var?</strong><span class="callout-sub">Gelecek aylar için bir kitap önerin.</span></span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin${extMark(suggest)}</a>${extWhere(suggest) ? `<p class="ext-note callout-ext">${esc(extWhere(suggest))} yeni sekmede açılır.</p>` : ''}</div>` : '';
+    const suggestBox = suggest ? `<div class="callout callout-suggest"><div class="callout-text"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span><strong>Aklınızda bir kitap mı var?</strong><span class="callout-sub">Gelecek aylar için bir kitap önerin.${extWhere(suggest) ? ` <span class="ext-inline">(${esc(extWhere(suggest))}, yeni sekmede açılır)</span>` : ''}</span></span></div><a class="btn btn-primary" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer">Kitap önerin${extMark(suggest)}</a></div>` : '';
     /* Jump menu: the page is long (several books, each with panels), so let people go straight to one. */
     const STATUS = { current: 'Şu an okuyoruz', next: 'Sıradaki', past: 'Okuduk' };
-    const jumpList = [...current, ...next, ...past];
+    const jumpList = [...past.slice().reverse(), ...current, ...next];   /* reading order, oldest first */
     const jump = jumpList.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki kitaplar"><p class="jump-label">Kitaba atlayın:</p><ul>${jumpList.map((b) => `<li><a href="#${esc(bookId(b))}"><span class="jump-status">${STATUS[b.status] || ''}</span><span class="jump-title">${esc(b.title)}</span></a></li>`).join('')}${embed ? '<li><a href="#oneriler"><span class="jump-status">Liste</span><span class="jump-title">Kitap önerileri</span></a></li>' : ''}</ul></nav>` : '';
     $('#app').innerHTML = `<div class="wrap">
       <h1>Kitaplar</h1>

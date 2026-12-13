@@ -351,14 +351,14 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 .callout-text strong { display: block; font: 800 1.2rem var(--display); color: var(--ink); }
 .callout-text span { color: var(--muted); }
 /* Book suggestion box: larger type, solid border and shadow so it reads as an invitation, not a footnote */
-.callout.callout-suggest { background: var(--paper); border: 2.5px solid var(--plum); box-shadow: 6px 6px 0 var(--pink); padding: 1.4rem 1.6rem; gap: 1rem 2rem; }
-.callout-suggest .callout-text { display: flex; align-items: center; gap: 1rem; }
-.callout-suggest .callout-ico { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--pink); border: 2.5px solid var(--plum); color: var(--plum); }
-.callout-suggest .callout-ico svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.callout-suggest strong { font-size: clamp(1.35rem, 3.2vw, 1.7rem); line-height: 1.2; color: var(--plum); }
-.callout-suggest .callout-text .callout-sub { display: block; margin-top: .15rem; font-size: 1.12rem; color: var(--ink); }
-.callout-suggest .btn { font-size: 1.15rem; padding: .7rem 1.5rem; }
-@media (max-width: 480px) { .callout-suggest .btn { width: 100%; justify-content: center; text-align: center; } .callout-suggest .callout-ico { width: 2.8rem; height: 2.8rem; } }
+.callout.callout-suggest { background: var(--paper); border: 2.5px solid var(--plum); box-shadow: 4px 4px 0 var(--pink); padding: .8rem 1.2rem; gap: .6rem 1.5rem; }
+.callout-suggest .callout-text { display: flex; align-items: center; gap: .8rem; }
+.callout-suggest .callout-ico { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--pink); border: 2.5px solid var(--plum); color: var(--plum); }
+.callout-suggest .callout-ico svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.callout-suggest strong { font-size: 1.25rem; line-height: 1.2; color: var(--plum); }
+.callout-suggest .callout-text .callout-sub { display: block; margin-top: .1rem; font-size: 1rem; color: var(--ink); }
+.callout-suggest .ext-inline { color: var(--muted); font-size: .9rem; }
+@media (max-width: 480px) { .callout-suggest .btn { width: 100%; justify-content: center; text-align: center; }  }
 .callout .btn { flex: none; }
 
 /* Announcements: date column on the left, readable measure on the right */
@@ -513,8 +513,6 @@ nav a[aria-current="page"] { background: var(--pink); color: var(--ink); box-sha
 /* Outside links: small arrow on the button, one line saying where it opens */
 .ext { margin-left: .35rem; font-size: .9em; }
 .ext-note { margin: .1rem 0 0; font-size: .9rem; color: var(--muted); }
-.callout-suggest .callout-ext { flex-basis: 100%; text-align: right; margin-top: -.5rem; }
-@media (max-width: 480px) { .callout-suggest .callout-ext { text-align: center; } }
 
 /* Home book cards: the title is a link and there is one clear button */
 .title-link { color: inherit; text-decoration: none; }
