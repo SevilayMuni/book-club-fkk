@@ -1,7 +1,11 @@
 [
   {
-    "status": "current",
+    "status": "past",
     "title": "Karanlığın Yüreği",
+    "rating": {
+      "score": 7,
+      "max": 10
+    },
     "author": "Joseph Conrad",
     "cover": "assets/img/covers/karanligin-yuregi.webp",
     "isbn": "",
@@ -93,7 +97,7 @@
     "readingPlanNote": "15 Aralık buluşmasına rahatça yetişmeniz için önerilen okuma takvimi. Önsöz ve Kongo Günlüğü isteğe bağlıdır."
   },
   {
-    "status": "next",
+    "status": "current",
     "title": "Barbarları Beklerken",
     "author": "J. M. Coetzee",
     "cover": "assets/img/covers/barbarlari-beklerken.webp",
