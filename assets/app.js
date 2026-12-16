@@ -492,7 +492,7 @@
         ${join && club.joinQuestion ? `<p class="ask">${esc(club.joinQuestion)}</p>` : ''}
         <div class="btn-row">${join}<a class="btn btn-lg" href="start.html">Nasıl katılırım?</a></div>
         ${join && club.joinNote ? `<p class="join-note">${esc(club.joinNote)} ${extWhere(club.joinFormLink) ? `Katılım formu ${esc(extWhere(club.joinFormLink))} olarak yeni sekmede açılır. ` : ''}<a href="start.html#katilim">Adımları görün →</a></p>` : ''}
-        </div><img class="hero-bust" src="assets/img/bust.svg" width="600" height="826" alt="Yuvarlak gözlüklü, inci kolyeli, topuzuna kalem takmış bir büst; önünde kapağında FKK yazan açık bir kitap">
+        </div><img class="hero-bust" src="assets/img/bust-2.svg" width="600" height="826" alt="Gülümseyen, yuvarlak gözlüklü, inci kolyeli, topuzuna kalem takmış bir büst; önünde kapağında FKK yazan açık bir kitap">
       </div></section>
       <section class="wrap ${State.polls.length || State.upcoming.length ? 'grid-2' : 'stack'}" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
       ${shelfHTML(shelf, picked, safeUrl(club.suggestBookLink))}
