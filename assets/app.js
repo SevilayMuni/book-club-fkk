@@ -225,8 +225,8 @@
   /* ---------- shared UI pieces ---------- */
   const PAGES = [
     { id: 'home', href: 'index.html', label: 'Ana sayfa' },
-    { id: 'updates', href: 'updates.html', label: 'Duyurular' },
     { id: 'books', href: 'books.html', label: 'Kitaplar' },
+    { id: 'updates', href: 'updates.html', label: 'Duyurular' },
     { id: 'start', href: 'start.html', label: 'Nasıl katılırım?' },
   ];
 
@@ -235,6 +235,13 @@
   const FLOWER = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#F7ACCF" stroke="#77567A" stroke-width="2.5">${[0, 45, 90, 135, 180, 225, 270, 315]
     .map((a) => `<ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(${a} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="13" fill="#F7DBA7" stroke="#77567A" stroke-width="2.5" stroke-dasharray="3 3"/></svg>`;
   const HERO_DECO = `<div class="deco deco-flower">${FLOWER}</div><div class="deco deco-star-a">${SPARK('#77567A')}</div><div class="deco deco-star-b">${SPARK('#FF0035')}</div><div class="deco deco-star-c">${SPARK('#F7DBA7')}</div>`;
+
+  /* Glitter layer (purely visual); where it shows is decided in style.css */
+  /* Retro window title bar (purely visual). No digits in names: the pixel font's 2 and 5 read as 8 and S. */
+  const winBar = (name) => `<div class="window-bar" aria-hidden="true"><span>${esc(name)}.txt</span><svg width="58" height="14" viewBox="0 0 58 14"><path d="M2 12H14M24 2H36V12H24zM46 2L57 12M57 2L46 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>`;
+  const GLITTER = '<span class="glitter" aria-hidden="true"></span>';
+  /* Page title with glitter in the empty space beside it */
+  const pageTop = (title) => `<div class="page-top"><h1>${esc(title)}</h1>${GLITTER}</div>`;
 
   function hue(str) {
     let h = 0;
@@ -320,8 +327,8 @@
   function meetingColumn() {
     const parts = State.polls.map(pollCard);
     if (State.upcoming[0]) parts.push(meetingCard(State.upcoming[0], 0));
-    if (!parts.length) {
-      parts.push(`<article class="card"><p class="label">Sıradaki buluşma</p><h3>Henüz planlanmadı</h3><p class="muted">Yeni tarihler ve anketler Duyurular sayfasında paylaşılır.</p></article>`);
+    if (!parts.length) {   /* nothing planned: one slim row instead of a half-empty card */
+      return `<article class="card slim"><p class="label">Sıradaki buluşma</p><p><strong>Henüz planlanmadı.</strong> Yeni tarihler ve anketler Duyurular sayfasında paylaşılır.</p><a class="btn btn-small" href="updates.html">Duyurulara bakın →</a></article>`;
     }
     return `<div class="stack">${parts.join('')}</div>`;
   }
@@ -338,10 +345,10 @@
     const wa = 'https://wa.me/?text=' + encodeURIComponent(`${u.title}\n${url}`);
     const first = String(u.body || '').split(/\n{2,}/)[0] || '';
     const excerpt = first.length > 170 ? first.slice(0, 170).replace(/\s+\S*$/, '') + '…' : first;
-    return `<article class="card update${u.pinned ? ' pinned' : ''}" id="${esc(u.id)}" data-tag="${esc(u.tag || '')}">
+    return `<article class="card update${full ? ' win' : ''}${u.pinned ? ' pinned' : ''}" id="${esc(u.id)}" data-tag="${esc(u.tag || '')}">${full ? winBar(slugify(u.tag || 'duyuru').replace(/[0-9]/g, '')) : ''}
       <p class="label">${u.pinned ? '<span class="badge badge-accent">Önemli</span> ' : ''}${u.tag ? `<span class="tag">${esc(u.tag)}</span> ` : ''}<time datetime="${esc(u.date)}">${fmtDate(u.date)}</time></p>
-      <h3>${full ? esc(u.title) : `<a href="updates.html#${esc(u.id)}">${esc(u.title)}</a>`}</h3>
-      ${full ? `<div class="prose">${bodyHTML(u.body)}</div>
+      ${full ? '<div class="u-main">' : ''}<h3>${full ? esc(u.title) : `<a href="updates.html#${esc(u.id)}">${esc(u.title)}</a>`}</h3>
+      ${full ? `<div class="prose">${bodyHTML(u.body)}</div></div>
         <div class="btn-row share">
           <a class="btn btn-small" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp'ta paylaş</a>
           <button class="btn btn-small" type="button" data-copy="${esc(url)}">Bağlantıyı kopyala</button>
@@ -377,7 +384,7 @@
         <nav aria-label="Ana menü"><ul>${nav}</ul></nav>
       </div>`;
     const mail = club.contactEmail ? safeUrl('mailto:' + club.contactEmail) : '';
-    $('#site-footer').innerHTML = `<div class="wrap foot">
+    $('#site-footer').innerHTML = `<span class="silver-night" aria-hidden="true"></span>${club.tagline ? `<p class="wrap foot-motto">${esc(club.tagline)}</p>` : ''}<div class="wrap foot">
       <p><strong>${esc(club.name)}</strong> · ${new Date().getFullYear()}</p>
       <p class="foot-links">${joinButton(club, 'link')}${mail ? ` <a href="${esc(mail)}">E-posta ile ulaşın</a>` : ''}</p>
     </div>`;
@@ -410,11 +417,39 @@
     const c = club.commitment;
     if (!c || !c.title) return '';
     const points = (c.points || []).filter(Boolean);
-    return `<div class="commit" role="region" aria-labelledby="${id}">
+    return `<div class="commit win" role="region" aria-labelledby="${id}">${winBar('hos-geldiniz')}
         <h2 id="${id}">${esc(c.title)}</h2>
         ${c.text ? `<p>${esc(c.text)}</p>` : ''}
         ${points.length ? `<ul class="commit-points">${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
       </div>`;
+  }
+
+  /* ---------- bookshelf (home page) ----------
+     Every book in data/books.json is a spine; colours repeat in this order: [cover, lettering]. */
+  const SPINES = [['#F7ACCF', '#2F323A'], ['#77567A', '#FFFFFF'], ['#CF1F49', '#FFFFFF'], ['#2F323A', '#F7DBA7'], ['#D3BBDB', '#2F323A']];
+  const SHELF_STATUS = { current: 'Şu an okuyoruz', next: 'Sıradaki kitap', past: 'Okuduk' };
+
+  function shelfCardHTML(b) {
+    return `${winBar(slugify(b.title))}
+      <div class="window-body">${coverHTML(b, 'small')}
+        <div><p class="label">${SHELF_STATUS[b.status] || ''}</p><h3>${esc(b.title)}</h3><p class="byline">${esc(b.author)}</p></div>
+        <p>${esc(b.blurb || '')}</p>
+        ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
+        ${ratingHTML(b.rating)}
+        <a class="btn btn-primary" href="books.html#${esc(bookId(b))}">Kitaba göz atın →</a></div>`;
+  }
+
+  function shelfHTML(list, picked, suggest) {
+    if (!list.length) return '';
+    const spines = list.map((b, i) => {
+      const [cover, text] = SPINES[i % SPINES.length];
+      const len = String(b.title).length;
+      const height = Math.min(390, Math.max(300, 150 + len * 9) + (i * 37) % 45);
+      return `<button class="spine" type="button" data-spine="${i}" aria-pressed="${b === picked}" style="--cover:${cover};--text:${text};--height:${height}px;--width:${len > 26 ? 108 : 84 + (i * 11) % 22}px"><span class="spine-title">${esc(b.title)}</span><span class="sr-only">, ${esc(b.author)}</span></button>`;
+    }).join('');
+    return `<section class="wrap" aria-labelledby="shelf"><h2 id="shelf">Kitaplık</h2><p class="muted">Kartını görmek için bir kitap seçin.</p>
+      <div class="library">${GLITTER}<div class="shelf"><div class="books">${spines}${suggest ? `<a class="spine-slot" href="${esc(suggest)}" target="_blank" rel="noopener noreferrer"><span>Kitap önerin</span><span class="sr-only"> (${extWhere(suggest) ? extWhere(suggest) + ', ' : ''}yeni sekmede açılır)</span></a>` : ''}</div><div class="board"></div></div>
+      <article class="window" id="shelf-card" aria-live="polite">${shelfCardHTML(picked)}</article></div></section>`;
   }
 
   function pageHome(d) {
@@ -423,10 +458,12 @@
     const lastRead = books.find((b) => b.status === 'past');   /* list newest first */
     const feature = current || lastRead;
     const next = books.find((b) => b.status === 'next');
+    const shelf = ['past', 'current', 'next'].flatMap((st) => { const l = books.filter((b) => b.status === st); return st === 'past' ? l.reverse() : l; });
+    const picked = next || lastRead || books[0];   /* the current book already has its own card above */
     const updates = sortUpdates(d.updates).slice(0, 3);
 
     const featureCard = feature
-      ? `<article class="card now-reading">
+      ? `<article class="card win">${winBar(current ? 'su-an-okuyoruz' : 'son-okudugumuz')}<div class="now-reading">
           ${coverHTML(feature)}
           <div>
             <p class="label">${current ? 'Şu an okuyoruz' : 'Son okuduğumuz kitap'}</p>
@@ -436,30 +473,29 @@
             <p class="muted">${esc(feature.blurb || '')}</p>
             <div class="btn-row"><a class="btn btn-primary" href="books.html#${esc(bookId(feature))}">Kitaba git →</a></div>
             <p class="card-hint">Kitap kartı, okuma günlüğü ve tartışma soruları kitabın sayfasında.</p>
-          </div>
+          </div></div>
         </article>`
       : `<article class="card"><p class="label">Şu an okuyoruz</p><h3>Yakında duyurulacak</h3><p class="muted">Sıradaki kitap için Duyurular sayfasına göz atın.</p></article>`;
 
     const facts = factsHTML([
       ...(club.perks || []).filter(Boolean).map(esc),
       'Çevrimiçi buluşma',
-      club.memberCount ? `<strong>${esc(club.memberCount)}</strong> okur` : '',
+      club.memberCount ? `${esc(club.memberCount)} okur` : '',
     ]);
 
     const join = joinButton(club);
     $('#app').innerHTML = `
-      <section class="hero">${HERO_DECO}<div class="wrap">
+      <section class="hero">${HERO_DECO}${GLITTER}<div class="wrap hero-grid"><div>
         <h1>${esc(club.name)}</h1>
-        <p class="slogan">${esc(club.tagline || '')}</p>
-        <p class="lede">${esc(club.about || '')}</p>
+        <p class="lede">${esc(club.homeIntro || club.about || '')}</p>
         ${facts}
         ${join && club.joinQuestion ? `<p class="ask">${esc(club.joinQuestion)}</p>` : ''}
         <div class="btn-row">${join}<a class="btn btn-lg" href="start.html">Nasıl katılırım?</a></div>
         ${join && club.joinNote ? `<p class="join-note">${esc(club.joinNote)} ${extWhere(club.joinFormLink) ? `Katılım formu ${esc(extWhere(club.joinFormLink))} olarak yeni sekmede açılır. ` : ''}<a href="start.html#katilim">Adımları görün →</a></p>` : ''}
+        </div><img class="hero-bust" src="assets/img/bust.svg" width="600" height="826" alt="Yuvarlak gözlüklü, inci kolyeli, topuzuna kalem takmış bir büst; önünde kapağında FKK yazan açık bir kitap">
       </div></section>
-      <section class="wrap grid-2" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
-      ${next ? `<section class="wrap" aria-labelledby="upnext"><h2 id="upnext">Sıradaki kitap</h2>
-        <article class="card next-book">${coverHTML(next, 'small')}<div><h3><a class="title-link" href="books.html#${esc(bookId(next))}">${esc(next.title)}</a></h3><p class="byline">${esc(next.author)}</p><p class="muted">${esc(next.blurb || '')}</p>${next.finishBy ? `<p class="when">Bitirme tarihi: ${fmtDate(next.finishBy)}</p>` : ''}<div class="btn-row"><a class="btn" href="books.html#${esc(bookId(next))}">Kitaba göz atın →</a></div></div></article></section>` : ''}
+      <section class="wrap ${State.polls.length || State.upcoming.length ? 'grid-2' : 'stack'}" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
+      ${shelfHTML(shelf, picked, safeUrl(club.suggestBookLink))}
       <section class="wrap" aria-labelledby="latest">
         <div class="section-head"><h2 id="latest">Son duyurular</h2><a href="updates.html">Tüm duyurular →</a></div>
         <div class="stack cards-grid">${updates.length ? updates.map((u) => updateCard(u, false)).join('') : '<p class="muted">Henüz duyuru yok.</p>'}</div>
@@ -467,13 +503,19 @@
       ${(club.highlights || []).length ? `<section class="wrap" aria-labelledby="neler"><h2 id="neler">Kulüpte neler var?</h2>
         <div class="tiles">${club.highlights.map((h) => `<div class="tile"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div></section>` : ''}
     `;
+
+    const spines = document.querySelectorAll('[data-spine]');
+    spines.forEach((el) => el.addEventListener('click', () => {
+      spines.forEach((x) => x.setAttribute('aria-pressed', String(x === el)));
+      $('#shelf-card').innerHTML = shelfCardHTML(shelf[Number(el.dataset.spine)]);
+    }));
   }
 
   function pageUpdates(d) {
     const list = sortUpdates(d.updates);
     const tags = [...new Set(list.map((u) => u.tag).filter(Boolean))];
     $('#app').innerHTML = `<div class="wrap">
-      <h1>Duyurular</h1>
+      ${pageTop('Duyurular')}
       <p class="lede">Kulübün bilmesi gereken her şey tek yerde. Her duyurunun kendi bağlantısı var; WhatsApp'a tek bir mesaj yeterli.</p>
       ${tags.length ? `<div class="chips" role="group" aria-label="Konuya göre filtreleyin"><button class="chip" type="button" aria-pressed="true" data-filter="">Tümü</button>${tags.map((t) => `<button class="chip" type="button" aria-pressed="false" data-filter="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
       <div class="stack" id="feed">${list.length ? list.map((u) => updateCard(u, true)).join('') : '<p class="muted">Henüz duyuru yok.</p>'}</div>
@@ -1000,7 +1042,7 @@
     const list = bookPanels(b);
     if (!list.length) return '';
     return `<nav class="tools" aria-label="${esc(b.title)} için bölümler"><span class="tools-title">Bu kitap için:</span>${list.map((t) =>
-      `<a class="tool" href="books.html#${esc(panelId(b, t.key))}" data-panel="${esc(panelId(b, t.key))}"><span class="tool-ico" aria-hidden="true">${ICONS[t.icon]}</span><span class="tool-label">${esc(t.label)}</span></a>`).join('')}</nav>`;
+      `<a class="tool tool-${t.key}" href="books.html#${esc(panelId(b, t.key))}" data-panel="${esc(panelId(b, t.key))}"><span class="tool-ico" aria-hidden="true">${ICONS[t.icon]}</span><span class="tool-label">${esc(t.label)}</span></a>`).join('')}</nav>`;
   }
 
   function materialsHTML(b) {
@@ -1042,7 +1084,7 @@
     const kunyePart = kunye.length ? `<h4>Künye</h4><dl class="kunye">${kunye.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>` : '';
     const panels = [materialsHTML(b), b.status === 'past' ? '' : journalHTML(b), questionsHTML(b)].join('');
     const body = [kunyePart, sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
-    return `<article class="card book-detail" id="${esc(bookId(b))}">
+    return `<article class="card win book-detail" id="${esc(bookId(b))}">${winBar(slugify(b.title).replace(/-?[0-9]+/g, ''))}
       <div class="book-head">
         ${coverHTML(b, 'large')}
         <div>
@@ -1094,9 +1136,9 @@
     /* Jump menu: the page is long (several books, each with panels), so let people go straight to one. */
     const STATUS = { current: 'Şu an okuyoruz', next: 'Sıradaki', past: 'Okuduk' };
     const jumpList = [...past.slice().reverse(), ...current, ...next];   /* reading order, oldest first */
-    const jump = jumpList.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki kitaplar"><p class="jump-label">Kitaba atlayın:</p><ul>${jumpList.map((b) => `<li><a href="#${esc(bookId(b))}"><span class="jump-status">${STATUS[b.status] || ''}</span><span class="jump-title">${esc(b.title)}</span></a></li>`).join('')}${embed ? '<li><a href="#oneriler"><span class="jump-status">Liste</span><span class="jump-title">Kitap önerileri</span></a></li>' : ''}</ul></nav>` : '';
+    const jump = jumpList.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki kitaplar"><p class="jump-label">Kitaba atlayın:</p><ul>${jumpList.map((b) => `<li><a class="jump-${esc(b.status)}" href="#${esc(bookId(b))}"><span class="jump-status">${STATUS[b.status] || ''}</span><span class="jump-title">${esc(b.title)}</span></a></li>`).join('')}${embed ? '<li><a href="#oneriler"><span class="jump-status">Liste</span><span class="jump-title">Kitap önerileri</span></a></li>' : ''}</ul></nav>` : '';
     $('#app').innerHTML = `<div class="wrap">
-      <h1>Kitaplar</h1>
+      ${pageTop('Kitaplar')}
       <p class="lede">${esc(club.booksIntro || 'Her kitap için tanıtıcı kitap kartları hazırlıyoruz.')}</p>
       ${jump}
       ${suggestBox}
@@ -1137,7 +1179,7 @@
     const posterBox = poster ? `<section><h2>Davet afişi</h2><figure class="poster"><a href="${esc(poster)}" target="_blank" rel="noopener noreferrer"><img src="${esc(poster)}" alt="${esc(club.posterAlt || 'Kulüp davet afişi')}" loading="lazy"></a><figcaption><a href="${esc(poster)}" download>Afişi indirin</a> ve arkadaşlarınızla paylaşın.</figcaption></figure></section>` : '';
     const meeting = State.polls.length || State.upcoming[0] ? `<section><h2>Buluşma ve anket</h2>${meetingColumn()}</section>` : '';
     $('#app').innerHTML = `<div class="wrap">
-      <h1>Nasıl katılırım?</h1>
+      ${pageTop('Nasıl katılırım?')}
       <div class="start-intro">
         <div>
           <p class="lede">${esc(club.about || '')}</p>
@@ -1148,18 +1190,11 @@
       </div>
       ${joinSteps(club)}
 
-      <h2>Nasıl işliyor?</h2>
-      <ol class="steps how-steps">${(club.howItWorks || []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join('')}</ol>
-
       <div class="two-up">
-        <section><h2>İlk haftanız</h2>
-          <ul class="checklist">${(club.firstSteps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
-        ${meeting}
+        <div><section><h2>İlk haftanız</h2>
+          <ul class="checklist">${(club.firstSteps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>${rules}</div>
+        <div>${meeting}${posterBox}</div>
       </div>
-
-      <div class="two-up">${rules}${posterBox}</div>
-
-      ${(club.faq || []).length ? `<h2>Sorular</h2><div class="faq">${club.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>` : ''}
     </div>`;
   }
 

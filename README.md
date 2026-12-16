@@ -6,7 +6,7 @@ Everything you edit lives in four files in `data/`. The pages themselves do not 
 
 | File | What it controls |
 |---|---|
-| `data/club.json` | Name, slogan, "about" text, member count, join form and WhatsApp group links, time zone, how-it-works steps, FAQ, rules |
+| `data/club.json` | Name, slogan (footer), `homeIntro` (short text at the top of the home page), `about` (longer text on the join page), member count, join form and WhatsApp group links, time zone, rules |
 | `data/meetings.json` | Fixed meetings (date and time) **and** date polls |
 | `data/books.json` | Books, künye (publication details), and book-card images |
 | `data/updates.json` | News posts. Always shown newest first; `pinned: true` only adds the red "Önemli" highlight |
@@ -21,7 +21,7 @@ Everything you edit lives in four files in `data/`. The pages themselves do not 
 ## First edits
 
 - `data/club.json`:
-  - `joinFormLink`: your Google Form for join requests (the red **Katılım isteği gönderin** button). In the form, ask for the name and phone number as they appear in WhatsApp, so you can match each group request to a form response.
+  - `joinFormLink`: your Google Form for join requests (the **Katılım isteği gönderin** button). In the form, ask for the name and phone number as they appear in WhatsApp, so you can match each group request to a form response.
   - `whatsappGroupLink`: the WhatsApp invite link people use to join (`https://chat.whatsapp.com/...`). It now points to the club's WhatsApp **community**; the club group sits inside it. Turn on approval for new members in WhatsApp, so nobody enters without your approval. To keep the link off the site entirely, set it to `""` and paste it into the form's confirmation message instead; the Start page then says the link is sent after the form.
   - `joinNote` is the short rule under the home page button. `joinLabel` is the button text.
   - `memberCount` (the "14 okur" fact in the home page hero), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
@@ -76,8 +76,11 @@ If no book is `current`, the home page shows your most recent `past` book as "So
 
 ## Look and feel
 
+- **Bookshelf:** every book in `data/books.json` appears on the home page shelf by itself. The leaning book uses `suggestBookLink` in `club.json`; leave it empty to hide it.
+- **Bust and glitter:** `assets/img/bust.svg`, `assets/img/sim-1.svg` and `sim-2.svg` (home page), `sim-title-1.svg` and `sim-title-2.svg` (beside page titles). The silver stars at the page edges and in the footer are `silver-1.svg` and `silver-2.svg`. To remove all glitter, add `.glitter, main::before, main::after, .silver-night { display: none !important; }` to the end of `assets/style.css`.
+- **Buttons:** square retro edges; colours are `--face`, `--lit` and `--shade` in the Buttons part of `assets/style.css`.
 - **Background transparency:** at the top of `assets/style.css`, `--sand-alpha` (page tint) and `--pink-alpha` (top band) are the alpha values. `0` is white, `1` is the full `#F7DBA7` / `#F7ACCF`. They are currently `0.32` and `0.34`.
-- **Palette:** text `#2F323A`, sand `#F7DBA7`, pink `#F7ACCF`, plum `#77567A`, red `#FF0035`. Red is only used for accents and the main button, because red text on this background is too faint to read comfortably.
+- **Palette:** text `#2F323A`, sand `#F7DBA7`, pink `#F7ACCF`, plum `#77567A`, red `#FF0035`. Red is only used for accents, because red text on this background is too faint to read comfortably.
 - **Fonts:** Baloo 2 and Nunito are included in `assets/fonts/` (SIL Open Font License, licenses alongside), so nothing is loaded from outside.
 
 ## Things to know

@@ -2,6 +2,7 @@
   "name": "Kız Kıza Kitap Kulübü",
   "shortName": "FKK",
   "tagline": "Sayfalar çevrilsin, sohbet coşsun!",
+  "homeIntro": "Kitap okumayı sohbetle birleştirmek isteyen kadınların bir araya geldiği çevrimiçi bir okuma kulübüyüz. Katılım kitap bazlıdır: ilginizi çeken kitabı seçip o kitabın buluşmalarına düzenli katılırsınız. Kulüp ücretsizdir.",
   "about": "Kitap okumayı sohbetle birleştirmek isteyen kadınların bir araya geldiği çevrimiçi bir okuma kulübüyüz. Okunacak kitaplar önceden belirlenir; kitabı okuyup toplantıda birlikte tartışırız. Katılım kitap bazlıdır: ilginizi çeken kitabı seçip o kitabın buluşmalarına düzenli katılırsınız. Kulüp ücretsizdir.",
   "audience": "Okumayı sevenlere ve düzenli bir okuma alışkanlığı kazanmak isteyenlere hitap ediyoruz. Çevrimiçi olduğumuz için şehir fark etmeksizin katılabilirsiniz. Kitap hakkında konuşmak, farklı yorumları dinlemek ve samimi bir ortamda yeni arkadaşlıklar kurmak isteyen herkes için uygundur.",
   "perks": [
@@ -45,28 +46,6 @@
       "text": "Her kitap için yazarı ve tarihsel bağlamı, spoilersız özeti, karakterleri ve künyeyi paylaşıyoruz."
     }
   ],
-  "howItWorks": [
-    {
-      "title": "Kitabı önceden belirliyoruz",
-      "text": "Okunacak kitaplar önceden seçilir ve Kitaplar sayfasında duyurulur."
-    },
-    {
-      "title": "İstediğiniz kitaba katılın",
-      "text": "Her kitap için ayrı katılırsınız. İlginizi çeken kitabı seçin; katıldığınız kitabın buluşmalarına düzenli katılmanızı bekleriz. Diğer kitapları atlayabilirsiniz."
-    },
-    {
-      "title": "Tarihi anketle seçiyoruz",
-      "text": "Buluşma günleri sabit değil. Katılımcılar uygun tarihleri bir anketle işaretler, en çok seçilen tarihte buluşuruz."
-    },
-    {
-      "title": "Çevrimiçi buluşup tartışıyoruz",
-      "text": "Üyeler kitabı okuyup Google Meet üzerinden birlikte tartışır. Farklı yorumları dinlemek sohbetin en güzel yanı."
-    },
-    {
-      "title": "Kitap kartı yol arkadaşınız",
-      "text": "Her kitap için hazırladığımız kartta yazarı ve tarihsel bağlamı, spoilersız özeti, karakterleri ve künyeyi bulursunuz. Okumayı ve anlamayı kolaylaştırır."
-    }
-  ],
   "firstSteps": [
     "Katılım formunu doldurun, ardından WhatsApp topluluğumuza katılma isteği gönderin.",
     "Yöneticiler isteğinizi onaylayınca topluluğa girersiniz. Tarih anketleri ve toplantı bağlantısı topluluktaki kulüp grubunda paylaşılır.",
@@ -79,48 +58,6 @@
     "Bir kitaba katıldıysanız, o kitabın buluşmalarına düzenli katılın.",
     "Anketleri zamanında doldurun; tarih, en çok seçilene göre belirleniyor.",
     "Kitabın sonunu henüz okumamış arkadaşlarınız için yazılı kanallarda spoiler vermeyelim."
-  ],
-  "faq": [
-    {
-      "q": "Tüm kitaplara katılmak zorunda mıyım?",
-      "a": "Hayır. Katılım kitap bazlıdır: ilginizi çeken kitabı seçersiniz. Ancak bir kitaba katıldıysanız, o kitabın buluşmalarına düzenli katılmanızı bekleriz; bazı kitaplar birkaç oturumda okunur."
-    },
-    {
-      "q": "Sadece tek bir kitaba katılabilir miyim?",
-      "a": "Evet. Bir kitabı seçip onun buluşmalarına katılabilir, ardından ara verebilir ve ilginizi çeken başka bir kitapla geri dönebilirsiniz."
-    },
-    {
-      "q": "Kulüp ücretli mi?",
-      "a": "Hayır, kulüp tamamen ücretsizdir. Üyelik ücreti yoktur."
-    },
-    {
-      "q": "WhatsApp topluluğuna nasıl katılırım?",
-      "a": "Önce katılım formunu doldurun, sonra WhatsApp topluluğumuza katılma isteği gönderin. İstekler yönetici onayıyla kabul edilir; formu doldurmadan gelen istekler onaylanmaz."
-    },
-    {
-      "q": "Kimler katılabilir?",
-      "a": "Okumayı seven ve düzenli bir okuma alışkanlığı kazanmak isteyen kadınlar. Çevrimiçi olduğumuz için şehir fark etmez."
-    },
-    {
-      "q": "Toplantılar nerede yapılıyor?",
-      "a": "Çevrimiçi, Google Meet üzerinden. Görüşme bağlantısı toplantıdan önce WhatsApp grubunda paylaşılır; bu sitede yayınlanmaz."
-    },
-    {
-      "q": "Buluşma günleri neden sabit değil?",
-      "a": "Herkesin uygun olabilmesi için tarihleri anketle seçiyoruz. En çok işaretlenen tarihte buluşuyoruz."
-    },
-    {
-      "q": "Tanıtıcı kitap kartı spoiler içeriyor mu?",
-      "a": "Hayır. Kartlardaki özet spoilersızdır; kitaba başlamadan önce rahatça bakabilirsiniz."
-    },
-    {
-      "q": "Hangi kitaplarla başladık?",
-      "a": "Arundhati Roy'un Küçük Şeylerin Tanrısı ve Joseph Conrad'ın Karanlığın Yüreği kitaplarıyla. Ayrıntılar ve tanıtıcı kitap kartları Kitaplar sayfasında."
-    },
-    {
-      "q": "Kaç kişiyiz?",
-      "a": "Şu an 11 kişiyiz."
-    }
   ],
   "booksIntro": "Her kitap için tanıtıcı kitap kartları hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilir, okumanızı kolaylaştırabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplar için kendi okuma günlüğünüzü tutabilirsiniz: okumanı planla, not al, aklınızdaki soruları yaz ve puanla."
 }
