@@ -687,19 +687,60 @@
     return lines.join('\n');
   }
 
-  /* ---- journal card: a picture in the look of the introductory book cards (calm, no festive decoration) ---- */
+  /* ---- journal card: a picture in the look of the site (dusk sky, retro window, purple floor with a little silver) ---- */
   const CARD_W = 1500;
-  const CARD_M = 44;                 /* outer margin */
-  const CARD_PAD = 52;               /* padding inside the card */
-  const CARD_SHADOW = 16;
+  const CARD_M = 64;                 /* margin left and right of the window */
+  const CARD_TOP = 150;              /* sky above the window: seal and club name */
+  const CARD_PAD = 52;               /* padding inside the window */
+  const CARD_BAR = 68;               /* window title bar */
+  const CARD_FLOOR = 150;            /* purple floor below the window */
   const CARD_MAX_LINES = 60;
-  const CK = { violet: '#4831a3', bright: '#4b2fc5', ink: '#2f2a5a', muted: '#5d52a0', yellow: '#ffd33e', paper: '#fffaf8', lilac: '#efe9ff', blue: '#e6edff', cream: '#fff1c6', shadow: '#9b8ed6' };
+  const CK = { plum: '#77567A', ink: '#2F323A', muted: '#5D5F68', pink: '#F7ACCF', rose: '#F48FB1', peach: '#F9C4AE', sand: '#F7DBA7', paper: '#FFFFFF' };
   const CF = {
     head: (px) => `800 ${px}px "Baloo 2", "Nunito", sans-serif`,
     headM: (px) => `700 ${px}px "Baloo 2", "Nunito", sans-serif`,
     body: (px) => `400 ${px}px Nunito, sans-serif`,
     bodyB: (px) => `700 ${px}px Nunito, sans-serif`,
+    pixel: (px) => `400 ${px}px "Pixelify Sans", monospace`,
   };
+
+  function cGrad(ctx, x0, y0, x1, y1, stops) {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    stops.forEach(([o, c]) => g.addColorStop(o, c));
+    return g;
+  }
+  const cSunset = (ctx, x, w) => cGrad(ctx, x, 0, x + w, 0, [[0, CK.rose], [0.35, CK.pink], [0.7, CK.peach], [1, CK.sand]]);
+
+  function cStar(ctx, x, y, r, color) {
+    const k = r * 0.22;
+    ctx.beginPath();
+    [[0, -r], [k, -k], [r, 0], [k, k], [0, r], [-k, k], [-r, 0], [-k, -k]].forEach(([a, b], n) => (n ? ctx.lineTo(x + a, y + b) : ctx.moveTo(x + a, y + b)));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+
+  /* small silver star: light and dark sides, so it reads as metal */
+  function cSilver(ctx, x, y, r) {
+    const k = r * 0.2, pts = [[0, -r], [k, -k], [r, 0], [k, k], [0, r], [-k, k], [-r, 0], [-k, -k]];
+    ['#FFFFFF', '#A7AEC2', '#E4E7EF', '#8E95AA', '#D5D9E4', '#9AA1B5', '#FFFFFF', '#BCC2D1'].forEach((color, n) => {
+      const a = pts[n], b = pts[(n + 1) % 8];
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + a[0], y + a[1]); ctx.lineTo(x + b[0], y + b[1]); ctx.closePath();
+      ctx.fillStyle = color; ctx.fill();
+    });
+  }
+
+  /* perspective floor: lines fade out towards the horizon */
+  function cFloor(ctx, y, h, rgb, alpha) {
+    const cx = CARD_W / 2, vp = h * 0.62;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, y, CARD_W, h); ctx.clip();
+    ctx.strokeStyle = cGrad(ctx, 0, y, 0, y + h, [[0, `rgba(${rgb},0)`], [1, `rgba(${rgb},${alpha})`]]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let n = -40; n <= 40; n++) { ctx.moveTo(cx + n * 95 * vp / (vp + h), y); ctx.lineTo(cx + n * 95, y + h); }
+    for (let n = 1; n < 8; n++) { const ly = y + (vp + h) / (1 + n * 0.27) - vp; if (ly > y) { ctx.moveTo(0, ly); ctx.lineTo(CARD_W, ly); } }
+    ctx.stroke();
+    ctx.restore();
+  }
 
   function roundRectPath(ctx, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
@@ -739,23 +780,24 @@
     ctx.fillText(str, x, y);
   }
 
-  /* dark-violet or yellow label, like "Tanıtıcı kitap kartı" and "FKK · 1/2" on the book cards */
-  function cPill(ctx, x, y, text, { fill, color, border, h = 58, px = 32, padX = 30 }) {
-    ctx.font = CF.headM(px);
-    const w = ctx.measureText(text).width + padX * 2;
-    roundRectPath(ctx, x, y, w, h, h / 2);
-    ctx.fillStyle = fill; ctx.fill();
-    if (border) { ctx.lineWidth = 4; ctx.strokeStyle = border; ctx.stroke(); }
-    cText(ctx, text, x + padX, y + h / 2 + px * 0.34, CF.headM(px), color);
-    return w;
+  /* box with a plum outline and a sunset edge on top, like the small cards on the site */
+  function cBox(ctx, x, y, w, h, fill) {
+    ctx.save();
+    roundRectPath(ctx, x, y, w, h, 12); ctx.clip();
+    ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = cSunset(ctx, x, w); ctx.fillRect(x, y, w, 14);
+    ctx.restore();
+    roundRectPath(ctx, x, y, w, h, 12);
+    ctx.lineWidth = 4; ctx.strokeStyle = CK.plum; ctx.stroke();
   }
 
   /* Each block measures itself for a given width, then paints. */
   function planBlock(ctx, d, w) {
     const req = d.plan.filter((p) => !p.optional);
     const done = req.filter((p) => p.done).length;
-    const title = d.simple ? 'Okuma durumum' : (req.length ? `Okuma planım · ${done}/${req.length} bölüm okundu` : 'Okuma planım');
-    const headH = 66, textX = 84, textW = w - textX - 24;
+    const title = d.simple ? 'Okuma durumum' : 'Okuma planım';
+    const count = !d.simple && req.length ? `${done}/${req.length} okundu` : '';
+    const headH = 84, textX = 82, textW = w - textX - 24;
     const rows = d.plan.map((p) => {
       ctx.font = CF.bodyB(31);
       const labelLines = wrapLines(ctx, p.label + (p.optional ? ' (isteğe bağlı)' : ''), textW);
@@ -764,35 +806,30 @@
       (p.meta ? p.meta.split(' · ') : []).forEach((m) => wrapLines(ctx, m, textW).forEach((l) => metaLines.push(l)));
       return { p, labelLines, metaLines, h: 20 + labelLines.length * 42 + metaLines.length * 34 + 16 };
     });
-    const h = headH + rows.reduce((s, r) => s + r.h, 0);
+    const h = headH + rows.reduce((s, r) => s + r.h, 0) + 8;
     return {
-      h: h + 30,
-      draw(x, y) {
-        ctx.save();
-        roundRectPath(ctx, x, y, w, h, 28); ctx.clip();
-        ctx.fillStyle = CK.bright; ctx.fillRect(x, y, w, headH);
+      h: h + 32,
+      draw(x, y, extra = 0) {
+        cBox(ctx, x, y, w, h + extra, CK.paper);
+        cText(ctx, title, x + 26, y + 60, CF.head(30), CK.plum);
+        if (count) cText(ctx, count, x + w - 26, y + 60, CF.headM(26), CK.muted, 'right');
         let ry = y + headH;
-        rows.forEach((r, i) => { ctx.fillStyle = i % 2 ? CK.lilac : '#ffffff'; ctx.fillRect(x, ry, w, r.h); ry += r.h; });
-        ctx.restore();
-        cText(ctx, title, x + 28, y + 43, CF.headM(31), '#ffffff');
-        ry = y + headH;
         rows.forEach((r) => {
-          const bx = x + 26, by = ry + 20;
-          roundRectPath(ctx, bx, by, 36, 36, 10);
-          ctx.fillStyle = r.p.done ? CK.violet : '#ffffff'; ctx.fill();
-          ctx.lineWidth = 4; ctx.strokeStyle = CK.violet; ctx.stroke();
+          ctx.fillStyle = 'rgba(119,86,122,.25)'; ctx.fillRect(x + 26, ry, w - 52, 2);
+          const bx = x + 26, by = ry + 22;
+          roundRectPath(ctx, bx, by, 36, 36, 6);
+          ctx.fillStyle = r.p.done ? cGrad(ctx, bx, by, bx + 36, by + 36, [[0, CK.rose], [1, CK.sand]]) : '#ffffff'; ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = CK.plum; ctx.stroke();
           if (r.p.done) {
             ctx.beginPath(); ctx.moveTo(bx + 8, by + 19); ctx.lineTo(bx + 15, by + 26); ctx.lineTo(bx + 28, by + 10);
-            ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+            ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = CK.ink; ctx.stroke();
           }
-          let ly = ry + 20 + 30;
+          let ly = ry + 22 + 30;
           r.labelLines.forEach((ln) => { cText(ctx, ln, x + textX, ly, CF.bodyB(31), CK.ink); ly += 42; });
           ly -= 6;
           r.metaLines.forEach((ln) => { cText(ctx, ln, x + textX, ly, CF.body(26), CK.muted); ly += 34; });
           ry += r.h;
         });
-        roundRectPath(ctx, x, y, w, h, 28);
-        ctx.lineWidth = 5; ctx.strokeStyle = CK.violet; ctx.stroke();
       },
     };
   }
@@ -801,96 +838,149 @@
     ctx.font = CF.body(30);
     let lines = wrapLines(ctx, text, w - 60);
     if (lines.length > CARD_MAX_LINES) lines = lines.slice(0, CARD_MAX_LINES).concat(['… (devamı için "Notlarımı kopyala")']);
-    const pillH = 52, boxTop = 26, textTop = pillH + 14;
-    const boxH = textTop - boxTop + lines.length * 42 + 22;
+    const h = 96 + lines.length * 42 + 14;
     return {
-      h: boxTop + boxH + 30,
-      draw(x, y) {
-        roundRectPath(ctx, x, y + boxTop, w, boxH, 28);
-        ctx.fillStyle = fill; ctx.fill();
-        ctx.lineWidth = 4; ctx.strokeStyle = CK.violet; ctx.stroke();
-        cPill(ctx, x + 26, y, label, { fill: CK.bright, color: '#ffffff', h: pillH, px: 29, padX: 24 });
-        lines.forEach((ln, i) => cText(ctx, ln, x + 30, y + textTop + 30 + i * 42, CF.body(30), CK.ink));
+      h: h + 32,
+      draw(x, y, extra = 0) {
+        cBox(ctx, x, y, w, h + extra, fill);
+        cText(ctx, label, x + 28, y + 60, CF.head(30), CK.plum);
+        lines.forEach((ln, i) => cText(ctx, ln, x + 28, y + 114 + i * 42, CF.body(30), CK.ink));
       },
     };
   }
 
-  function scoreBlock(ctx, score, w) {
-    const h = 150;
+  /* score: label above, number below, on the right side of the book header */
+  function scoreTag(ctx, score) {
+    const num = fmtScore(score), h = 124;
+    ctx.font = CF.head(56); const nw = ctx.measureText(num).width;
+    ctx.font = CF.headM(30); const tw = ctx.measureText('/ 10').width;
+    const w = Math.max(200, nw + 10 + tw + 56);
     return {
-      h,
+      w, h,
       draw(x, y) {
-        roundRectPath(ctx, x, y, w, h, 32);
-        ctx.fillStyle = CK.yellow; ctx.fill();
-        ctx.lineWidth = 5; ctx.strokeStyle = CK.violet; ctx.stroke();
-        cText(ctx, 'Puanım', x + 44, y + h / 2 + 18, CF.head(56), CK.violet);
-        cText(ctx, '/ 10', x + w - 44, y + h / 2 + 30, CF.headM(48), CK.violet, 'right');
-        ctx.font = CF.headM(48);
-        const sw = ctx.measureText('/ 10').width;
-        cText(ctx, fmtScore(score), x + w - 44 - sw - 16, y + h / 2 + 34, CF.head(104), CK.bright, 'right');
+        cBox(ctx, x, y, w, h, 'rgba(255,255,255,.85)');
+        cText(ctx, 'Puanım', x + w / 2, y + 46, CF.headM(26), CK.muted, 'center');
+        const nx = x + (w - nw - 10 - tw) / 2;
+        cText(ctx, num, nx, y + 101, CF.head(56), CK.plum);
+        cText(ctx, '/ 10', nx + nw + 10, y + 101, CF.headM(30), CK.muted);
       },
     };
   }
 
   function buildCard(ctx, d) {
-    const cardX = CARD_M, cardTop = CARD_M, cardW = CARD_W - CARD_M * 2, inner = cardW - CARD_PAD * 2;
-    const x0 = cardX + CARD_PAD;
-    /* header: pills, title, author */
-    ctx.font = CF.head(84);
-    const titleLines = wrapLines(ctx, d.title, inner);
-    const headH = 58 + 18 + titleLines.length * 96 + (d.author ? 54 : 0) + 26;
-    /* columns */
-    const fills = { points: CK.lilac, comments: CK.blue, questions: CK.cream };
+    const winX = CARD_M, winW = CARD_W - CARD_M * 2, inner = winW - CARD_PAD * 2, x0 = winX + CARD_PAD;
+    /* book header: cover, title, author */
+    const coverW = d.cover ? 170 : 0, coverH = d.cover ? Math.min(300, coverW * d.cover.naturalHeight / d.cover.naturalWidth) : 0;
+    const tag = d.entry.score !== '' ? scoreTag(ctx, d.entry.score) : null;
+    const textX = x0 + (coverW ? coverW + 40 : 0), textW = inner - (coverW ? coverW + 40 : 0) - (tag ? tag.w + 40 : 0);
+    ctx.font = CF.head(58);
+    const titleLines = wrapLines(ctx, d.title, textW);
+    const textH = 40 + titleLines.length * 66 + (d.author ? 44 : 0);
+    const headH = Math.max(textH, coverH) + 72;
+    /* Plan on the left, notes on the right; notes that would leave an empty corner go below, full width. */
+    const fills = { points: '#F6F0FA', comments: '#FEF1F6', questions: '#FEF7E8' };
     const notes = JOURNAL_FIELDS.filter((f) => d.entry[f].trim());
-    const hasLeft = d.plan.length > 0, hasRight = notes.length > 0;
-    const gap = 48, leftW = hasRight ? 540 : inner, rightW = hasLeft ? inner - leftW - gap : inner;
-    const left = hasLeft ? [planBlock(ctx, d, leftW)] : [];
-    const right = notes.map((f) => noteBlock(ctx, JOURNAL_LABELS[f], d.entry[f].trim(), fills[f], rightW));
-    const colH = Math.max(left.reduce((s, b) => s + b.h, 0), right.reduce((s, b) => s + b.h, 0));
-    const score = d.entry.score !== '' ? scoreBlock(ctx, d.entry.score, inner) : null;
-    const bodyH = colH + (score ? score.h + (colH ? 6 : 0) : 0);
-    const cardH = CARD_PAD + headH + bodyH + CARD_PAD - (colH && !score ? 30 : 0);
-    const height = cardTop + cardH + CARD_SHADOW + CARD_M;
+    const gap = 44, leftW = 520, rightW = inner - leftW - gap;
+    const sum = (l) => l.reduce((t, b) => t + b.h, 0);
+    const lefts = (w) => (d.plan.length ? [planBlock(ctx, d, w)] : []);
+    const note = (w) => (f) => noteBlock(ctx, JOURNAL_LABELS[f], d.entry[f].trim(), fills[f], w);
+    let best = { left: [], right: [], below: [...lefts(inner), ...notes.map(note(inner))], waste: 80000 };
+    const left = lefts(leftW);
+    if (left.length) {
+      for (let k = 1; k <= notes.length; k++) {
+        const right = notes.slice(0, k).map(note(rightW));
+        const diff = sum(right) - sum(left);
+        const waste = diff > 0 ? diff * leftW : -diff * rightW;
+        if (waste < best.waste) best = { left, right, below: notes.slice(k).map(note(inner)), waste };
+      }
+    }
+    const colH = Math.max(sum(best.left), sum(best.right));
+    const winH = CARD_BAR + headH + (colH || best.below.length ? 44 + colH + sum(best.below) + 16 : 0);
+    const height = CARD_TOP + winH + CARD_FLOOR;
 
     return {
       height,
       draw(c) {
-        const g = c.createLinearGradient(0, 0, CARD_W, height);
-        g.addColorStop(0, '#f9bfeb'); g.addColorStop(0.45, '#f0cde6'); g.addColorStop(0.75, '#dfbfea'); g.addColorStop(1, '#b8a8e2');
-        c.fillStyle = g; c.fillRect(0, 0, CARD_W, height);
-        roundRectPath(c, cardX + CARD_SHADOW, cardTop + CARD_SHADOW, cardW, cardH, 48);
-        c.fillStyle = CK.shadow; c.fill();
-        roundRectPath(c, cardX, cardTop, cardW, cardH, 48);
-        c.fillStyle = CK.paper; c.fill();
-        c.lineWidth = 7; c.strokeStyle = CK.violet; c.stroke();
+        /* sky, then the purple floor with a few silver stars */
+        const floorH = CARD_FLOOR + 130, floorY = height - floorH;
+        c.fillStyle = cGrad(c, 0, 0, 0, height, [[0, '#E9DBF3'], [0.45, '#FADDEC'], [Math.max(0.5, floorY / height), '#EBD3EC'], [1, '#B79BD0']]); c.fillRect(0, 0, CARD_W, height);
+        cFloor(c, floorY, floorH, '119,86,122', 0.75);
+        [[92, 92, 10], [236, 46, 7], [395, 80, 8], [560, 38, 6], [742, 72, 10], [905, 36, 7], [1068, 86, 8], [1230, 48, 10], [1402, 88, 7]].forEach(([a, b, q]) => cSilver(c, a, height - b, q));
+        [[1080, 48, 13, '#F06CA0'], [1150, 98, 9, '#9CA3B8'], [1215, 40, 8, '#E8AE45'], [1290, 82, 15, '#A77BAE'], [1365, 44, 9, '#9CA3B8'], [1430, 96, 11, '#E8AE45'], [1010, 92, 7, '#A77BAE'],
+          [32, 260, 9, '#9CA3B8'], [1470, 330, 10, '#F06CA0'], [30, 520, 8, '#E8AE45']].forEach((a) => cStar(c, ...a));
 
-        let y = cardTop + CARD_PAD;
-        cPill(c, x0, y, 'Okuma günlüğüm', { fill: CK.bright, color: '#ffffff' });
-        c.font = CF.headM(32);
-        const rw = c.measureText('Kız Kıza Kitap Kulübü · FKK').width + 60;
-        cPill(c, x0 + inner - rw, y, 'Kız Kıza Kitap Kulübü · FKK', { fill: CK.yellow, color: CK.violet, border: CK.violet });
-        y += 58 + 18;
+        /* seal and club name */
+        c.save(); c.translate(114, 80); c.rotate(-0.14);
+        c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.fillStyle = CK.pink; c.fill(); c.lineWidth = 4; c.strokeStyle = CK.plum; c.stroke();
+        c.beginPath(); c.arc(0, 0, 45, 0, Math.PI * 2); c.lineWidth = 3; c.setLineDash([8, 6]); c.stroke(); c.setLineDash([]);
+        cText(c, 'FKK', 0, 10, `italic ${CF.head(29)}`, CK.plum, 'center');
+        c.restore();
+        cText(c, 'Kız Kıza Kitap Kulübü', 180, 93, CF.head(38), CK.plum);
+
+        /* window */
+        roundRectPath(c, winX + 14, CARD_TOP + 14, winW, winH, 14); c.fillStyle = CK.pink; c.fill();
+        c.save();
+        roundRectPath(c, winX, CARD_TOP, winW, winH, 14); c.clip();
+        c.fillStyle = CK.paper; c.fillRect(winX, CARD_TOP, winW, winH);
+        c.fillStyle = cSunset(c, winX, winW); c.fillRect(winX, CARD_TOP, winW, CARD_BAR);
+        const headTop = CARD_TOP + CARD_BAR;
+        c.fillStyle = cGrad(c, winX, headTop, winX + winW, headTop + headH, [[0, '#E6D6F1'], [0.5, '#FADAEA'], [1, '#FCE4CF']]); c.fillRect(winX, headTop, winW, headH);
+        c.fillStyle = CK.plum; c.fillRect(winX, headTop - 3, winW, 5); c.fillRect(winX, headTop + headH - 3, winW, 5);
+        c.restore();
+        roundRectPath(c, winX, CARD_TOP, winW, winH, 14); c.lineWidth = 5; c.strokeStyle = CK.plum; c.stroke();
+        cText(c, 'okuma-gunlugum.txt', winX + 30, CARD_TOP + 45, CF.pixel(34), CK.ink);
+        const bx = winX + winW - 148, by = CARD_TOP + 24;
+        c.lineWidth = 4; c.lineCap = 'butt'; c.strokeStyle = CK.ink; c.beginPath();
+        c.moveTo(bx, by + 20); c.lineTo(bx + 24, by + 20); c.rect(bx + 46, by, 24, 21); c.moveTo(bx + 92, by); c.lineTo(bx + 115, by + 21); c.moveTo(bx + 115, by); c.lineTo(bx + 92, by + 21); c.stroke();
+
+        /* book header */
+        if (d.cover) {
+          c.save(); c.translate(x0 + coverW / 2, headTop + headH / 2); c.rotate(-0.035);
+          c.shadowColor = 'rgba(119,86,122,.45)'; c.shadowBlur = 26; c.shadowOffsetY = 10;
+          roundRectPath(c, -coverW / 2, -coverH / 2, coverW, coverH, 10); c.fillStyle = '#ffffff'; c.fill();
+          c.shadowColor = 'transparent'; 
+          roundRectPath(c, -coverW / 2 + 6, -coverH / 2 + 6, coverW - 12, coverH - 12, 6); c.clip();
+          c.drawImage(d.cover, -coverW / 2 + 6, -coverH / 2 + 6, coverW - 12, coverH - 12);
+          c.restore();
+        }
+        let y = headTop + (headH - textH) / 2;
+        cText(c, 'Okuma günlüğüm', textX, y + 26, CF.headM(28), CK.ink);
+        y += 40;
         titleLines.forEach((ln, i) => {
-          const base = y + 76 + i * 96;
-          cText(c, ln, x0 + 4, base + 4, CF.head(84), CK.yellow);
-          cText(c, ln, x0, base, CF.head(84), CK.bright);
+          const base = y + 52 + i * 66;
+          cText(c, ln, textX + 3, base + 3, CF.head(58), CK.pink);
+          cText(c, ln, textX, base, CF.head(58), CK.plum);
         });
-        y += titleLines.length * 96;
-        if (d.author) { cText(c, d.author, x0, y + 34, CF.bodyB(38), CK.muted); y += 54; }
-        y += 26;
-        let ly = y; left.forEach((b) => { b.draw(x0, ly); ly += b.h; });
-        let ry = y; right.forEach((b) => { b.draw(x0 + (hasLeft ? leftW + gap : 0), ry); ry += b.h; });
-        if (score) score.draw(x0, y + colH + (colH ? 6 : 0));
+        y += titleLines.length * 66;
+        if (d.author) cText(c, d.author, textX, y + 30, CF.bodyB(30), CK.muted);
+        if (tag) tag.draw(x0 + inner - tag.w, headTop + (headH - tag.h) / 2);
+
+        /* columns */
+        y = headTop + headH + 44;
+        const column = (blocks, x, top, h) => {      /* the last box grows so both columns end on one line */
+          let by = top;
+          blocks.forEach((b, i) => { b.draw(x, by, i === blocks.length - 1 ? Math.max(0, h - sum(blocks)) : 0); by += b.h; });
+        };
+        if (best.left.length) { column(best.left, x0, y, colH); column(best.right, x0 + leftW + gap, y, colH); }
+        column(best.below, x0, y + colH, 0);
       },
     };
   }
 
+  /* The cover on the page, if the picture is ours (a picture from another site would block saving the card). */
+  function journalCover(box) {
+    const img = box.closest('.book-detail')?.querySelector('.book-head .cover img');
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    const src = img.currentSrc || img.src;
+    return src.startsWith('blob:') || src.startsWith('data:') || new URL(src, location.href).origin === location.origin ? img : null;
+  }
+
   async function journalCardBlob(box) {
     try {
-      await Promise.all(['800 60px "Baloo 2"', '700 34px "Baloo 2"', '400 30px Nunito', '700 30px Nunito'].map((f) => document.fonts.load(f, 'ğüşıöçĞÜŞİÖÇ')));
+      await Promise.all(['800 60px "Baloo 2"', '700 34px "Baloo 2"', '400 30px Nunito', '700 30px Nunito', '400 34px "Pixelify Sans"', 'italic 800 29px "Baloo 2"'].map((f) => document.fonts.load(f, 'ğüşıöçĞÜŞİÖÇ')));
     } catch { /* fall back to system fonts */ }
     const d = {
-      title: box.dataset.title, author: box.dataset.author, entry: journalRead(box),
+      title: box.dataset.title, author: box.dataset.author, entry: journalRead(box), cover: journalCover(box),
       plan: journalPlanItems(box), simple: !box.querySelector('.j-plan'),
     };
     if (d.simple && !d.plan.some((p) => p.done)) d.plan = [];      /* "Kitabı bitirdim" only when ticked */
