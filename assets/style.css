@@ -832,3 +832,4 @@ main > * { z-index: 1; }
   #site-header nav li:nth-child(n+4) { grid-column: span 3; }
 }
 @media (max-width: 480px) { .th-theme, .th-stop { scroll-margin-top: 10rem; } }
+.th-later .window-bar { gap: .35rem; padding-inline: .6rem; font-size: 1rem; }
