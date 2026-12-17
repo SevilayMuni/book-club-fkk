@@ -1258,11 +1258,16 @@
   }
   const themeTitle = (b, href) => (href ? `<a class="title-link" href="${esc(href)}">${esc(b.title)}</a>` : esc(b.title));
 
+  function themeStatus(own) {
+    if (!own) return '';
+    const score = own.rating ? ` · ★ ${Number(own.rating.score).toLocaleString(LOCALE)}` : '';
+    return { current: 'Şu an okuyoruz', next: 'Sırada', past: 'Okuduk' + score }[own.status] || '';
+  }
+
   function themeShelf(t, books) {
     return `<ol class="th-row">${(t.books || []).map((b) => {
       const { own, cover, href } = themeBook(b, books);
-      const score = own && own.rating ? ` · ★ ${Number(own.rating.score).toLocaleString(LOCALE)}` : '';
-      const status = own ? { current: 'Şu an okuyoruz', next: 'Sırada', past: 'Okuduk' + score }[own.status] : '';
+      const status = themeStatus(own);
       return `<li class="th-item${own && own.status === 'current' ? ' now' : ''}">${coverHTML(cover, 'th-cover')}
         <h3>${themeTitle(b, href)}</h3><p class="byline">${esc(b.author)}</p>${status ? `<p><span class="badge">${esc(status)}</span></p>` : ''}</li>`;
     }).join('')}</ol>`;
@@ -1274,14 +1279,15 @@
     const c = t.companion;
     const path = `<nav class="th-path" aria-label="Yolculuk durakları"><ol>${list.map((b, i) => `<li><a href="#durak-${slugify(b.title)}"><span>${num(i)}</span>${esc(b.stage)}</a></li>`).join('')}</ol></nav>`;
     const stops = list.map((b, i) => {
-      const { cover, href } = themeBook(b, books);
+      const { own, cover, href } = themeBook(b, books);
+      const status = themeStatus(own);
       return `<li class="th-stop" id="durak-${slugify(b.title)}">
         <span class="th-node" aria-hidden="true">${num(i)}</span>
         <article class="window">${winBar(slugify(b.title))}
           <div class="th-card">
             <p class="th-stage">${esc(b.stage)}</p>
             <p class="th-ask">${esc(b.stageQuestion)}</p>
-            <div class="th-book">${coverHTML(cover, 'small')}<div><h3>${themeTitle(b, href)}</h3><p class="byline">${esc(b.author)}</p>${b.focus ? `<p class="th-focus"><span class="sr-only">Tematik odak: </span>${esc(b.focus)}</p>` : ''}</div></div>
+            <div class="th-book">${coverHTML(cover, 'small')}<div><h3>${themeTitle(b, href)}</h3><p class="byline">${esc(b.author)}</p>${b.focus ? `<p class="th-focus"><span class="sr-only">Tematik odak: </span>${esc(b.focus)}</p>` : ''}${status ? `<p class="th-status"><span class="badge">${esc(status)}</span></p>` : ''}</div></div>
             ${b.question ? `<div class="th-q"><p class="th-q-label">Temel tartışma sorusu</p><p>${esc(b.question)}</p></div>` : ''}
           </div></article></li>`;
     }).join('');
@@ -1293,7 +1299,7 @@
       <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 132L27 116L30 108L39 100M27 116L37 118L38 117M31 105L45 84"/></g><circle cx="31" cy="96" r="6" fill="#fff"/></svg>`;
     const side = c ? `<aside class="th-night" aria-label="Tamamlayıcı okuma">${hill}<div>
         <p class="th-q-label">Tamamlayıcı okuma</p>
-        <h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p>
+        <div class="th-comp">${c.cover ? coverHTML(c, 'small') : ''}<div><h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p></div></div>
         <p class="th-stage">${esc(c.stage)}</p>
         <p class="th-ask">${esc(c.question)}</p></div></aside>` : '';
     return `${path}<ol class="th-road">${stops}</ol>${side}`;

@@ -772,9 +772,9 @@ main > * { z-index: 1; }
 .th-path a span { font-weight: 800; color: var(--plum); }
 
 /* the roadmap: a dusk road with a little sun at every stop */
-.th-road { --node: 52px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
-.th-road::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 5px); width: 10px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
-.th-road::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 1px); border-left: 2px dashed #fff; }
+.th-road { --node: 64px; --road: 34px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.th-road::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((var(--node) - var(--road)) / 2); width: var(--road); border-inline: 4px solid var(--plum); border-radius: 6px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
+.th-road::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 2px); border-left: 4px dashed #fff; }
 .th-stop { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: .8rem; align-items: start; scroll-margin-top: 130px; }
 .th-node { position: relative; z-index: 1; width: var(--node); height: var(--node); margin-top: 2.6rem; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--plum); background: linear-gradient(#F7DBA7, #F9BFA2 50%, #F48FB1); font: 800 1.1rem var(--display); color: var(--ink); box-shadow: 0 0 0 5px rgb(247 172 207 / .45); }
 .th-stop > .window { grid-column: 2; }
@@ -791,8 +791,9 @@ main > * { z-index: 1; }
 .th-card .th-q p:last-child { font-weight: 700; }
 @media (min-width: 860px) {
   .th-road { gap: .5rem; }
-  .th-road::before { left: calc(50% - 5px); }
-  .th-road::after { left: calc(50% - 1px); }
+  .th-road { --road: 46px; --node: 72px; }
+  .th-road::before { left: calc(50% - var(--road) / 2); }
+  .th-road::after { left: calc(50% - 2px); }
   .th-stop { grid-template-columns: minmax(0, 1fr) var(--node) minmax(0, 1fr); gap: 1.25rem; }
   .th-node { grid-column: 2; grid-row: 1; }
   .th-stop > .window { grid-column: 1; grid-row: 1; }
@@ -800,7 +801,11 @@ main > * { z-index: 1; }
   .th-stop + .th-stop { margin-top: -5rem; }   /* zigzag: the next stop starts beside the previous one */
   .th-stop:nth-child(odd) .th-node { margin-top: 3.2rem; }
 }
-@media (max-width: 480px) { .th-road { --node: 34px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
+.th-book .cover { --w: 84px; }
+.th-comp { display: flex; gap: .9rem; align-items: center; margin: .25rem 0 .75rem; }
+.th-comp .th-by { margin: 0; }
+.th-card .th-status { margin-top: .35rem; }
+@media (max-width: 480px) { .th-road { --node: 40px; --road: 24px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
 
 /* companion read: night, neon hill, the sun as the boulder */
 .th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.6rem 4.75rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
