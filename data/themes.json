@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Sömürge, İmparatorluk ve Öteki",
+    "status": "current",
+    "books": [
+      { "title": "Küçük Şeylerin Tanrısı", "author": "Arundhati Roy" },
+      { "title": "Karanlığın Yüreği", "author": "Joseph Conrad" },
+      { "title": "Barbarları Beklerken", "author": "J. M. Coetzee" }
+    ]
+  },
+  {
+    "title": "Kimlikler ve Varoluş",
+    "status": "next",
+    "books": [
+      {
+        "title": "Kasiyer",
+        "author": "Sayaka Murata",
+        "focus": "Normallik ve bireysellik",
+        "stage": "Toplumun gözünde ben",
+        "stageQuestion": "Nasıl biri olmam bekleniyor?",
+        "question": "Normal olmak ne demektir ve buna kim karar verir?"
+      },
+      {
+        "title": "Kimlik",
+        "author": "Milan Kundera",
+        "focus": "Benlik ve başkasının bakışı",
+        "stage": "Başkasının gözünde ben",
+        "stageQuestion": "Başkasının bakışı beni nasıl biçimlendiriyor?",
+        "question": "Kimliğimiz ne ölçüde başkalarının bizi nasıl gördüğüne bağlıdır?"
+      },
+      {
+        "title": "Günden Kalanlar",
+        "author": "Kazuo Ishiguro",
+        "focus": "Hafıza, benlik ve toplumsal roller",
+        "stage": "Kendi gözümde ben",
+        "stageQuestion": "Kendimi ne ölçüde tanıyorum?",
+        "question": "İnsan, kendisini adadığı rollerin ötesinde kim olduğunu ne ölçüde bilebilir?"
+      },
+      {
+        "title": "Yabancı",
+        "author": "Albert Camus",
+        "focus": "Absürd ve varoluş",
+        "stage": "Dünya karşısında ben",
+        "stageQuestion": "Varoluşum toplumsal anlamlardan bağımsız olabilir mi?",
+        "question": "Bireyin varoluşu, toplumun ona yüklediği anlamlardan bağımsız olabilir mi?"
+      }
+    ],
+    "companion": {
+      "title": "Sisifos Söyleni",
+      "author": "Albert Camus",
+      "stage": "Varoluşun felsefi boyutu",
+      "question": "Dünyanın kayıtsızlığı karşısında nasıl yaşamalıyız?"
+    }
+  },
+  { "title": "Kanun ve Toplum", "status": "later" },
+  { "title": "Kenardakiler", "status": "later" },
+  { "title": "Kadın Olma Üzerine", "status": "later" },
+  { "title": "Distopya", "status": "later" }
+]

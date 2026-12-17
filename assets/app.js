@@ -226,6 +226,7 @@
   const PAGES = [
     { id: 'home', href: 'index.html', label: 'Ana sayfa' },
     { id: 'books', href: 'books.html', label: 'Kitaplar' },
+    { id: 'themes', href: 'temalar.html', label: 'Temalar' },
     { id: 'updates', href: 'updates.html', label: 'Duyurular' },
     { id: 'start', href: 'start.html', label: 'Nasıl katılırım?' },
   ];
@@ -1244,6 +1245,79 @@
     });
   }
 
+  /* ---------- themes page: data/themes.json ----------
+     status "current" / "next": a window with its books (and a roadmap when the books have a "stage").
+     status "later": only the name; no number or date, because their order is not decided. */
+  const themeId = (t) => 'tema-' + slugify(t.title);
+  const THEME_STATUS = { current: 'Şu anki tema', next: 'Sıradaki tema' };
+
+  /* A theme book that is also in books.json gets that cover, a status line and a link to its card. */
+  function themeBook(b, books) {
+    const own = books.find((x) => slugify(x.title) === slugify(b.title));
+    return { own, cover: own || b, href: own ? 'books.html#' + bookId(own) : '' };
+  }
+  const themeTitle = (b, href) => (href ? `<a class="title-link" href="${esc(href)}">${esc(b.title)}</a>` : esc(b.title));
+
+  function themeShelf(t, books) {
+    return `<ol class="th-row">${(t.books || []).map((b) => {
+      const { own, cover, href } = themeBook(b, books);
+      const score = own && own.rating ? ` · ★ ${Number(own.rating.score).toLocaleString(LOCALE)}` : '';
+      const status = own ? { current: 'Şu an okuyoruz', next: 'Sırada', past: 'Okuduk' + score }[own.status] : '';
+      return `<li class="th-item${own && own.status === 'current' ? ' now' : ''}">${coverHTML(cover, 'th-cover')}
+        <h3>${themeTitle(b, href)}</h3><p class="byline">${esc(b.author)}</p>${status ? `<p><span class="badge">${esc(status)}</span></p>` : ''}</li>`;
+    }).join('')}</ol>`;
+  }
+
+  function themeRoad(t, books) {
+    const list = t.books || [];
+    const num = (i) => String(i + 1).padStart(2, '0');
+    const c = t.companion;
+    const path = `<nav class="th-path" aria-label="Yolculuk durakları"><ol>${list.map((b, i) => `<li><a href="#durak-${slugify(b.title)}"><span>${num(i)}</span>${esc(b.stage)}</a></li>`).join('')}</ol></nav>`;
+    const stops = list.map((b, i) => {
+      const { cover, href } = themeBook(b, books);
+      return `<li class="th-stop" id="durak-${slugify(b.title)}">
+        <span class="th-node" aria-hidden="true">${num(i)}</span>
+        <article class="window">${winBar(slugify(b.title))}
+          <div class="th-card">
+            <p class="th-stage">${esc(b.stage)}</p>
+            <p class="th-ask">${esc(b.stageQuestion)}</p>
+            <div class="th-book">${coverHTML(cover, 'small')}<div><h3>${themeTitle(b, href)}</h3><p class="byline">${esc(b.author)}</p>${b.focus ? `<p class="th-focus"><span class="sr-only">Tematik odak: </span>${esc(b.focus)}</p>` : ''}</div></div>
+            ${b.question ? `<div class="th-q"><p class="th-q-label">Temel tartışma sorusu</p><p>${esc(b.question)}</p></div>` : ''}
+          </div></article></li>`;
+    }).join('');
+    /* The companion read: Sisyphus on a neon hill, the sunset sun as his boulder */
+    const hill = `<svg class="th-hill" viewBox="0 0 220 150" aria-hidden="true"><defs><linearGradient id="th-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DBA7"/><stop offset="1" stop-color="#F48FB1"/></linearGradient></defs>
+      <path d="M4 146L132 34L216 146Z" fill="none" stroke="#F7ACCF" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M132 34L96 146M132 34L140 146M132 34L180 146M97 65H155M66 92H176M35 119H196" fill="none" stroke="#C3A5D6" stroke-width="1" opacity=".7"/>
+      <circle cx="64" cy="61" r="24" fill="url(#th-sun)"/><path d="M39 66H89M41 73H87M46 80H82" stroke="#4B385C" stroke-width="3"/>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 132L27 116L30 108L39 100M27 116L37 118L38 117M31 105L45 84"/></g><circle cx="31" cy="96" r="6" fill="#fff"/></svg>`;
+    const side = c ? `<aside class="th-night" aria-label="Tamamlayıcı okuma">${hill}<div>
+        <p class="th-q-label">Tamamlayıcı okuma</p>
+        <h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p>
+        <p class="th-stage">${esc(c.stage)}</p>
+        <p class="th-ask">${esc(c.question)}</p></div></aside>` : '';
+    return `${path}<ol class="th-road">${stops}</ol>${side}`;
+  }
+
+  function pageThemes(d) {
+    const { club, books } = d;
+    const themes = (d.themes || []).filter((t) => t && t.title);
+    const open = themes.filter((t) => THEME_STATUS[t.status]);
+    const later = themes.filter((t) => !THEME_STATUS[t.status]);
+    const jump = open.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki temalar"><ul>${open.map((t) => `<li><a class="jump-${esc(t.status)}" href="#${themeId(t)}"><span class="jump-status">${THEME_STATUS[t.status]}</span><span class="jump-title">${esc(t.title)}</span></a></li>`).join('')}</ul></nav>` : '';
+    const sections = open.map((t) => `<section class="window th-theme" id="${themeId(t)}" aria-labelledby="h-${themeId(t)}">${winBar(slugify(t.title))}
+      <div class="th-sky"><span class="th-sun" aria-hidden="true"></span><p class="label">${themes.indexOf(t) + 1}. tema · ${THEME_STATUS[t.status]}</p><h2 id="h-${themeId(t)}">${esc(t.title)}</h2></div>
+      <div class="th-body">${(t.books || []).some((b) => b.stage) ? themeRoad(t, books) : themeShelf(t, books)}</div></section>`).join('');
+    const more = later.length ? `<section aria-labelledby="diger"><h2 id="diger">Diğer temalar</h2>
+      <ul class="th-later">${later.map((t) => `<li class="window">${winBar('yakinda')}<div class="th-mini" aria-hidden="true"><span class="th-sun"></span></div><div class="th-mini-text"><h3>${esc(t.title)}</h3><p>Kitaplar duyurulacak</p></div></li>`).join('')}</ul></section>` : '';
+    $('#app').innerHTML = `<div class="wrap">
+      ${pageTop('Temalar')}
+      <p class="lede">${esc(club.themesIntro || '')}</p>
+      ${jump}${sections}${more}
+    </div>`;
+    scrollToHash((el) => !!el.closest('.th-theme'));
+  }
+
   /* Join flow: 1) request form, 2) WhatsApp group request, 3) admin approval. */
   function joinSteps(club) {
     const form = joinButton(club, 'btn btn-cta');
@@ -1404,12 +1478,14 @@
       const today = todayInTz(State.tz);
       State.polls = meetings.filter((m) => m && !m.date && m.poll && (!m.poll.deadline || m.poll.deadline >= today));
 
-      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', start: 'Nasıl katılırım?', admin: 'Duyuru yazın' };
+      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', themes: 'Temalar', start: 'Nasıl katılırım?', admin: 'Duyuru yazın' };
       document.title = titles[page] ? `${titles[page]} · ${club.name}` : club.name;
       renderChrome(club, page, placeholdersLeft(club, meetings));
 
       const data = { club, books, updates: Array.isArray(updates) ? updates : [] };
-      ({ home: pageHome, updates: pageUpdates, books: pageBooks, start: pageStart, admin: pageAdmin }[page] || pageHome)(data);
+      /* loaded only where it is used, so a typo in it cannot break the other pages */
+      if (page === 'themes') data.themes = await loadJSON('data/themes.json');
+      ({ home: pageHome, updates: pageUpdates, books: pageBooks, themes: pageThemes, start: pageStart, admin: pageAdmin }[page] || pageHome)(data);
     } catch (err) {
       console.error(err);
       if (!$('#site-header').innerHTML) $('#site-header').innerHTML = '<div class="wrap bar"><span class="brand">Kitap kulübü</span></div>';

@@ -742,3 +742,93 @@ main > * { z-index: 1; }
 @media (min-width: 900px) { #site-footer > .silver-night { height: 90px; -webkit-mask: linear-gradient(90deg, #000 calc(50% - 470px), transparent calc(50% - 400px), transparent calc(50% + 400px), #000 calc(50% + 470px)), linear-gradient(#000 60%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 calc(50% - 470px), transparent calc(50% - 400px), transparent calc(50% + 400px), #000 calc(50% + 470px)), linear-gradient(#000 60%, transparent); mask-composite: intersect; } }
 @media (prefers-reduced-motion: reduce) { main::after, .silver-night::after { animation: none; } }
 @media print { main::before, main::after, .silver-night { display: none !important; } }
+
+/* ═════════════ Themes page (temalar.html) ═════════════ */
+.th-theme { margin-top: 2.25rem; scroll-margin-top: 130px; }
+.th-sky { position: relative; isolation: isolate; overflow: hidden; min-height: 232px; padding: 1.4rem 1.6rem 5rem; border-bottom: 2.5px solid var(--plum); background: linear-gradient(#E9DBF3, #FADDEC 58%, #FDE3DC 70%, #FCEBCB); }
+.th-sky::after { content: ""; position: absolute; inset: auto 0 0; height: 62px; z-index: -1; border-top: 2px solid var(--plum); background: url(img/floor-light.svg) center top no-repeat #FCE7D6; opacity: .9; }
+.th-sky .label { margin-bottom: .35rem; }
+.th-sky h2 { margin: 0; padding: 0; background: none; max-width: min(100%, 46rem); font-size: clamp(1.7rem, 5vw, 2.6rem); text-shadow: 3px 3px 0 var(--pink); }
+/* striped sunset sun, half sunk into the horizon */
+.th-sun { position: absolute; z-index: -1; width: 170px; height: 170px; right: 6%; bottom: 40px; border-radius: 50%; background: linear-gradient(#F7DBA7, #F9BFA2 42%, #F48FB1 75%, #B9719F);
+  -webkit-mask: linear-gradient(#000 0 50%, #0000 50% 53%, #000 53% 61%, #0000 61% 66%, #000 66% 73%, #0000 73% 80%, #000 80% 86%, #0000 86%);
+  mask: linear-gradient(#000 0 50%, #0000 50% 53%, #000 53% 61%, #0000 61% 66%, #000 66% 73%, #0000 73% 80%, #000 80% 86%, #0000 86%); }
+@media (max-width: 640px) { .th-sky { padding: 1.1rem 1rem 6.5rem; } .th-sun { width: 112px; height: 112px; right: 8%; bottom: 44px; } }
+.th-body { padding: 1.6rem; }
+@media (max-width: 640px) { .th-body { padding: 1.1rem .8rem; } }
+
+/* finished / current theme: books on one sunset road */
+.th-row { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); text-align: center; }
+.th-item { display: flex; flex-direction: column; align-items: center; }
+.th-item .cover { --w: 110px; margin-bottom: 1rem; }
+.th-item h3 { font-size: 1.15rem; margin-bottom: .2rem; }
+.th-item p { margin: 0 0 .35rem; }
+.th-item.now .badge { background: var(--ink); color: var(--sand); }
+@media (min-width: 640px) { .th-row::before { content: ""; position: absolute; left: 12%; right: 12%; top: 80px; height: 6px; background: var(--sunset); } .th-item .cover { position: relative; } }
+
+/* the four gazes, as a map above the road */
+.th-path ol { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.th-path a { display: flex; align-items: center; gap: .6rem; height: 100%; padding: .45rem .8rem; font: 700 1rem/1.2 var(--display); text-decoration: none; color: var(--ink); background: linear-gradient(100deg, #E6D6F1, #FADAEA 50%, #FCE4CF); border: 3px solid; border-color: #fff var(--plum) var(--plum) #fff; box-shadow: 4px 4px 0 rgb(119 86 122 / .3); }
+.th-path a span { font-weight: 800; color: var(--plum); }
+
+/* the roadmap: a dusk road with a little sun at every stop */
+.th-road { --node: 52px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.th-road::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 5px); width: 10px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
+.th-road::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 1px); border-left: 2px dashed #fff; }
+.th-stop { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: .8rem; align-items: start; scroll-margin-top: 130px; }
+.th-node { position: relative; z-index: 1; width: var(--node); height: var(--node); margin-top: 2.6rem; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--plum); background: linear-gradient(#F7DBA7, #F9BFA2 50%, #F48FB1); font: 800 1.1rem var(--display); color: var(--ink); box-shadow: 0 0 0 5px rgb(247 172 207 / .45); }
+.th-stop > .window { grid-column: 2; }
+.th-card { padding: 1.1rem 1.25rem 1.25rem; }
+.th-card p { margin: 0; }
+.th-card .th-stage { font: 800 1.45rem/1.2 var(--display); color: var(--plum); text-shadow: 2px 2px 0 rgb(247 172 207 / .7); }
+.th-card .th-ask { font-size: 1.05rem; margin: .15rem 0 1rem; }
+.th-book { display: flex; gap: 1rem; align-items: center; padding-top: 1rem; border-top: 2px dashed var(--line); }
+.th-book h3 { margin: 0; font-size: 1.15rem; }
+.th-book .byline { margin: 0 0 .25rem; }
+.th-book .th-focus { display: inline-block; font: 700 .85rem/1.35 var(--display); padding: .1rem .6rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--sand); }
+.th-q { margin-top: 1rem; padding: .65rem .85rem; background: rgb(247 172 207 / .3); border-left: 4px solid var(--plum); }
+.th-q-label { font: 800 .9rem var(--display); color: var(--plum); margin: 0 0 .15rem; }
+.th-card .th-q p:last-child { font-weight: 700; }
+@media (min-width: 860px) {
+  .th-road { gap: .5rem; }
+  .th-road::before { left: calc(50% - 5px); }
+  .th-road::after { left: calc(50% - 1px); }
+  .th-stop { grid-template-columns: minmax(0, 1fr) var(--node) minmax(0, 1fr); gap: 1.25rem; }
+  .th-node { grid-column: 2; grid-row: 1; }
+  .th-stop > .window { grid-column: 1; grid-row: 1; }
+  .th-stop:nth-child(even) > .window { grid-column: 3; }
+  .th-stop + .th-stop { margin-top: -5rem; }   /* zigzag: the next stop starts beside the previous one */
+  .th-stop:nth-child(odd) .th-node { margin-top: 3.2rem; }
+}
+@media (max-width: 480px) { .th-road { --node: 34px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
+
+/* companion read: night, neon hill, the sun as the boulder */
+.th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.6rem 3.5rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
+.th-night::after { content: ""; position: absolute; inset: auto 0 0; height: 70px; background: url(img/floor-dark.svg) center bottom no-repeat; opacity: .55; pointer-events: none; }
+.th-night > * { position: relative; z-index: 1; }
+.th-night p { margin: 0; }
+.th-night h3 { color: var(--sand); font-size: 1.6rem; margin: 0; text-shadow: 2px 2px 0 #77567A; }
+.th-night .th-q-label { color: var(--pink); }
+.th-night .th-by { color: #E6D6F1; font-weight: 700; margin-bottom: .75rem; }
+.th-night .th-stage { font: 800 1.25rem/1.25 var(--display); color: var(--pink); }
+.th-night .th-ask { font-size: 1.1rem; }
+.th-hill { width: min(220px, 70%); height: auto; justify-self: center; }
+@media (min-width: 700px) { .th-night { grid-template-columns: 260px minmax(0, 1fr); } }
+
+/* themes whose books will be announced */
+.th-later { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.th-later > li { display: flex; flex-direction: column; }
+.th-mini { position: relative; isolation: isolate; overflow: hidden; height: 84px; background: linear-gradient(#E9DBF3, #FADDEC 60%, #FDE3DC); }
+.th-mini::after { content: ""; position: absolute; inset: auto 0 0; height: 30px; border-top: 2px solid var(--plum); background: url(img/floor-light.svg) center top no-repeat #FCE7D6; }
+.th-mini .th-sun { width: 74px; height: 74px; right: calc(50% - 37px); bottom: 6px; z-index: 0; }
+.th-mini-text { padding: .8rem 1rem 1rem; text-align: center; border-top: 2.5px solid var(--plum); }
+.th-mini-text h3 { font-size: 1.2rem; margin-bottom: .2rem; text-wrap: balance; }
+.th-mini-text p { margin: 0; color: var(--muted); }
+
+/* five menu tabs on phones: three on the first row, two on the second */
+@media (max-width: 560px) {
+  #site-header nav ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #site-header nav li { grid-column: span 2; }
+  #site-header nav li:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 480px) { .th-theme, .th-stop { scroll-margin-top: 10rem; } }
