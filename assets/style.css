@@ -63,6 +63,7 @@ p { margin: 0 0 1rem; }
 .lede { font-size: 1.25rem; color: var(--muted); max-width: 44ch; }
 /* Books and announcements use the full page width, so the intro runs the whole width too */
 body[data-page="books"] .lede, body[data-page="updates"] .lede { max-width: none; }
+body[data-page="themes"] .lede { max-width: none; }
 
 .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
 .narrow { max-width: 720px; }
@@ -773,7 +774,7 @@ main > * { z-index: 1; }
 
 /* the roadmap: a dusk road with a little sun at every stop */
 .th-road { --node: 64px; --road: 34px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
-.th-road::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((var(--node) - var(--road)) / 2); width: var(--road); border-inline: 4px solid var(--plum); border-radius: 6px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
+.th-road::before { content: ""; box-sizing: border-box; position: absolute; top: 0; bottom: 0; left: calc((var(--node) - var(--road)) / 2); width: var(--road); border-inline: 4px solid var(--plum); border-radius: 6px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
 .th-road::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 2px); border-left: 4px dashed #fff; }
 .th-stop { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: .8rem; align-items: start; scroll-margin-top: 130px; }
 .th-node { position: relative; z-index: 1; width: var(--node); height: var(--node); margin-top: 2.6rem; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--plum); background: linear-gradient(#F7DBA7, #F9BFA2 50%, #F48FB1); font: 800 1.1rem var(--display); color: var(--ink); box-shadow: 0 0 0 5px rgb(247 172 207 / .45); }
@@ -802,8 +803,6 @@ main > * { z-index: 1; }
   .th-stop:nth-child(odd) .th-node { margin-top: 3.2rem; }
 }
 .th-book .cover { --w: 84px; }
-.th-comp { display: flex; gap: .9rem; align-items: center; margin: .25rem 0 .75rem; }
-.th-comp .th-by { margin: 0; }
 .th-card .th-status { margin-top: .35rem; }
 @media (max-width: 480px) { .th-road { --node: 40px; --road: 24px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
 
@@ -817,8 +816,13 @@ main > * { z-index: 1; }
 .th-night .th-by { color: #E6D6F1; font-weight: 700; margin-bottom: .75rem; }
 .th-night .th-stage { font: 800 1.25rem/1.25 var(--display); color: var(--pink); }
 .th-night .th-ask { font-size: 1.1rem; }
-.th-hill { width: min(220px, 70%); height: auto; justify-self: center; }
-@media (min-width: 700px) { .th-night { grid-template-columns: 260px minmax(0, 1fr); } }
+.th-night { justify-items: center; text-align: center; }
+.th-night .cover { --w: 112px; }
+.th-hill { width: min(300px, 92%); height: auto; }
+@media (min-width: 860px) {
+  .th-night { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); text-align: left; }
+  .th-comp-text { justify-self: start; }
+}
 
 /* themes whose books will be announced */
 .th-later { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }

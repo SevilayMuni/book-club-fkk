@@ -1297,9 +1297,9 @@
       <path d="M132 34L96 146M132 34L140 146M132 34L180 146M97 65H155M66 92H176M35 119H196" fill="none" stroke="#C3A5D6" stroke-width="1" opacity=".7"/>
       <circle cx="64" cy="61" r="24" fill="url(#th-sun)"/><path d="M39 66H89M41 73H87M46 80H82" stroke="#4B385C" stroke-width="3"/>
       <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 132L27 116L30 108L39 100M27 116L37 118L38 117M31 105L45 84"/></g><circle cx="31" cy="96" r="6" fill="#fff"/></svg>`;
-    const side = c ? `<aside class="th-night" aria-label="Tamamlayıcı okuma">${hill}<div>
+    const side = c ? `<aside class="th-night" aria-label="Tamamlayıcı okuma">${hill}${coverHTML(c)}<div class="th-comp-text">
         <p class="th-q-label">Tamamlayıcı okuma</p>
-        <div class="th-comp">${c.cover ? coverHTML(c, 'small') : ''}<div><h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p></div></div>
+        <h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p>
         <p class="th-stage">${esc(c.stage)}</p>
         <p class="th-ask">${esc(c.question)}</p></div></aside>` : '';
     return `${path}<ol class="th-road">${stops}</ol>${side}`;
