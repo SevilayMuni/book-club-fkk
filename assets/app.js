@@ -1277,7 +1277,7 @@
     const list = t.books || [];
     const num = (i) => String(i + 1).padStart(2, '0');
     const c = t.companion;
-    const path = `<nav class="th-path" aria-label="Yolculuk durakları"><ol>${list.map((b, i) => `<li><a href="#durak-${slugify(b.title)}"><span>${num(i)}</span>${esc(b.stage)}</a></li>`).join('')}</ol></nav>`;
+    const path = `<nav class="th-path" aria-label="Kavramsal ilerleyiş"><p class="th-q-label">Kavramsal ilerleyiş</p><ol>${list.map((b, i) => `<li><a href="#durak-${slugify(b.title)}"><span>${num(i)}</span>${esc(b.stage)}</a></li>`).join('')}</ol></nav>`;
     const stops = list.map((b, i) => {
       const { own, cover, href } = themeBook(b, books);
       const status = themeStatus(own);
