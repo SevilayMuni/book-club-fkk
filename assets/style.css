@@ -803,7 +803,7 @@ main > * { z-index: 1; }
 @media (max-width: 480px) { .th-road { --node: 34px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
 
 /* companion read: night, neon hill, the sun as the boulder */
-.th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.6rem 3.5rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
+.th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.6rem 4.75rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
 .th-night::after { content: ""; position: absolute; inset: auto 0 0; height: 70px; background: url(img/floor-dark.svg) center bottom no-repeat; opacity: .55; pointer-events: none; }
 .th-night > * { position: relative; z-index: 1; }
 .th-night p { margin: 0; }

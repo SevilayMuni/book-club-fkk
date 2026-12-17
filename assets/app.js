@@ -1309,7 +1309,7 @@
       <div class="th-sky"><span class="th-sun" aria-hidden="true"></span><p class="label">${themes.indexOf(t) + 1}. tema · ${THEME_STATUS[t.status]}</p><h2 id="h-${themeId(t)}">${esc(t.title)}</h2></div>
       <div class="th-body">${(t.books || []).some((b) => b.stage) ? themeRoad(t, books) : themeShelf(t, books)}</div></section>`).join('');
     const more = later.length ? `<section aria-labelledby="diger"><h2 id="diger">Diğer temalar</h2>
-      <ul class="th-later">${later.map((t) => `<li class="window">${winBar('yakinda')}<div class="th-mini" aria-hidden="true"><span class="th-sun"></span></div><div class="th-mini-text"><h3>${esc(t.title)}</h3><p>Kitaplar duyurulacak</p></div></li>`).join('')}</ul></section>` : '';
+      <ul class="th-later">${later.map((t) => `<li class="window">${winBar('tema')}<div class="th-mini" aria-hidden="true"><span class="th-sun"></span></div><div class="th-mini-text"><h3>${esc(t.title)}</h3><p>Kitaplar duyurulacak</p></div></li>`).join('')}</ul></section>` : '';
     $('#app').innerHTML = `<div class="wrap">
       ${pageTop('Temalar')}
       <p class="lede">${esc(club.themesIntro || '')}</p>
