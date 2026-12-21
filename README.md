@@ -2,12 +2,13 @@
 
 A free, no-login, Turkish-language website for the club: what we are reading, the date poll, book cards, and an updates feed that replaces long WhatsApp messages. It runs on GitHub Pages, has no build step and no tracking.
 
-Everything you edit lives in four files in `data/`. The pages themselves do not change.
+Everything you edit lives in five files in `data/`. The pages themselves do not change.
 
 | File | What it controls |
 |---|---|
 | `data/club.json` | Name, slogan (footer), `homeIntro` (short text at the top of the home page), `about` (longer text on the join page), member count, join form and WhatsApp group links, time zone, rules |
 | `data/meetings.json` | Fixed meetings (date and time) **and** date polls |
+| `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later` (name only, "Kitaplar duyurulacak"). A book with a `stage` turns the theme into a roadmap. A book that is not in `books.json` takes its `cover` from here |
 | `data/books.json` | Books, künye (publication details), and book-card images |
 | `data/updates.json` | News posts. Always shown newest first; `pinned: true` only adds the red "Önemli" highlight |
 

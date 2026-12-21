@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Sömürge, İmparatorluk ve Öteki",
+    "status": "current",
+    "books": [
+      {
+        "title": "Küçük Şeylerin Tanrısı",
+        "author": "Arundhati Roy",
+        "focus": "Sömürge mirası, kast ve toplumsal hiyerarşi",
+        "stage": "Sömürgenin toplumsal mirası",
+        "stageQuestion": "İktidar ilişkileri bireyin yaşamını nasıl biçimlendirir?",
+        "question": "Sömürge mirası ve toplumsal hiyerarşiler, bireylerin yaşamlarını ve ilişkilerini nasıl şekillendirir?"
+      },
+      {
+        "title": "Karanlığın Yüreği",
+        "author": "Joseph Conrad",
+        "focus": "Emperyalizm, medeniyet ve barbarlık",
+        "stage": "Medeniyet söyleminin sorgulanması",
+        "stageQuestion": "Sömürgecilik, medeni ve barbar ayrımını nasıl sorgulatır?",
+        "question": "Medeniyet ile barbarlık arasındaki ayrım, sömürgecilik deneyimi karşısında nasıl sorgulanır?"
+      },
+      {
+        "title": "Barbarları Beklerken",
+        "author": "J. M. Coetzee",
+        "focus": "Ötekileştirme, ahlaki farkındalık ve bireysel sorumluluk",
+        "stage": "Ötekiyle karşılaşma ve ahlaki dönüşüm",
+        "stageQuestion": "Ötekiyle karşılaşmak, bireyin kendisine ve toplumuna bakışını nasıl değiştirir?",
+        "question": "İmparatorluğun öteki olarak tanımladığı insanlarla karşılaşmak, bireyin kendi toplumuna ve ahlaki değerlerine bakışını nasıl değiştirir?"
+      }
+    ]
+  },
+  {
+    "title": "Kimlikler ve Varoluş",
+    "status": "next",
+    "books": [
+      {
+        "title": "Kasiyer",
+        "author": "Sayaka Murata",
+        "focus": "Normallik ve bireysellik",
+        "stage": "Toplumun gözünde ben",
+        "stageQuestion": "Nasıl biri olmam bekleniyor?",
+        "question": "Normal olmak ne demektir ve buna kim karar verir?",
+        "cover": "assets/img/covers/kasiyer.webp"
+      },
+      {
+        "title": "Kimlik",
+        "author": "Milan Kundera",
+        "focus": "Benlik ve başkasının bakışı",
+        "stage": "Başkasının gözünde ben",
+        "stageQuestion": "Başkasının bakışı beni nasıl biçimlendiriyor?",
+        "question": "Kimliğimiz ne ölçüde başkalarının bizi nasıl gördüğüne bağlıdır?",
+        "cover": "assets/img/covers/kimlik.webp"
+      },
+      {
+        "title": "Günden Kalanlar",
+        "author": "Kazuo Ishiguro",
+        "focus": "Hafıza, benlik ve toplumsal roller",
+        "stage": "Kendi gözümde ben",
+        "stageQuestion": "Kendimi ne ölçüde tanıyorum?",
+        "question": "İnsan, kendisini adadığı rollerin ötesinde kim olduğunu ne ölçüde bilebilir?",
+        "cover": "assets/img/covers/gunden-kalanlar.webp"
+      },
+      {
+        "title": "Yabancı",
+        "author": "Albert Camus",
+        "focus": "Absürd ve varoluş",
+        "stage": "Dünya karşısında ben",
+        "stageQuestion": "Varoluşum toplumsal anlamlardan bağımsız olabilir mi?",
+        "question": "Bireyin varoluşu, toplumun ona yüklediği anlamlardan bağımsız olabilir mi?",
+        "cover": "assets/img/covers/yabanci.webp"
+      }
+    ],
+    "companion": {
+      "title": "Sisifos Söyleni",
+      "author": "Albert Camus",
+      "stage": "Varoluşun felsefi boyutu",
+      "question": "Dünyanın kayıtsızlığı karşısında nasıl yaşamalıyız?",
+      "cover": "assets/img/covers/sisifos-soyleni.webp"
+    }
+  },
+  {
+    "title": "Kanun ve Toplum",
+    "status": "later"
+  },
+  {
+    "title": "Kenardakiler",
+    "status": "later"
+  },
+  {
+    "title": "Kadın Olma Üzerine",
+    "status": "later"
+  },
+  {
+    "title": "Distopya",
+    "status": "later"
+  }
+]
