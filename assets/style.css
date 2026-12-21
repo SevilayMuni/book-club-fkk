@@ -202,10 +202,10 @@ nav a[aria-current="page"] { background: var(--plum); color: #fff; }
 .materials .open { font-size: .9rem; font-weight: 700; }
 .book-detail h4 { font: 800 1.1rem var(--display); color: var(--plum); margin: 1.25rem 0 .25rem; }
 
-details { border-top: 1.5px solid var(--line); padding: .6rem 0; }
-details:last-child { border-bottom: 1.5px solid var(--line); }
+details:not(.th-theme) { border-top: 1.5px solid var(--line); padding: .6rem 0; }
+details:not(.th-theme):last-child { border-bottom: 1.5px solid var(--line); }
 summary { cursor: pointer; font: 700 1.05rem var(--display); }
-details p, details ol { margin: .6rem 0 .2rem; }
+details:not(.th-theme) p, details:not(.th-theme) ol { margin: .6rem 0 .2rem; }
 
 /* ───────────── Start page ───────────── */
 .steps { list-style: none; counter-reset: step; padding: 0; display: grid; gap: 1rem; }
