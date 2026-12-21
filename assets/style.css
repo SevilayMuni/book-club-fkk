@@ -913,3 +913,19 @@ main > * { z-index: 1; }
 .dl-pv span:not(.sr-only) { font-size: .95rem; color: var(--muted); }
 @media (min-width: 700px) { .dl-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .dl-pv img { transition: none; } }
+
+/* Header: logo and all six tabs stay on one line. Tabs get tighter first, then the club name folds away
+   (the FKK mark stays; the name is still read by screen readers). Phones and small tablets keep the earlier wrapping layout. */
+@media (min-width: 681px) {
+  .bar { flex-wrap: nowrap; }
+  #site-header nav ul { flex-wrap: nowrap; gap: .45rem; }
+  #site-header nav a { padding: .25rem .65rem; }
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+  .brand > span:last-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 681px) and (max-width: 800px) {
+  .bar { gap: .25rem .9rem; }
+  #site-header nav ul { gap: .3rem; }
+  #site-header nav a { padding: .2rem .45rem; font-size: .92rem; border-width: 2px; box-shadow: 3px 3px 0 rgb(119 86 122 / .3); }
+}
