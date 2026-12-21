@@ -6,9 +6,9 @@ Everything you edit lives in five files in `data/`. The pages themselves do not 
 
 | File | What it controls |
 |---|---|
-| `data/club.json` | Name, slogan (footer), `homeIntro` (short text at the top of the home page), `about` (longer text on the join page), member count, join form and WhatsApp group links, time zone, rules |
+| `data/club.json` | Name, slogan (footer), `homeIntro` (short text at the top of the home page), `about` (longer text on the join page), member count, join form and WhatsApp group links, time zone, rules, `digitalLibrary` (the Dijital Kitaplık tab: downloadable reading-log template, starter guide and share images) |
 | `data/meetings.json` | Fixed meetings (date and time) **and** date polls |
-| `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later` (name only, "Kitaplar duyurulacak"). A book with a `stage` turns the theme into a roadmap. A book that is not in `books.json` takes its `cover` from here |
+| `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later`. A `later` theme without books shows only its name ("Kitaplar duyurulacak"); once it lists `books` it gets a full window labelled "Planlanan tema". An optional `question` shows the theme's main question under its title. A book with a `stage` turns the theme into a roadmap. A book that is not in `books.json` takes its `cover` from here |
 | `data/books.json` | Books, künye (publication details), and book-card images |
 | `data/updates.json` | News posts. Always shown newest first; `pinned: true` only adds the red "Önemli" highlight |
 
@@ -95,3 +95,5 @@ If no book is `current`, the home page shows your most recent `past` book as "So
 **After changing `assets/app.js` or `assets/style.css`:** browsers keep these two files for up to ten minutes and an ordinary refresh does not re-check them. Change the `?v=` number in the `<link>`/`<script>` tags of every `.html` file (for example `?v=20261215a`) in the same commit, so everyone gets the new version at once. Changes to files in `data/` need nothing, since they are always fetched fresh.
 
 **Books page intro.** The paragraph under the "Kitaplar" heading is `booksIntro` in `data/club.json`. Edit the text there; no code change is needed.
+
+**Dijital Kitaplık (its own tab, `kitaplik.html`).** The `.xlsx` template is `assets/files/FKK_Dijital_Kitaplik_2027.xlsx`. The page — intro, download button, a preview of the file (three images), the three starter steps and the tab guide — is built from `digitalLibrary` in `data/club.json`, so edit the wording there. The three preview images (1080×1350 PNG, `preview` in `digitalLibrary`, each with `title`, `caption`, `alt`) live in `assets/img/dijital-kitaplik/` and show inside the library window; to replace one, overwrite the file or point `image` at a new one. To publish a new version of the template, replace the file (or give it a new name and update `file`). Delete `digitalLibrary` to empty the tab.

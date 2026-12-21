@@ -2,11 +2,13 @@
   {
     "title": "Sömürge, İmparatorluk ve Öteki",
     "status": "current",
+    "question": "Sömürgeci iktidar ve toplumsal hiyerarşiler, ötekinin nasıl tanımlandığını, bireylerin yaşamlarını ve ahlaki sorumluluklarını nasıl şekillendirir?",
+    "focus": "Sömürgecilik, emperyalizm, toplumsal hiyerarşiler, medeniyet söylemi, ötekileştirme, temsil ve ahlaki sorumluluk.",
     "books": [
       {
         "title": "Küçük Şeylerin Tanrısı",
         "author": "Arundhati Roy",
-        "focus": "Sömürge mirası, kast ve toplumsal hiyerarşi",
+        "focus": "Sömürge mirası, kast, toplumsal cinsiyet ve toplumsal hiyerarşiler",
         "stage": "Sömürgenin toplumsal mirası",
         "stageQuestion": "İktidar ilişkileri bireyin yaşamını nasıl biçimlendirir?",
         "question": "Sömürge mirası ve toplumsal hiyerarşiler, bireylerin yaşamlarını ve ilişkilerini nasıl şekillendirir?"
@@ -14,7 +16,7 @@
       {
         "title": "Karanlığın Yüreği",
         "author": "Joseph Conrad",
-        "focus": "Emperyalizm, medeniyet ve barbarlık",
+        "focus": "Emperyalizm, medeniyet ve barbarlık söylemi, ötekinin temsili",
         "stage": "Medeniyet söyleminin sorgulanması",
         "stageQuestion": "Sömürgecilik, medeni ve barbar ayrımını nasıl sorgulatır?",
         "question": "Medeniyet ile barbarlık arasındaki ayrım, sömürgecilik deneyimi karşısında nasıl sorgulanır?"
@@ -22,7 +24,7 @@
       {
         "title": "Barbarları Beklerken",
         "author": "J. M. Coetzee",
-        "focus": "Ötekileştirme, ahlaki farkındalık ve bireysel sorumluluk",
+        "focus": "Ötekileştirme, ahlaki farkındalık, suç ortaklığı ve bireysel sorumluluk",
         "stage": "Ötekiyle karşılaşma ve ahlaki dönüşüm",
         "stageQuestion": "Ötekiyle karşılaşmak, bireyin kendisine ve toplumuna bakışını nasıl değiştirir?",
         "question": "İmparatorluğun öteki olarak tanımladığı insanlarla karşılaşmak, bireyin kendi toplumuna ve ahlaki değerlerine bakışını nasıl değiştirir?"
@@ -32,11 +34,13 @@
   {
     "title": "Kimlikler ve Varoluş",
     "status": "next",
+    "question": "İnsan, toplumun beklentileri, başkalarının bakışı ve kendi geçmişi karşısında benliğini ve dünyadaki varoluşunu nasıl anlamlandırır?",
+    "focus": "Benlik, toplumsal normlar, bireysellik, başkasının bakışı, kimliğin kırılganlığı, hafıza, yabancılaşma ve varoluşsal anlam arayışı.",
     "books": [
       {
         "title": "Kasiyer",
         "author": "Sayaka Murata",
-        "focus": "Normallik ve bireysellik",
+        "focus": "Normallik, toplumsal uyum ve bireysellik",
         "stage": "Toplumun gözünde ben",
         "stageQuestion": "Nasıl biri olmam bekleniyor?",
         "question": "Normal olmak ne demektir ve buna kim karar verir?",
@@ -45,7 +49,7 @@
       {
         "title": "Kimlik",
         "author": "Milan Kundera",
-        "focus": "Benlik ve başkasının bakışı",
+        "focus": "Benlik, başkasının bakışı ve kimliğin kırılganlığı",
         "stage": "Başkasının gözünde ben",
         "stageQuestion": "Başkasının bakışı beni nasıl biçimlendiriyor?",
         "question": "Kimliğimiz ne ölçüde başkalarının bizi nasıl gördüğüne bağlıdır?",
@@ -54,7 +58,7 @@
       {
         "title": "Günden Kalanlar",
         "author": "Kazuo Ishiguro",
-        "focus": "Hafıza, benlik ve toplumsal roller",
+        "focus": "Hafıza, toplumsal roller, benlik ve kendini aldatma",
         "stage": "Kendi gözümde ben",
         "stageQuestion": "Kendimi ne ölçüde tanıyorum?",
         "question": "İnsan, kendisini adadığı rollerin ötesinde kim olduğunu ne ölçüde bilebilir?",
@@ -63,7 +67,7 @@
       {
         "title": "Yabancı",
         "author": "Albert Camus",
-        "focus": "Absürd ve varoluş",
+        "focus": "Absürd, yabancılaşma, toplumsal yargı ve varoluş",
         "stage": "Dünya karşısında ben",
         "stageQuestion": "Varoluşum toplumsal anlamlardan bağımsız olabilir mi?",
         "question": "Bireyin varoluşu, toplumun ona yüklediği anlamlardan bağımsız olabilir mi?",
@@ -80,18 +84,95 @@
   },
   {
     "title": "Kanun ve Toplum",
-    "status": "later"
-  },
-  {
-    "title": "Kenardakiler",
-    "status": "later"
+    "status": "later",
+    "question": "Toplumsal düzeni sağlayan kurallar ne zaman adaletsizliğin kaynağına dönüşür?",
+    "books": [
+      {
+        "title": "Kırmızı Pazartesi",
+        "author": "Gabriel García Márquez",
+        "focus": "Namus anlayışı, toplumsal baskı ve kolektif sorumluluk",
+        "stage": "Toplumsal normların yaptırım gücü",
+        "stageQuestion": "Toplumun yazılı olmayan kuralları bireyi nasıl yönlendirir?",
+        "question": "Toplumun benimsediği değerler bireysel vicdanın önüne geçtiğinde, ortaya çıkan adaletsizlikten kim sorumludur?"
+      },
+      {
+        "title": "Kırık Nisan",
+        "author": "İsmail Kadare",
+        "focus": "Geleneksel hukuk, toplumsal yükümlülükler ve bireysel irade",
+        "stage": "Geleneksel hukukun bağlayıcılığı",
+        "stageQuestion": "Geleneksel hukuk, bireyin seçimlerini nasıl sınırlandırır?",
+        "question": "Bir hukuk düzeninin kuşaklar boyunca benimsenmesi, bireye yüklediği zorunlulukları meşru kılar mı?"
+      },
+      {
+        "title": "Dava",
+        "author": "Franz Kafka",
+        "focus": "Erişilemez otorite, bürokrasi, suçluluk ve adalet",
+        "stage": "Kurumsal otorite ve adaletin sorgulanması",
+        "stageQuestion": "Hukuk ile adalet birbirinden ayrılabilir mi?",
+        "question": "Bireyin kendisine yöneltilen suçlamayı ve onu yargılayan sistemin işleyişini kavrayamadığı bir düzende adalet ne anlam taşır?"
+      }
+    ]
   },
   {
     "title": "Kadın Olma Üzerine",
-    "status": "later"
+    "status": "later",
+    "question": "Toplumsal cinsiyet, kadının kendi kimliğini ve yaşamını belirleme özgürlüğünü nasıl şekillendirir?",
+    "books": [
+      {
+        "title": "Kadının Adı Yok",
+        "author": "Duygu Asena",
+        "focus": "Toplumsal cinsiyet rolleri, kimlik ve bireysel bağımsızlık",
+        "stage": "Toplumun tanımladığı kadınlık",
+        "stageQuestion": "Kadın olmak ne ölçüde toplumsal olarak tanımlanır?",
+        "question": "Kadın, toplumun kendisine biçtiği rollerin ötesinde kendi kimliğini ve yaşamını nasıl kurabilir?"
+      },
+      {
+        "title": "Sıfır Noktasındaki Kadın",
+        "author": "Neval El Seddavi",
+        "focus": "Ataerkil tahakküm, ekonomik sömürü ve bireysel direniş",
+        "stage": "Tahakküm karşısında bireysel özgürlük",
+        "stageQuestion": "Baskı altında özgür olmak ne anlama gelir?",
+        "question": "Toplumsal ve ekonomik tahakküm altında kendi yaşamı üzerinde söz sahibi olmak ve bu tahakküme direnmek ne anlama gelir?"
+      },
+      {
+        "title": "Kadınlar Ormanı",
+        "author": "Jennifer Clement",
+        "focus": "Cinsiyete dayalı şiddet, toplumsal kırılganlık, hayatta kalma ve dayanışma",
+        "stage": "Ortak deneyim ve kadın dayanışması",
+        "stageQuestion": "Ortak tehditler kadınların dayanışma biçimlerini nasıl şekillendirir?",
+        "question": "Şiddet, yoksulluk ve güvensizlikle şekillenen bir toplumsal düzende kadın dayanışması, hayatta kalmanın ötesinde nasıl bir yaşam alanı yaratabilir?"
+      }
+    ]
   },
   {
-    "title": "Distopya",
-    "status": "later"
+    "title": "Distopya: Düzen, İktidar ve Özgürlük",
+    "status": "later",
+    "question": "Toplumsal düzen, insanın özgürlüğünü, ahlaki değerlerini ve gerçeklik algısını nasıl biçimlendirir?",
+    "books": [
+      {
+        "title": "Erkek Nedir Bilmeyen Ben",
+        "author": "Jacqueline Harpman",
+        "focus": "Tutsaklık, özgürlük, insan ilişkileri ve varoluş",
+        "stage": "Alışılmış toplumsal düzenin ötesinde insan",
+        "stageQuestion": "Alışılmış toplumsal yapılardan yoksun olmak, insanın özgürlük deneyimini nasıl değiştirir?",
+        "question": "Alışılmış toplumsal kurumların ve kültürel referansların yokluğunda insan, özgürlüğünü, kimliğini ve yaşamının anlamını nasıl tanımlayabilir?"
+      },
+      {
+        "title": "Mevki Uygarlığı",
+        "author": "Robert Sheckley",
+        "focus": "Tersine çevrilmiş ahlaki değerler, statü hiyerarşisi ve toplumsal koşullandırma",
+        "stage": "Ahlaki değerlerin toplumsal inşası ve sorgulanması",
+        "stageQuestion": "Toplumun iyi ve kötü olarak tanımladığı değerler ne ölçüde sorgulanabilir?",
+        "question": "Birey, toplumun ödüllendirdiği ve cezalandırdığı davranışların ötesinde bağımsız bir ahlaki yargı geliştirebilir mi?"
+      },
+      {
+        "title": "1984",
+        "author": "George Orwell",
+        "focus": "Totalitarizm, gözetim, dil, hafıza ve hakikat",
+        "stage": "İktidarın düşünce ve gerçeklik üzerindeki egemenliği",
+        "stageQuestion": "İktidarın birey üzerindeki hâkimiyetinin sınırı nedir?",
+        "question": "İktidarın dil, hafıza ve hakikat üzerinde denetim kurduğu bir toplumda bireyin düşünsel özgürlüğünü koruması mümkün müdür?"
+      }
+    ]
   }
 ]
