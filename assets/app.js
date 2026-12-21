@@ -1311,9 +1311,14 @@
     const open = themes.filter((t) => THEME_STATUS[t.status]);
     const later = themes.filter((t) => !THEME_STATUS[t.status]);
     const jump = open.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki temalar"><ul>${open.map((t) => `<li><a class="jump-${esc(t.status)}" href="#${themeId(t)}"><span class="jump-status">${THEME_STATUS[t.status]}</span><span class="jump-title">${esc(t.title)}</span></a></li>`).join('')}</ul></nav>` : '';
-    const sections = open.map((t) => `<section class="window th-theme" id="${themeId(t)}" aria-labelledby="h-${themeId(t)}">${winBar(slugify(t.title))}
-      <div class="th-sky"><span class="th-sun" aria-hidden="true"></span><p class="label">${themes.indexOf(t) + 1}. tema · ${THEME_STATUS[t.status]}</p><h2 id="h-${themeId(t)}">${esc(t.title)}</h2></div>
-      <div class="th-body">${(t.books || []).some((b) => b.stage) ? themeRoad(t, books) : themeShelf(t, books)}</div></section>`).join('');
+    /* Each theme opens and closes; the current one starts open, so the page stays short. */
+    const sections = open.map((t) => {
+      const n = (t.books || []).length;
+      return `<details class="window th-theme" id="${themeId(t)}"${t.status === 'current' ? ' open' : ''}>
+      <summary>${winBar(slugify(t.title))}<div class="th-sky"><span class="th-sun" aria-hidden="true"></span><p class="label">${themes.indexOf(t) + 1}. tema · ${THEME_STATUS[t.status]}</p><h2 id="h-${themeId(t)}">${esc(t.title)}</h2>
+        <span class="th-toggle btn btn-small" aria-hidden="true"><span class="th-open">${n ? `${n} kitabı göster` : 'Göster'}</span><span class="th-close">Kapat</span></span></div></summary>
+      <div class="th-body">${(t.books || []).some((b) => b.stage) ? themeRoad(t, books) : themeShelf(t, books)}</div></details>`;
+    }).join('');
     const more = later.length ? `<section aria-labelledby="diger"><h2 id="diger">Diğer temalar</h2>
       <ul class="th-later">${later.map((t) => `<li class="window">${winBar('tema')}<div class="th-mini" aria-hidden="true"><span class="th-sun"></span></div><div class="th-mini-text"><h3>${esc(t.title)}</h3><p>Kitaplar duyurulacak</p></div></li>`).join('')}</ul></section>` : '';
     $('#app').innerHTML = `<div class="wrap">
@@ -1321,7 +1326,12 @@
       <p class="lede">${esc(club.themesIntro || '')}</p>
       ${jump}${sections}${more}
     </div>`;
-    scrollToHash((el) => !!el.closest('.th-theme'));
+    /* a link to a theme or to one of its stops opens that theme first */
+    scrollToHash((el) => {
+      const theme = el.closest('.th-theme');
+      if (theme) theme.open = true;
+      return !!theme;
+    });
   }
 
   /* Join flow: 1) request form, 2) WhatsApp group request, 3) admin approval. */
