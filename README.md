@@ -27,7 +27,7 @@ Everything you edit lives in five files in `data/`. The pages themselves do not 
   - `joinNote` is the short rule under the home page button. `joinLabel` is the button text.
   - `memberCount` (the "14 okur" fact in the home page hero), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
 - `data/meetings.json` and `data/updates.json`: replace the sample entries.
-- In the HTML files, the `<title>` and `og:` lines near the top control the WhatsApp link preview. The preview picture is `assets/img/og-kulup-2.jpg` (1200 x 630). WhatsApp remembers old pictures, so give a new picture a new file name. The `og:image` address is written in full (`https://sevilaymuni.github.io/book-club-fkk/...`), so change it if you move to another address or a custom domain.
+- In the HTML files, the `<title>` and `og:` lines near the top control the WhatsApp link preview. The preview picture is `assets/img/og-kulup-3.jpg` (1200 x 630). WhatsApp remembers old pictures, so give a new picture a new file name. The `og:image` address is written in full (`https://sevilaymuni.github.io/book-club-fkk/...`), so change it if you move to another address or a custom domain.
 
 A dark **Kurulum gerekiyor** banner shows until the placeholder links (`XXXXXXXXXX`), repo name and `example.com` links are replaced.
 
@@ -78,7 +78,7 @@ If no book is `current`, the home page shows your most recent `past` book as "So
 ## Look and feel
 
 - **Bookshelf:** every book in `data/books.json` appears on the home page shelf by itself. The leaning book uses `suggestBookLink` in `club.json`; leave it empty to hide it.
-- **Bust and glitter:** `assets/img/bust.svg`, `assets/img/sim-1.svg` and `sim-2.svg` (home page), `sim-title-1.svg` and `sim-title-2.svg` (beside page titles). The silver stars at the page edges and in the footer are `silver-1.svg` and `silver-2.svg`. To remove all glitter, add `.glitter, main::before, main::after, .silver-night { display: none !important; }` to the end of `assets/style.css`.
+- **Bust and glitter:** `assets/img/bust-2.svg`, `assets/img/sim-1.svg` and `sim-2.svg` (home page), `sim-title-1.svg` and `sim-title-2.svg` (beside page titles). The silver stars at the page edges and in the footer are `silver-1.svg` and `silver-2.svg`. To remove all glitter, add `.glitter, main::before, main::after, .silver-night { display: none !important; }` to the end of `assets/style.css`.
 - **Buttons:** square retro edges; colours are `--face`, `--lit` and `--shade` in the Buttons part of `assets/style.css`.
 - **Background transparency:** at the top of `assets/style.css`, `--sand-alpha` (page tint) and `--pink-alpha` (top band) are the alpha values. `0` is white, `1` is the full `#F7DBA7` / `#F7ACCF`. They are currently `0.32` and `0.34`.
 - **Palette:** text `#2F323A`, sand `#F7DBA7`, pink `#F7ACCF`, plum `#77567A`, red `#FF0035`. Red is only used for accents, because red text on this background is too faint to read comfortably.
