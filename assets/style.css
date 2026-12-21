@@ -773,7 +773,7 @@ main > * { z-index: 1; }
 .th-path a span { font-weight: 800; color: var(--plum); }
 
 /* the roadmap: a dusk road with a little sun at every stop */
-.th-road { --node: 64px; --road: 34px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.th-road { --node: 64px; --road: 34px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .th-road::before { content: ""; box-sizing: border-box; position: absolute; top: 0; bottom: 0; left: calc((var(--node) - var(--road)) / 2); width: var(--road); border-inline: 4px solid var(--plum); border-radius: 6px; background: linear-gradient(#77567A, #D9739F 35%, #F7ACCF 60%, #F9C4AE 80%, #F7DBA7); }
 .th-road::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--node) / 2 - 2px); border-left: 4px dashed #fff; }
 .th-stop { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: .8rem; align-items: start; scroll-margin-top: 130px; }
@@ -791,16 +791,20 @@ main > * { z-index: 1; }
 .th-q-label { font: 800 .9rem var(--display); color: var(--plum); margin: 0 0 .15rem; }
 .th-card .th-q p:last-child { font-weight: 700; }
 @media (min-width: 860px) {
-  .th-road { gap: .5rem; }
-  .th-road { --road: 46px; --node: 72px; }
+  /* Zigzag on a shared grid: stop n spans rows n and n+1, so the next stop starts beside the
+     middle of the previous one and the two columns interlock instead of leaving blank halves. */
+  .th-road { --road: 40px; --node: 64px; --gap: 1.4rem; gap: 2.5rem 0; grid-template-columns: minmax(0, 1fr); }
   .th-road::before { left: calc(50% - var(--road) / 2); }
   .th-road::after { left: calc(50% - 2px); }
-  .th-stop { grid-template-columns: minmax(0, 1fr) var(--node) minmax(0, 1fr); gap: 1.25rem; }
-  .th-node { grid-column: 2; grid-row: 1; }
+  .th-stop { grid-column: 1; grid-row: var(--i, 1) / span 2; grid-template-columns: minmax(0, 1fr) var(--node) minmax(0, 1fr); gap: var(--gap); pointer-events: none; }
+  .th-stop > * { pointer-events: auto; }
+  .th-node { grid-column: 2; grid-row: 1; margin-top: 1.9rem; }
   .th-stop > .window { grid-column: 1; grid-row: 1; }
   .th-stop:nth-child(even) > .window { grid-column: 3; }
-  .th-stop + .th-stop { margin-top: -5rem; }   /* zigzag: the next stop starts beside the previous one */
-  .th-stop:nth-child(odd) .th-node { margin-top: 3.2rem; }
+  /* a short plum stub ties every number to its own box */
+  .th-node::before { content: ""; position: absolute; top: calc(50% - 2px); height: 4px; width: calc(var(--gap) + 3px); background: var(--plum); z-index: -1; }
+  .th-stop:nth-child(odd) .th-node::before { right: 100%; }
+  .th-stop:nth-child(even) .th-node::before { left: 100%; }
 }
 .th-book .cover { --w: 84px; }
 .th-card .th-status { margin-top: .35rem; }
@@ -856,3 +860,56 @@ main > * { z-index: 1; }
 .th-theme > summary:hover .th-toggle { filter: brightness(1.05) saturate(1.1); }
 .th-theme > summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 @media (max-width: 640px) { .th-toggle { left: 1rem; bottom: .9rem; } }
+
+/* Themes planned for later (with books) and the main question of a theme */
+.th-sky .th-theme-q { margin: .7rem 0 0; max-width: min(100%, 36rem); font-weight: 700; line-height: 1.4; }
+.th-sky .th-theme-q .th-q-label { display: block; }
+@media (max-width: 640px) { .th-sky .th-theme-q { max-width: 100%; } }
+.jump a.jump-later { --lit: #fff; background: #EFE6F3; }
+
+/* Dijital Kitaplık: the club's reading-log template and its quick-start card, built from site parts */
+.dl { margin-top: 1.5rem; scroll-margin-top: 130px; }
+.dl-body { padding: 1.25rem; }
+.dl-intro { display: grid; gap: 1.1rem 1.75rem; align-items: stretch; }
+.dl-text { align-self: center; }
+.dl-text p { margin: 0 0 .8rem; }
+.dl-lead { font-size: 1.12rem; line-height: 1.55; font-weight: 600; }
+.dl-get { display: grid; justify-items: center; align-content: center; gap: .75rem; padding: 1rem 1.1rem 1.1rem; text-align: center; background: linear-gradient(#E9DBF3, #FADDEC 55%, #FCEBCB); border: 3px solid; border-color: #fff var(--plum) var(--plum) #fff; box-shadow: 4px 4px 0 rgb(119 86 122 / .28); }
+.dl-get .btn { max-width: 100%; }
+.dl-info { margin: 0; font-size: .92rem; color: var(--muted); }
+.dl-shelf { display: block; width: 150px; height: auto; }
+.dl-h { width: auto; margin: 1.6rem 0 .7rem; padding: 0; background: none; font: 800 1.25rem var(--display); color: var(--plum); }
+.dl-steps, .dl-tabs { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.dl-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem; align-items: start; padding: .8rem .95rem; background: linear-gradient(100deg, #E6D6F1, #FADAEA 50%, #FCE4CF); border: 3px solid; border-color: #fff var(--plum) var(--plum) #fff; box-shadow: 4px 4px 0 rgb(119 86 122 / .28); }
+.dl-step strong { display: block; font: 800 1.1rem/1.25 var(--display); color: var(--ink); }
+.dl-step p { margin: .15rem 0 0; font-size: .97rem; line-height: 1.45; }
+.dl-num { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--plum); background: linear-gradient(#F7DBA7, #F9BFA2 50%, #F48FB1); font: 800 1.1rem var(--display); color: var(--ink); box-shadow: 0 0 0 4px rgb(247 172 207 / .4); }
+.dl-tab { --bar: var(--plum); display: grid; gap: .1rem; padding: .6rem .85rem .65rem; background: rgb(247 172 207 / .16); border-left: 5px solid var(--bar); border-radius: 6px; }
+.dl-tab:nth-child(6n+1) { --bar: #8FA9D0; background: #E8EEF8; }
+.dl-tab:nth-child(6n+2) { --bar: #D9A25B; background: #FBEFD3; }
+.dl-tab:nth-child(6n+3) { --bar: #7FA48B; background: #E5F0E7; }
+.dl-tab:nth-child(6n+4) { --bar: #D9739F; background: #FBE3EE; }
+.dl-tab:nth-child(6n+5) { --bar: #C9805F; background: #FBE6DB; }
+.dl-tab:nth-child(6n+6) { --bar: var(--plum); background: #EDE2F1; }
+.dl-tab strong { font: 800 1.08rem/1.25 var(--display); color: var(--ink); }
+.dl-tab span { font-size: .95rem; color: var(--muted); line-height: 1.4; }
+@media (min-width: 760px) {
+  .dl-body { padding: 1.5rem 1.6rem 1.7rem; }
+  .dl-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+  .dl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dl-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 480px) and (max-width: 759px) { .dl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .dl { scroll-margin-top: 10rem; } .dl-body { padding: .95rem .85rem 1.1rem; } }
+
+/* Dijital Kitaplık: preview of the file inside the library window */
+.dl-pv-note { margin: 0 0 1rem; }
+.dl-previews { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.dl-pv { display: grid; align-content: start; gap: .2rem; }
+.dl-pv a { display: block; margin-bottom: .55rem; }
+.dl-pv img { display: block; width: 100%; height: auto; border: 2.5px solid var(--plum); border-radius: var(--radius); box-shadow: 5px 5px 0 rgb(119 86 122 / .3); background: #fff; transition: transform .15s; }
+.dl-pv a:hover img, .dl-pv a:focus-visible img { transform: translateY(-3px); }
+.dl-pv strong { font: 800 1.05rem var(--display); color: var(--plum); }
+.dl-pv span:not(.sr-only) { font-size: .95rem; color: var(--muted); }
+@media (min-width: 700px) { .dl-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .dl-pv img { transition: none; } }

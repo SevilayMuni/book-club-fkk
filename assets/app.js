@@ -227,6 +227,7 @@
     { id: 'home', href: 'index.html', label: 'Ana sayfa' },
     { id: 'books', href: 'books.html', label: 'Kitaplar' },
     { id: 'themes', href: 'temalar.html', label: 'Temalar' },
+    { id: 'library', href: 'kitaplik.html', label: 'Dijital Kitaplık' },
     { id: 'updates', href: 'updates.html', label: 'Duyurular' },
     { id: 'start', href: 'start.html', label: 'Nasıl katılırım?' },
   ];
@@ -1208,6 +1209,39 @@
     if (sum) sum.focus({ preventScroll: true });
   });
 
+  /* Dijital Kitaplık: the club's reading-log template (.xlsx), a starter guide and share images. Content: club.json "digitalLibrary". */
+  function pageLibrary(d) {
+    const { club } = d;
+    const dl = club.digitalLibrary || {};
+    const dlFile = safeUrl(dl.file);
+    const dlSteps = (dl.steps || []).map((x, i) => `<li class="dl-step"><span class="dl-num" aria-hidden="true">${i + 1}</span><div><strong>${esc(x.title)}</strong><p>${esc(x.text)}</p></div></li>`).join('');
+    const dlTabs = (dl.tabs || []).map((x) => `<li class="dl-tab"><strong>${esc(x.name)}</strong><span>${esc(x.text)}</span></li>`).join('');
+    const dlPrev = (dl.preview || []).map((x) => { const src = safeUrl(x.image); return src ? `<li class="dl-pv"><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(x.alt || x.title || '')}" width="1080" height="1350" loading="lazy" decoding="async"><span class="sr-only">(büyük hâliyle yeni sekmede açılır)</span></a><strong>${esc(x.title || '')}</strong>${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</li>` : ''; }).join('');
+    const preview = dlPrev ? `<h2 class="dl-h">${esc(dl.previewTitle || 'Dosyanın içine göz at')}</h2>${dl.previewText ? `<p class="muted dl-pv-note">${esc(dl.previewText)}</p>` : ''}<ul class="dl-previews">${dlPrev}</ul>` : '';
+    const library = dlFile ? `<section class="dl" id="dijital-kitaplik">
+      <div class="window">${winBar('dijital-kitaplik')}<div class="dl-body">
+        <div class="dl-intro">
+          <div class="dl-text">
+            ${dl.text ? `<p class="dl-lead">${esc(dl.text)}</p>` : ''}
+            ${dl.note ? `<p class="muted">${esc(dl.note)}</p>` : ''}
+          </div>
+          <div class="dl-get">
+            ${DL_SHELF}
+            <a class="btn btn-primary" href="${esc(dlFile)}" download>${esc(dl.buttonLabel || 'Dosyayı indirin')}</a>
+            ${dl.fileInfo ? `<p class="dl-info">${esc(dl.fileInfo)}</p>` : ''}
+          </div>
+        </div>
+        ${preview}
+        ${dlSteps ? `<h2 class="dl-h">${esc(dl.stepsTitle || 'Üç adımda başla')}</h2><ol class="dl-steps">${dlSteps}</ol>` : ''}
+        ${dlTabs ? `<h2 class="dl-h">${esc(dl.tabsTitle || 'Hangi sekme ne işe yarar?')}</h2><ul class="dl-tabs">${dlTabs}</ul>` : ''}
+      </div></div></section>` : '';
+    $('#app').innerHTML = `<div class="wrap">
+      ${pageTop(dl.title || 'Dijital Kitaplık')}
+      ${dl.pageIntro ? `<p class="lede">${esc(dl.pageIntro)}</p>` : ''}
+      ${library || '<p class="muted">Dijital Kitaplık dosyası yakında burada olacak.</p>'}
+    </div>`;
+  }
+
   function pageBooks(d) {
     const { club, books } = d;
     const current = books.filter((b) => b.status === 'current');
@@ -1247,9 +1281,23 @@
 
   /* ---------- themes page: data/themes.json ----------
      status "current" / "next": a window with its books (and a roadmap when the books have a "stage").
-     status "later": only the name; no number or date, because their order is not decided. */
+     status "later": a full window too once it lists books (label "Planlanan tema"); without books only the name. */
   const themeId = (t) => 'tema-' + slugify(t.title);
-  const THEME_STATUS = { current: 'Şu anki tema', next: 'Sıradaki tema' };
+  /* Small decorative bookshelf for the Dijital Kitaplık card (site palette, no text). */
+  const DL_SHELF = `<svg class="dl-shelf" viewBox="0 0 160 118" aria-hidden="true" focusable="false">
+    <g stroke="#77567A" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="24" y="38" width="19" height="58" rx="3" fill="#F48FB1"/>
+      <rect x="47" y="24" width="17" height="72" rx="3" fill="#E6D6F1"/>
+      <rect x="68" y="44" width="21" height="52" rx="3" fill="#F7DBA7"/>
+      <rect x="93" y="16" width="18" height="80" rx="3" fill="#F9C4AE"/>
+      <rect x="115" y="34" width="17" height="62" rx="3" fill="#77567A"/>
+      <rect x="14" y="96" width="130" height="8" rx="4" fill="#F7DBA7"/>
+    </g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M29 50h9M52 38h7M73 56h11M98 30h8M120 46h7"/></g>
+    <g fill="#F48FB1"><path d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" transform="translate(16 20)"/><path d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" transform="translate(142 14) scale(.8)"/></g>
+    <path fill="#F7DBA7" stroke="#77567A" stroke-width="1.5" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" transform="translate(128 76) scale(.7)"/>
+  </svg>`;
+  const THEME_STATUS = { current: 'Şu anki tema', next: 'Sıradaki tema', later: 'Planlanan tema' };
 
   /* A theme book that is also in books.json gets that cover, a status line and a link to its card. */
   function themeBook(b, books) {
@@ -1281,7 +1329,7 @@
     const stops = list.map((b, i) => {
       const { own, cover, href } = themeBook(b, books);
       const status = themeStatus(own);
-      return `<li class="th-stop" id="durak-${slugify(b.title)}">
+      return `<li class="th-stop" id="durak-${slugify(b.title)}" style="--i:${i + 1}">
         <span class="th-node" aria-hidden="true">${num(i)}</span>
         <article class="window">${winBar(slugify(b.title))}
           <div class="th-card">
@@ -1308,14 +1356,17 @@
   function pageThemes(d) {
     const { club, books } = d;
     const themes = (d.themes || []).filter((t) => t && t.title);
-    const open = themes.filter((t) => THEME_STATUS[t.status]);
-    const later = themes.filter((t) => !THEME_STATUS[t.status]);
+    /* "later" themes get a full window once their books are listed; until then only the name shows */
+    const open = themes.filter((t) => THEME_STATUS[t.status] && (t.status !== 'later' || (t.books || []).length));
+    const later = themes.filter((t) => !open.includes(t));
     const jump = open.length > 1 ? `<nav class="jump" aria-label="Bu sayfadaki temalar"><ul>${open.map((t) => `<li><a class="jump-${esc(t.status)}" href="#${themeId(t)}"><span class="jump-status">${THEME_STATUS[t.status]}</span><span class="jump-title">${esc(t.title)}</span></a></li>`).join('')}</ul></nav>` : '';
     /* Each theme opens and closes; the current one starts open, so the page stays short. */
     const sections = open.map((t) => {
       const n = (t.books || []).length;
       return `<details class="window th-theme" id="${themeId(t)}"${t.status === 'current' ? ' open' : ''}>
       <summary>${winBar(slugify(t.title))}<div class="th-sky"><span class="th-sun" aria-hidden="true"></span><p class="label">${themes.indexOf(t) + 1}. tema · ${THEME_STATUS[t.status]}</p><h2 id="h-${themeId(t)}">${esc(t.title)}</h2>
+        ${t.question ? `<p class="th-theme-q"><span class="th-q-label">Ana tema sorusu</span>${esc(t.question)}</p>` : ''}
+        ${t.focus ? `<p class="th-theme-q th-theme-focus"><span class="th-q-label">Tematik odak</span>${esc(t.focus)}</p>` : ''}
         <span class="th-toggle btn btn-small" aria-hidden="true"><span class="th-open">${n ? `${n} kitabı göster` : 'Göster'}</span><span class="th-close">Kapat</span></span></div></summary>
       <div class="th-body">${(t.books || []).some((b) => b.stage) ? themeRoad(t, books) : themeShelf(t, books)}</div></details>`;
     }).join('');
@@ -1494,14 +1545,14 @@
       const today = todayInTz(State.tz);
       State.polls = meetings.filter((m) => m && !m.date && m.poll && (!m.poll.deadline || m.poll.deadline >= today));
 
-      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', themes: 'Temalar', start: 'Nasıl katılırım?', admin: 'Duyuru yazın' };
+      const titles = { home: '', updates: 'Duyurular', books: 'Kitaplar', themes: 'Temalar', library: 'Dijital Kitaplık', start: 'Nasıl katılırım?', admin: 'Duyuru yazın' };
       document.title = titles[page] ? `${titles[page]} · ${club.name}` : club.name;
       renderChrome(club, page, placeholdersLeft(club, meetings));
 
       const data = { club, books, updates: Array.isArray(updates) ? updates : [] };
       /* loaded only where it is used, so a typo in it cannot break the other pages */
       if (page === 'themes') data.themes = await loadJSON('data/themes.json');
-      ({ home: pageHome, updates: pageUpdates, books: pageBooks, themes: pageThemes, start: pageStart, admin: pageAdmin }[page] || pageHome)(data);
+      ({ home: pageHome, updates: pageUpdates, books: pageBooks, themes: pageThemes, library: pageLibrary, start: pageStart, admin: pageAdmin }[page] || pageHome)(data);
     } catch (err) {
       console.error(err);
       if (!$('#site-header').innerHTML) $('#site-header').innerHTML = '<div class="wrap bar"><span class="brand">Kitap kulübü</span></div>';

@@ -60,5 +60,78 @@
     "Kitabın sonunu henüz okumamış arkadaşlarınız için yazılı kanallarda spoiler vermeyelim."
   ],
   "themesIntro": "Kitaplarımızı temalara göre okuyoruz. Her temada kitaplar aynı büyük soruya farklı yerlerden bakıyor.",
-  "booksIntro": "Her kitap için tanıtıcı kitap kartları hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilir, okumanızı kolaylaştırabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplar için kendi okuma günlüğünüzü tutabilirsiniz: okumanı planla, not al, aklınızdaki soruları yaz ve puanla."
+  "booksIntro": "Her kitap için tanıtıcı kitap kartları hazırlıyoruz: yazar ve tarihsel bağlam, spoilersız özet, karakterler ve künye. Kartlara kitaba başlamadan önce rahatça bakabilir, okumanızı kolaylaştırabilirsiniz. Şu an okuduğumuz ve sıradaki kitaplar için kendi okuma günlüğünüzü tutabilirsiniz: okumanı planla, not al, aklınızdaki soruları yaz ve puanla.",
+  "digitalLibrary": {
+    "title": "Dijital Kitaplık",
+    "pageIntro": "Okuma yılını, hedefini ve kitap rafını tek dosyada tut. Dosyayı indir, kendi kopyanda çalış.",
+    "text": "Okuduğunuz kitapları, yıllık hedefinizi ve buluşma notlarınızı tek dosyada toplayan kişisel bir okuma kaydı. İçinde kitap rafı, okuma istatistikleri ve kulüp defteri hazır.",
+    "note": "Dosyayı indirdiğinizde size ait bir kopya olur. Yazdıklarınız yalnızca sizin dosyanızda kalır; kulübe ya da bu siteye gönderilmez.",
+    "buttonLabel": "Dijital Kitaplık dosyasını indirin",
+    "fileInfo": "Excel dosyası (.xlsx), 116 KB",
+    "file": "assets/files/FKK_Dijital_Kitaplik_2027.xlsx",
+    "previewTitle": "Dosyanın içine göz at",
+    "previewText": "Dosya böyle görünür. Görseller temsili kayıtlarla hazırlanmıştır; büyütmek için üzerine tıklayın.",
+    "preview": [
+      {
+        "title": "Ana sayfa",
+        "image": "assets/img/dijital-kitaplik/dijital-kitaplik-tanitim.png",
+        "alt": "Dijital Kitaplık tanıtım görseli: Okudukça büyüyen kitaplığın. Biten kitap sayısı, sayfa toplamı, ortalama puan ve yıllık hedef çubuğu ile renkli kitap sırtlarından oluşan bir raf. Temsili kayıtlar. Excel ve Google E-Tablolar için.",
+        "caption": "Biten kitap sayısı, sayfa toplamı, ortalama puan ve yıllık hedefin tek bakışta."
+      },
+      {
+        "title": "Kitap rafı",
+        "image": "assets/img/dijital-kitaplik/dijital-kitaplik-kitap-rafi.png",
+        "alt": "Dijital Kitaplık kitap rafı görseli: Her kitapla rafın dolsun. İki sıra renkli kitap sırtı, puanlarıyla birlikte, ve aylara göre biten kitapları gösteren bir sütun grafiği. Temsili kayıtlar.",
+        "caption": "Bitirdiğin her kitap rafta renkli bir sırt olur; ay ay okuma grafiği de yanında."
+      },
+      {
+        "title": "Diğer sekmeler",
+        "image": "assets/img/dijital-kitaplik/dijital-kitaplik-kesfet.png",
+        "alt": "Dijital Kitaplık keşfet görseli: Bir kitaplıktan daha fazlası. Okuma pasaportu, Sıradaki, Kulüp defteri ve Kullanım kılavuzu sekmelerinin küçük örnekleri ve 2027'ye hazır mısın? çağrısı.",
+        "caption": "Okuma pasaportu, Sıradaki, Kulüp defteri ve Kullanım kılavuzu."
+      }
+    ],
+    "stepsTitle": "Üç adımda başla",
+    "steps": [
+      {
+        "title": "Dosyayı aç",
+        "text": "Dosyayı Excel'de aç veya Google Drive'a yükleyip Google E-Tablolar'da aç."
+      },
+      {
+        "title": "Yılını ve hedefini seç",
+        "text": "Ana sayfa'da okuma yılını ve yıllık kitap hedefini belirle."
+      },
+      {
+        "title": "Kitabını kaydet",
+        "text": "Kitap adını ve durumunu yaz. Bitince Bitti'yi seç, bitiş tarihini 15/01/2027 gibi gir."
+      }
+    ],
+    "tabsTitle": "Hangi sekme ne işe yarar?",
+    "tabs": [
+      {
+        "name": "Ana sayfa",
+        "text": "Raf, hedef ve istatistikler"
+      },
+      {
+        "name": "Kitaplık",
+        "text": "Kitap ekle ve güncelle"
+      },
+      {
+        "name": "Sıradaki",
+        "text": "Şu an okuduklarını ve istek listeni gör"
+      },
+      {
+        "name": "Okuma pasaportu",
+        "text": "12 isteğe bağlı keşif görevi"
+      },
+      {
+        "name": "Kulüp defteri",
+        "text": "Buluşma ve tartışma notları"
+      },
+      {
+        "name": "Kullanım kılavuzu",
+        "text": "Ayrıntılı yardım ve örnekler"
+      }
+    ]
+  }
 }
