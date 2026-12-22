@@ -1176,24 +1176,30 @@
     const kunyePart = kunye.length ? `<h4>Künye</h4><dl class="kunye">${kunye.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>` : '';
     const panels = [materialsHTML(b), b.status === 'past' ? '' : journalHTML(b), questionsHTML(b)].join('');
     const body = [kunyePart, sessionsPart, panels.trim() ? `<h4>Okurken işinize yarayacaklar</h4>${panels}` : ''].join('');
-    return `<article class="card win book-detail" id="${esc(bookId(b))}">${winBar(slugify(b.title).replace(/-?[0-9]+/g, ''))}
-      <div class="book-head">
-        ${coverHTML(b, 'large')}
-        <div>
-          <h3>${esc(b.title)}</h3>
-          <p class="byline">${esc(b.author)}</p>
-          ${b.month ? `<p class="muted">${esc(b.month)}</p>` : ''}
-          ${ratingHTML(b.rating)}
-          ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
-          <p>${esc(b.blurb || '')}</p>
+    /* Like a theme: the title bar and header stay visible and the rest opens and closes; the current book starts open. */
+    return `<details class="card win book-detail" id="${esc(bookId(b))}"${b.status === 'current' ? ' open' : ''}>
+      <summary>${winBar(slugify(b.title).replace(/-?[0-9]+/g, ''))}
+        <div class="book-head">
+          ${coverHTML(b, 'large')}
+          <div>
+            <h3>${esc(b.title)}</h3>
+            <p class="byline">${esc(b.author)}</p>
+            ${b.month ? `<p class="muted">${esc(b.month)}</p>` : ''}
+            ${ratingHTML(b.rating)}
+            ${b.finishBy && b.status !== 'past' ? `<p class="when">Bitirme tarihi: ${fmtDate(b.finishBy)}</p>` : ''}
+            <p>${esc(b.blurb || '')}</p>
+            <span class="bk-toggle btn btn-small" aria-hidden="true"><span class="bk-open">Kitap ayrıntılarını göster</span><span class="bk-close">Kapat</span></span>
+          </div>
+        </div>
+      </summary>
+      <div class="book-body solo">
+        <div class="b-col">
           ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Kitabı nereden bulabilirim →</a></p>` : ''}
           ${toolsHTML(b)}
+          ${body}
         </div>
       </div>
-      <div class="book-body solo">
-        <div class="b-col">${body}</div>
-      </div>
-    </article>`;
+    </details>`;
   }
 
   /* Quick-link buttons: open the panel even if the address already ends with the same #hash. */
@@ -1202,6 +1208,8 @@
     const panel = a && document.getElementById(a.dataset.panel);
     if (!panel || !panel.matches('details.panel')) return;   /* other page (home): normal link */
     e.preventDefault();
+    const card = panel.closest('details.book-detail');
+    if (card) card.open = true;
     panel.open = true;
     panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     try { history.replaceState(null, '', '#' + a.dataset.panel); } catch { /* ignore */ }
@@ -1274,6 +1282,8 @@
     </div>`;
     initJournals();
     scrollToHash((el) => {
+      const card = el.closest('details.book-detail');
+      if (card) card.open = true;                  /* a link to a book, or into one, opens that book first */
       if (el.classList.contains('panel')) { el.open = true; return true; }
       return el.classList.contains('book-detail');
     });
@@ -1345,11 +1355,28 @@
       <path d="M132 34L96 146M132 34L140 146M132 34L180 146M97 65H155M66 92H176M35 119H196" fill="none" stroke="#C3A5D6" stroke-width="1" opacity=".7"/>
       <circle cx="64" cy="61" r="24" fill="url(#th-sun)"/><path d="M39 66H89M41 73H87M46 80H82" stroke="#4B385C" stroke-width="3"/>
       <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 132L27 116L30 108L39 100M27 116L37 118L38 117M31 105L45 84"/></g><circle cx="31" cy="96" r="6" fill="#fff"/></svg>`;
-    const side = c ? `<aside class="th-night" aria-label="Tamamlayıcı okuma">${hill}${coverHTML(c)}<div class="th-comp-text">
+    /* Companion read ("Tamamlayıcı okuma"): not part of the numbered road. Optional fields: stage, stageQuestion, question, art ("hill" or "voices"). */
+    const voices = `<svg class="th-hill th-voices" viewBox="0 0 220 150" aria-hidden="true"><defs><linearGradient id="th-sun2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DBA7"/><stop offset="1" stop-color="#F48FB1"/></linearGradient></defs>
+      <g stroke-linejoin="round" stroke-width="2.5">
+        <path d="M92 52L98 76L113 54Z" fill="url(#th-sun2)" stroke="#F7DBA7"/><ellipse cx="110" cy="34" rx="36" ry="23" fill="url(#th-sun2)" stroke="#F7DBA7"/>
+        <path d="M52 70L58 88L68 68Z" fill="#4B385C" stroke="#F7ACCF"/><ellipse cx="48" cy="56" rx="25" ry="16" fill="#4B385C" stroke="#F7ACCF"/>
+        <path d="M160 66L151 86L172 66Z" fill="#F7DBA7" stroke="#F7DBA7"/><ellipse cx="172" cy="52" rx="27" ry="17" fill="#F7DBA7" stroke="#F7DBA7"/>
+        <path d="M24 31L28 41L34 30Z" fill="#4B385C" stroke="#C3A5D6"/><ellipse cx="22" cy="22" rx="14" ry="10" fill="#4B385C" stroke="#C3A5D6"/>
+        <path d="M196 29L200 39L206 28Z" fill="#F7ACCF" stroke="#F7ACCF"/><ellipse cx="198" cy="20" rx="13" ry="9" fill="#F7ACCF" stroke="#F7ACCF"/>
+      </g>
+      <path d="M86 28H134M88 36H132M92 44H128" stroke="#4B385C" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <g fill="#fff"><circle cx="38" cy="56" r="2.6"/><circle cx="48" cy="56" r="2.6"/><circle cx="58" cy="56" r="2.6"/></g>
+      <g fill="#4B385C"><circle cx="162" cy="52" r="2.6"/><circle cx="172" cy="52" r="2.6"/><circle cx="182" cy="52" r="2.6"/></g>
+      <g fill="#C3A5D6"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/><circle cx="29" cy="22" r="2"/></g>
+      <g stroke-linejoin="round"><path d="M110 142V106C90 96 62 96 34 104V138C62 131 90 133 110 142Z" fill="#4B385C" stroke="#F7ACCF" stroke-width="2.5"/><path d="M110 142V106C130 96 158 96 186 104V138C158 131 130 133 110 142Z" fill="#4B385C" stroke="#F7ACCF" stroke-width="2.5"/></g>
+      <path d="M48 112C62 108 78 108 94 112M48 121C62 117 78 117 94 121M126 112C142 108 158 108 172 112M126 121C142 117 158 117 172 121" fill="none" stroke="#C3A5D6" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></svg>`;
+    const art = { hill, voices }[c && c.art] || '';
+    const side = c ? `<aside class="th-night${art ? '' : ' no-art'}" aria-label="Tamamlayıcı okuma">${art}${coverHTML(c)}<div class="th-comp-text">
         <p class="th-q-label">Tamamlayıcı okuma</p>
         <h3>${esc(c.title)}</h3><p class="th-by">${esc(c.author)}</p>
-        <p class="th-stage">${esc(c.stage)}</p>
-        <p class="th-ask">${esc(c.question)}</p></div></aside>` : '';
+        ${c.stage ? `<p class="th-stage">${esc(c.stage)}</p>` : ''}
+        ${c.stageQuestion ? `<p class="th-ask">${esc(c.stageQuestion)}</p>` : ''}
+        ${c.question ? `<div class="th-q"><p>${esc(c.question)}</p></div>` : ''}</div></aside>` : '';
     return `${path}<ol class="th-road">${stops}</ol>${side}`;
   }
 

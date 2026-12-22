@@ -78,7 +78,8 @@
       "title": "Sisifos Söyleni",
       "author": "Albert Camus",
       "stage": "Varoluşun felsefi boyutu",
-      "question": "Dünyanın kayıtsızlığı karşısında nasıl yaşamalıyız?",
+      "stageQuestion": "Dünyanın kayıtsızlığı karşısında nasıl yaşamalıyız?",
+      "art": "hill",
       "cover": "assets/img/covers/sisifos-soyleni.webp"
     }
   },
@@ -93,7 +94,8 @@
         "focus": "Namus anlayışı, toplumsal baskı ve kolektif sorumluluk",
         "stage": "Toplumsal normların yaptırım gücü",
         "stageQuestion": "Toplumun yazılı olmayan kuralları bireyi nasıl yönlendirir?",
-        "question": "Toplumun benimsediği değerler bireysel vicdanın önüne geçtiğinde, ortaya çıkan adaletsizlikten kim sorumludur?"
+        "question": "Toplumun benimsediği değerler bireysel vicdanın önüne geçtiğinde, ortaya çıkan adaletsizlikten kim sorumludur?",
+        "cover": "assets/img/covers/kirmizi-pazartesi.webp"
       },
       {
         "title": "Kırık Nisan",
@@ -101,7 +103,8 @@
         "focus": "Geleneksel hukuk, toplumsal yükümlülükler ve bireysel irade",
         "stage": "Geleneksel hukukun bağlayıcılığı",
         "stageQuestion": "Geleneksel hukuk, bireyin seçimlerini nasıl sınırlandırır?",
-        "question": "Bir hukuk düzeninin kuşaklar boyunca benimsenmesi, bireye yüklediği zorunlulukları meşru kılar mı?"
+        "question": "Bir hukuk düzeninin kuşaklar boyunca benimsenmesi, bireye yüklediği zorunlulukları meşru kılar mı?",
+        "cover": "assets/img/covers/kirik-nisan.webp"
       },
       {
         "title": "Dava",
@@ -109,7 +112,8 @@
         "focus": "Erişilemez otorite, bürokrasi, suçluluk ve adalet",
         "stage": "Kurumsal otorite ve adaletin sorgulanması",
         "stageQuestion": "Hukuk ile adalet birbirinden ayrılabilir mi?",
-        "question": "Bireyin kendisine yöneltilen suçlamayı ve onu yargılayan sistemin işleyişini kavrayamadığı bir düzende adalet ne anlam taşır?"
+        "question": "Bireyin kendisine yöneltilen suçlamayı ve onu yargılayan sistemin işleyişini kavrayamadığı bir düzende adalet ne anlam taşır?",
+        "cover": "assets/img/covers/dava.webp"
       }
     ]
   },
@@ -124,7 +128,8 @@
         "focus": "Toplumsal cinsiyet rolleri, kimlik ve bireysel bağımsızlık",
         "stage": "Toplumun tanımladığı kadınlık",
         "stageQuestion": "Kadın olmak ne ölçüde toplumsal olarak tanımlanır?",
-        "question": "Kadın, toplumun kendisine biçtiği rollerin ötesinde kendi kimliğini ve yaşamını nasıl kurabilir?"
+        "question": "Kadın, toplumun kendisine biçtiği rollerin ötesinde kendi kimliğini ve yaşamını nasıl kurabilir?",
+        "cover": "assets/img/covers/kadinin-adi-yok.webp"
       },
       {
         "title": "Sıfır Noktasındaki Kadın",
@@ -132,7 +137,8 @@
         "focus": "Ataerkil tahakküm, ekonomik sömürü ve bireysel direniş",
         "stage": "Tahakküm karşısında bireysel özgürlük",
         "stageQuestion": "Baskı altında özgür olmak ne anlama gelir?",
-        "question": "Toplumsal ve ekonomik tahakküm altında kendi yaşamı üzerinde söz sahibi olmak ve bu tahakküme direnmek ne anlama gelir?"
+        "question": "Toplumsal ve ekonomik tahakküm altında kendi yaşamı üzerinde söz sahibi olmak ve bu tahakküme direnmek ne anlama gelir?",
+        "cover": "assets/img/covers/sifir-noktasindaki-kadin.webp"
       },
       {
         "title": "Kadınlar Ormanı",
@@ -140,9 +146,19 @@
         "focus": "Cinsiyete dayalı şiddet, toplumsal kırılganlık, hayatta kalma ve dayanışma",
         "stage": "Ortak deneyim ve kadın dayanışması",
         "stageQuestion": "Ortak tehditler kadınların dayanışma biçimlerini nasıl şekillendirir?",
-        "question": "Şiddet, yoksulluk ve güvensizlikle şekillenen bir toplumsal düzende kadın dayanışması, hayatta kalmanın ötesinde nasıl bir yaşam alanı yaratabilir?"
+        "question": "Şiddet, yoksulluk ve güvensizlikle şekillenen bir toplumsal düzende kadın dayanışması, hayatta kalmanın ötesinde nasıl bir yaşam alanı yaratabilir?",
+        "cover": "assets/img/covers/kadinlar-ormani.webp"
       }
-    ]
+    ],
+    "companion": {
+      "title": "Kadın Yok Savaşın Yüzünde",
+      "author": "Svetlana Aleksiyeviç",
+      "stage": "Tarihsel anlatılarda kadının görünürlüğü",
+      "stageQuestion": "Tarihi kimin bakış açısından öğreniyoruz?",
+      "question": "Savaşı hep erkek sesinden dinlediysek, kadınların kendi sözleriyle anlattığı savaş, tarihte neyin hatırlanmaya değer sayıldığını nasıl değiştirir?",
+      "art": "voices",
+      "cover": "assets/img/covers/kadin-yok-savasin-yuzunde.webp"
+    }
   },
   {
     "title": "Distopya: Düzen, İktidar ve Özgürlük",
@@ -155,7 +171,8 @@
         "focus": "Tutsaklık, özgürlük, insan ilişkileri ve varoluş",
         "stage": "Alışılmış toplumsal düzenin ötesinde insan",
         "stageQuestion": "Alışılmış toplumsal yapılardan yoksun olmak, insanın özgürlük deneyimini nasıl değiştirir?",
-        "question": "Alışılmış toplumsal kurumların ve kültürel referansların yokluğunda insan, özgürlüğünü, kimliğini ve yaşamının anlamını nasıl tanımlayabilir?"
+        "question": "Alışılmış toplumsal kurumların ve kültürel referansların yokluğunda insan, özgürlüğünü, kimliğini ve yaşamının anlamını nasıl tanımlayabilir?",
+        "cover": "assets/img/covers/erkek-nedir-bilmeyen-ben.webp"
       },
       {
         "title": "Mevki Uygarlığı",
@@ -163,7 +180,8 @@
         "focus": "Tersine çevrilmiş ahlaki değerler, statü hiyerarşisi ve toplumsal koşullandırma",
         "stage": "Ahlaki değerlerin toplumsal inşası ve sorgulanması",
         "stageQuestion": "Toplumun iyi ve kötü olarak tanımladığı değerler ne ölçüde sorgulanabilir?",
-        "question": "Birey, toplumun ödüllendirdiği ve cezalandırdığı davranışların ötesinde bağımsız bir ahlaki yargı geliştirebilir mi?"
+        "question": "Birey, toplumun ödüllendirdiği ve cezalandırdığı davranışların ötesinde bağımsız bir ahlaki yargı geliştirebilir mi?",
+        "cover": "assets/img/covers/mevki-uygarligi.webp"
       },
       {
         "title": "1984",
@@ -171,7 +189,8 @@
         "focus": "Totalitarizm, gözetim, dil, hafıza ve hakikat",
         "stage": "İktidarın düşünce ve gerçeklik üzerindeki egemenliği",
         "stageQuestion": "İktidarın birey üzerindeki hâkimiyetinin sınırı nedir?",
-        "question": "İktidarın dil, hafıza ve hakikat üzerinde denetim kurduğu bir toplumda bireyin düşünsel özgürlüğünü koruması mümkün müdür?"
+        "question": "İktidarın dil, hafıza ve hakikat üzerinde denetim kurduğu bir toplumda bireyin düşünsel özgürlüğünü koruması mümkün müdür?",
+        "cover": "assets/img/covers/1984.webp"
       }
     ]
   }

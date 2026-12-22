@@ -8,7 +8,7 @@ Everything you edit lives in five files in `data/`. The pages themselves do not 
 |---|---|
 | `data/club.json` | Name, slogan (footer), `homeIntro` (short text at the top of the home page), `about` (longer text on the join page), member count, join form and WhatsApp group links, time zone, rules, `digitalLibrary` (the Dijital Kitaplık tab: downloadable reading-log template, starter guide and share images) |
 | `data/meetings.json` | Fixed meetings (date and time) **and** date polls |
-| `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later`. A `later` theme without books shows only its name ("Kitaplar duyurulacak"); once it lists `books` it gets a full window labelled "Planlanan tema". An optional `question` shows the theme's main question under its title. A book with a `stage` turns the theme into a roadmap. A book that is not in `books.json` takes its `cover` from here |
+| `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later`. A `later` theme without books shows only its name ("Kitaplar duyurulacak"); once it lists `books` it gets a full window labelled "Planlanan tema". An optional `question` shows the theme's main question under its title. A book with a `stage` turns the theme into a roadmap. An optional `companion` adds a "Tamamlayıcı okuma" box under the roadmap (`title`, `author`, `stage`, `stageQuestion`, optional `question`, `cover`; `art: "hill"` adds the Sisyphus drawing, `art: "voices"` the speech-bubbles-over-a-book one). A book that is not in `books.json` takes its `cover` from here |
 | `data/books.json` | Books, künye (publication details), and book-card images |
 | `data/updates.json` | News posts. Always shown newest first; `pinned: true` only adds the red "Önemli" highlight |
 
@@ -25,7 +25,7 @@ Everything you edit lives in five files in `data/`. The pages themselves do not 
   - `joinFormLink`: your Google Form for join requests (the **Katılım isteği gönderin** button). In the form, ask for the name and phone number as they appear in WhatsApp, so you can match each group request to a form response.
   - `whatsappGroupLink`: the WhatsApp invite link people use to join (`https://chat.whatsapp.com/...`). It now points to the club's WhatsApp **community**; the club group sits inside it. Turn on approval for new members in WhatsApp, so nobody enters without your approval. To keep the link off the site entirely, set it to `""` and paste it into the form's confirmation message instead; the Start page then says the link is sent after the form.
   - `joinNote` is the short rule under the home page button. `joinLabel` is the button text.
-  - `memberCount` (the "14 okur" fact in the home page hero), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
+  - `memberCount` (the "16 okur" fact in the home page hero), `repo` (`your-username/your-repo`), and optionally `contactEmail` and `suggestBookLink` (a Google Form works well).
 - `data/meetings.json` and `data/updates.json`: replace the sample entries.
 - In the HTML files, the `<title>` and `og:` lines near the top control the WhatsApp link preview. The preview picture is `assets/img/og-kulup-3.jpg` (1200 x 630). WhatsApp remembers old pictures, so give a new picture a new file name. The `og:image` address is written in full (`https://sevilaymuni.github.io/book-club-fkk/...`), so change it if you move to another address or a custom domain.
 
