@@ -182,8 +182,8 @@ nav a[aria-current="page"] { background: var(--plum); color: #fff; }
 .cover.small { --w: 72px; }
 .cover.large { --w: 150px; }
 
-.now-reading, .book-detail > .book-head { display: flex; gap: 1.25rem; align-items: flex-start; }
-@media (max-width: 480px) { .book-detail > .book-head { flex-direction: column; } }
+.now-reading, .book-detail .book-head { display: flex; gap: 1.25rem; align-items: flex-start; }
+@media (max-width: 480px) { .book-detail .book-head { flex-direction: column; } }
 .book-detail { margin-bottom: 1.5rem; scroll-margin-top: 130px; }
 .book-detail:target { box-shadow: 0 0 0 4px var(--sand), 6px 6px 0 4px var(--plum); }
 
@@ -202,10 +202,10 @@ nav a[aria-current="page"] { background: var(--plum); color: #fff; }
 .materials .open { font-size: .9rem; font-weight: 700; }
 .book-detail h4 { font: 800 1.1rem var(--display); color: var(--plum); margin: 1.25rem 0 .25rem; }
 
-details:not(.th-theme) { border-top: 1.5px solid var(--line); padding: .6rem 0; }
-details:not(.th-theme):last-child { border-bottom: 1.5px solid var(--line); }
+details:not(.th-theme):not(.book-detail) { border-top: 1.5px solid var(--line); padding: .6rem 0; }
+details:not(.th-theme):not(.book-detail):last-child { border-bottom: 1.5px solid var(--line); }
 summary { cursor: pointer; font: 700 1.05rem var(--display); }
-details:not(.th-theme) p, details:not(.th-theme) ol { margin: .6rem 0 .2rem; }
+details:not(.th-theme):not(.book-detail) p, details:not(.th-theme):not(.book-detail) ol { margin: .6rem 0 .2rem; }
 
 /* ───────────── Start page ───────────── */
 .steps { list-style: none; counter-reset: step; padding: 0; display: grid; gap: 1rem; }
@@ -318,7 +318,7 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 
 /* Book card: tinted header band + two columns */
 .book-detail { padding: 0; overflow: hidden; }
-.book-detail > .book-head { padding: 1.5rem 1.6rem; background: rgba(247, 172, 207, .2); border-bottom: 2.5px solid var(--plum); gap: 1.5rem; align-items: center; }
+.book-detail .book-head { padding: 1.5rem 1.6rem; background: rgba(247, 172, 207, .2); border-bottom: 2.5px solid var(--plum); gap: 1.5rem; align-items: center; }
 .book-head h3 { font-size: 1.75rem; line-height: 1.15; margin-bottom: .3rem; }
 .book-head p { max-width: 62ch; }
 .book-head p:last-child { margin-bottom: 0; }
@@ -415,7 +415,7 @@ input[type="number"] { font: 400 1rem var(--body); padding: .6rem .8rem; border-
 /* Small phones: spend less width on nested padding so notes and questions get room */
 @media (max-width: 560px) {
   .wrap { width: min(1040px, 100% - 28px); }
-  .book-detail > .book-head { padding: 1.1rem 1rem; }
+  .book-detail .book-head { padding: 1.1rem 1rem; }
   .book-body { padding: 1.25rem 1rem 1.5rem; }
   .b-col > details { margin-inline: -1rem; border-inline-width: 0; border-radius: 0; padding-inline: 1rem; }
   .j-plan { padding: .3rem .75rem .75rem; }
@@ -667,7 +667,7 @@ main { background: linear-gradient(transparent 25%, rgb(251 211 200 / .55) 60%, 
 .card, .commit { --py: 1.25rem; --px: 1.4rem; }
 .win > .window-bar { margin: calc(-1 * var(--py)) calc(-1 * var(--px)) 1.2rem; border-radius: 5px 5px 0 0; }
 .book-detail.win { --py: 0rem; --px: 0rem; }
-.book-detail.win > .window-bar { margin: 0; }
+.book-detail.win > summary > .window-bar { margin: 0; }
 .pinned.win > .window-bar { border-bottom-color: var(--red); background: linear-gradient(90deg, #FF8FA6, #F9B5A8 55%, var(--sand)); }
 @media (min-width: 760px) {
   #feed .update.win { --py: 1.4rem; --px: 1.6rem; grid-template: "bar bar" auto "label main" auto "share main" 1fr / 11.5rem minmax(0, 1fr); row-gap: .9rem; }
@@ -684,7 +684,7 @@ main { background: linear-gradient(transparent 25%, rgb(251 211 200 / .55) 60%, 
 
 /* Section titles and book headers share the sunset */
 h2 { background: linear-gradient(90deg, #F7ACCF, #F9C4AE 55%, var(--sand)) 0 100% / 100% 42% no-repeat; }
-.book-detail > .book-head { background: var(--dusk); }
+.book-detail .book-head { background: var(--dusk); }
 .badge, .tag { border-radius: 4px; }
 
 /* Bookshelf: soft evening colours, the floor runs out from under the board */
@@ -811,20 +811,21 @@ main > * { z-index: 1; }
 @media (max-width: 480px) { .th-road { --node: 40px; --road: 24px; } .th-node { font-size: .85rem; } .th-stop { gap: .55rem; } .th-card { padding: .9rem .85rem 1rem; } .th-book .cover { --w: 60px; } .th-card .th-stage { font-size: 1.25rem; } }
 
 /* companion read: night, neon hill, the sun as the boulder */
-.th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.6rem 4.75rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
-.th-night::after { content: ""; position: absolute; inset: auto 0 0; height: 70px; background: url(img/floor-dark.svg) center bottom no-repeat; opacity: .55; pointer-events: none; }
+.th-night { position: relative; overflow: hidden; display: grid; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.25rem 1.5rem 3.4rem; border: 2.5px dashed var(--pink); outline: 3px solid #3B3047; background: linear-gradient(#3B3047, #4B385C 60%, #6D4A70); color: #fff; }
+.th-night::after { content: ""; position: absolute; inset: auto 0 0; height: 48px; background: url(img/floor-dark.svg) center bottom no-repeat; opacity: .55; pointer-events: none; }
 .th-night > * { position: relative; z-index: 1; }
 .th-night p { margin: 0; }
 .th-night h3 { color: var(--sand); font-size: 1.6rem; margin: 0; text-shadow: 2px 2px 0 #77567A; }
 .th-night .th-q-label { color: var(--pink); }
-.th-night .th-by { color: #E6D6F1; font-weight: 700; margin-bottom: .75rem; }
+.th-night .th-by { color: #E6D6F1; font-weight: 700; margin-bottom: .5rem; }
 .th-night .th-stage { font: 800 1.25rem/1.25 var(--display); color: var(--pink); }
 .th-night .th-ask { font-size: 1.1rem; }
 .th-night { justify-items: center; text-align: center; }
 .th-night .cover { --w: 112px; }
 .th-hill { width: min(300px, 92%); height: auto; }
+@media (max-width: 859px) { .th-night .th-hill { width: min(190px, 70%); } .th-night { gap: .75rem; } }
 @media (min-width: 860px) {
-  .th-night { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); text-align: left; }
+  .th-night { grid-template-columns: 230px 112px minmax(0, 1fr); gap: 1rem 1.75rem; text-align: left; }
   .th-comp-text { justify-self: start; }
 }
 
@@ -929,3 +930,22 @@ main > * { z-index: 1; }
   #site-header nav ul { gap: .3rem; }
   #site-header nav a { padding: .2rem .45rem; font-size: .92rem; border-width: 2px; box-shadow: 3px 3px 0 rgb(119 86 122 / .3); }
 }
+
+/* Kitaplar: each book opens and closes like a theme; the header (cover, title, short text) stays visible */
+.book-detail > summary { display: block; list-style: none; cursor: pointer; font: inherit; }
+.book-detail > summary::-webkit-details-marker { display: none; }
+.book-detail > summary::marker { content: ""; }
+.book-detail:not([open]) .book-head { border-bottom: 0; }
+.bk-toggle { display: inline-flex; align-items: center; gap: .5rem; margin-top: .9rem; padding: .3rem .9rem; font-size: .95rem; }
+.bk-toggle::after { content: ""; width: .5em; height: .5em; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+.book-detail[open] .bk-toggle::after { transform: rotate(-135deg) translate(-1px, -1px); }
+.bk-close, .book-detail[open] .bk-open { display: none; }
+.book-detail[open] .bk-close { display: inline; }
+.book-detail > summary:hover .bk-toggle { filter: brightness(1.05) saturate(1.1); }
+.book-detail > summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bk-toggle::after { transition: none; } }
+
+/* companion read: focus pill like the book cards, one question, optional drawing */
+.th-night .th-q { margin-top: .6rem; text-align: left; }
+.th-night .th-q p { font-size: 1rem; line-height: 1.45; }
+@media (min-width: 860px) { .th-night.no-art { grid-template-columns: 112px minmax(0, 1fr); gap: 1rem 2.25rem; } }
