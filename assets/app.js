@@ -284,7 +284,7 @@
 
   function joinButton(club, cls = 'btn btn-cta btn-lg') {
     const url = safeUrl(club.joinFormLink);
-    return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(club.joinLabel || 'Katılım isteği gönderin')}${extMark(url)}</a>` : '';
+    return url ? `<a class="${cls}" data-join-form href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(club.joinLabel || 'Katılım isteği gönderin')}${extMark(url)}</a>` : '';
   }
 
   function meetingShareUrl(m) {
@@ -1587,5 +1587,22 @@
     }
   }
 
-  boot();
+  /* The form opens in a new tab and ends on Google's own "thank you" page, so people used to stop there.
+     Once the form link is clicked, this bar waits in the tab they come back to and points to step 2. */
+  function joinFollowUp(club) {
+    const group = safeUrl(club.whatsappGroupLink);
+    if (!group || !safeUrl(club.joinFormLink)) return;
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest || !e.target.closest('a[data-join-form]') || document.getElementById('join-next')) return;
+      const bar = document.createElement('div');
+      bar.id = 'join-next';
+      bar.setAttribute('role', 'status');
+      bar.innerHTML = `<p><strong>Formu gönderdiniz mi?</strong> Son adım: WhatsApp topluluğuna katılma isteği gönderin. Yönetici onayıyla topluluğa girersiniz.</p>
+        <div class="btn-row"><a class="btn btn-primary btn-small" href="${esc(group)}" target="_blank" rel="noopener noreferrer">WhatsApp topluluğuna katılma isteği${extMark(group)}</a><button type="button" class="btn btn-small" data-close>Kapat</button></div>`;
+      bar.querySelector('[data-close]').addEventListener('click', () => bar.remove());
+      document.body.appendChild(bar);
+    });
+  }
+
+  boot().then(() => { if (State.club) joinFollowUp(State.club); });
 })();

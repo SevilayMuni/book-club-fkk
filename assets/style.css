@@ -949,3 +949,10 @@ main > * { z-index: 1; }
 .th-night .th-q { margin-top: .6rem; text-align: left; }
 .th-night .th-q p { font-size: 1rem; line-height: 1.45; }
 @media (min-width: 860px) { .th-night.no-art { grid-template-columns: 112px minmax(0, 1fr); gap: 1rem 2.25rem; } }
+
+/* Reminder after the join form link was clicked (see joinFollowUp in app.js) */
+#join-next { position: fixed; z-index: 60; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(560px, calc(100% - 1.5rem)); padding: .85rem 1rem; background: var(--sand); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--plum); }
+#join-next p { margin: 0 0 .6rem; line-height: 1.4; }
+#join-next .btn-row { margin: 0; gap: .5rem; }
+@media (prefers-reduced-motion: no-preference) { #join-next { animation: join-next-in .3s ease-out; } }
+@keyframes join-next-in { from { opacity: 0; transform: translate(-50%, 12px); } }
