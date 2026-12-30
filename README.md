@@ -77,7 +77,7 @@ The home page shows a face-down card in the corner. A tap opens it, a second tap
 At the start of each month:
 
 1. Upload that month's picture to `assets/img/cards/` (for example `subat.svg`).
-2. In `data/cards.json`, add an entry after the previous one, with a comma between them: `month` (`2027-02`), `num` (`II`), `name`, `question`, `art` (the picture's path) and `alt`.
+2. In `data/cards.json`, add an entry after the previous one, with a comma between them: `month` (`2027-02`), `num` (`II`), `name`, `question`, `hint` (the smaller line under the question; optional), `art` (the picture's path) and `alt`.
 
 The repo is public, so upload a card only when its month comes.
 

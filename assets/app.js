@@ -1539,6 +1539,7 @@
           <img src="${esc(c.art)}" width="440" height="300" alt="${esc(c.alt)}">
           <p class="fal-ad">${esc(c.name)}</p>
           <p class="fal-soru">${esc(c.question)}</p>
+          ${c.hint ? `<p class="fal-ipucu">${esc(c.hint)}</p>` : ''}
           <p class="fal-alt">Kehanet yok, soru var.</p>
         </div></div></div>
         <button type="button" class="fal-kapat">Kapat</button>

@@ -977,7 +977,8 @@ body[data-page="home"] #site-footer { padding-bottom: 130px; }
 .fal-cerceve img { display: block; width: 100%; height: auto; aspect-ratio: 22 / 15; box-sizing: border-box; border: 2.5px solid #2B1830; border-radius: 46% 46% 8px 8px / 42% 42% 8px 8px; }
 .fal-ad { position: relative; margin-top: -.9rem !important; padding: .1rem 1.2rem; background: #752044; color: #FAF2E7; border-radius: 6px; font: 800 .95rem/1.6 var(--display); letter-spacing: .18em; text-transform: uppercase; }
 .fal-soru { margin-top: .55rem !important; font: 800 1.5rem/1.2 var(--display); text-wrap: balance; }
-.fal-alt { margin-top: .4rem !important; font-size: .9rem; color: #752044; }
+.fal-ipucu { margin-top: .4rem !important; font-style: italic; font-size: 1.02rem; line-height: 1.35; color: #752044; text-wrap: balance; }
+.fal-alt { margin-top: .6rem !important; font-size: .9rem; color: #752044; }
 .fal-kapat { min-height: 44px; margin-top: .7rem; padding: .2rem 1.6rem; border: 2px solid #FAF2E7; border-radius: 8px; background: transparent; color: #FAF2E7; font: 800 1rem var(--display); cursor: pointer; }
 .fal-acik:not([hidden]) .fal-kart { animation: fal-cevir .6s ease-out; }
 @keyframes fal-cevir { from { transform: perspective(900px) rotateY(95deg) scale(.92); } to { transform: none; } }
