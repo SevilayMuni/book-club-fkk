@@ -1,0 +1,13 @@
+{
+  "year": 2027,
+  "cards": [
+    {
+      "month": "2027-01",
+      "name": "Anlatıcı",
+      "question": "Anlatıcıya güvenebilir misin?",
+      "art": "assets/img/cards/ocak.svg",
+      "alt": "Maske",
+      "num": "I"
+    }
+  ]
+}

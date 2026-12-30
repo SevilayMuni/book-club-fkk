@@ -2,7 +2,7 @@
 
 A free, no-login, Turkish-language website for the club: what we are reading, the date poll, book cards, and an updates feed that replaces long WhatsApp messages. It runs on GitHub Pages, has no build step and no tracking.
 
-Everything you edit lives in five files in `data/`. The pages themselves do not change.
+Everything you edit lives in six files in `data/`. The pages themselves do not change.
 
 | File | What it controls |
 |---|---|
@@ -11,6 +11,7 @@ Everything you edit lives in five files in `data/`. The pages themselves do not 
 | `data/themes.json` | The **Temalar** page: themes, their books, roadmap questions. `status` is `current`, `next` or `later`. A `later` theme without books shows only its name ("Kitaplar duyurulacak"); once it lists `books` it gets a full window labelled "Planlanan tema". An optional `question` shows the theme's main question under its title. A book with a `stage` turns the theme into a roadmap. An optional `companion` adds a "Tamamlayıcı okuma" box under the roadmap (`title`, `author`, `stage`, `stageQuestion`, optional `question`, `cover`; `art: "hill"` adds the Sisyphus drawing, `art: "voices"` the speech-bubbles-over-a-book one). A book that is not in `books.json` takes its `cover` from here |
 | `data/books.json` | Books, künye (publication details), and book-card images |
 | `data/updates.json` | News posts. Always shown newest first; `pinned: true` only adds the red "Önemli" highlight |
+| `data/cards.json` | **Okuma falı**: the monthly question card in the corner of the home page |
 
 ## Publish it (about 10 minutes)
 
@@ -68,6 +69,17 @@ Add an entry at the **top** of `data/books.json` (newest first). `status` is `cu
 If no book is `current`, the home page shows your most recent `past` book as "Son okuduğumuz kitap".
 
 **Reading journal.** Every book that is `current` or `next` has an "Okuma günlüğüm" section: reading plan checklist, three note boxes (points to discuss, comments, questions) and, last, a score out of 10. Everything is stored only in the member's own browser (`localStorage`), so it is never sent to the site or to you. It is lost if the member clears browser data, uses another device or, in Safari, does not visit the site for a long time. For that reason the journal offers **Günlük kartımı oluştur**, which draws the entries as a wide picture in the same calm look as the introductory book cards (no festive decoration, so it suits any book; saved as a `.png`, or shared through the phone's share sheet), and **Notlarımı kopyala** (plain text). A collapsed section, "Notlarımı başka bir telefona ya da tarayıcıya taşımak istiyorum", holds a transfer file (`.json`) download and upload for moving notes to a new device; the file is never mentioned by its technical name in the interface.
+
+## Okuma falı (monthly card)
+
+The home page shows a face-down card in the corner. A tap opens it, a second tap turns it over. It shows the entry whose `month` matches the current month in the club's time zone; with no matching entry, nothing is shown.
+
+At the start of each month:
+
+1. Upload that month's picture to `assets/img/cards/` (for example `subat.svg`).
+2. In `data/cards.json`, add an entry after the previous one, with a comma between them: `month` (`2027-02`), `num` (`II`), `name`, `question`, `art` (the picture's path) and `alt`.
+
+The repo is public, so upload a card only when its month comes.
 
 ## Posting an update
 
