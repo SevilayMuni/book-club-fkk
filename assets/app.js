@@ -1517,8 +1517,8 @@
   }
 
   /* ---------- okuma falı ---------- */
-  /* One card per month. data/cards.json holds only released cards: the repo is public,
-     so never commit a card before its month. No card for this month = nothing is shown. */
+  /* One card per month: data/cards.json holds the whole year and only the current month's
+     card is shown (club time zone). No card for this month = nothing is shown. */
   const FAL_BACK = 'assets/img/cards/arka.svg';
   function falCard(data) {
     if (!data) return '';

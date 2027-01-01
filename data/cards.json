@@ -9,6 +9,105 @@
       "art": "assets/img/cards/ocak.svg",
       "alt": "Maske",
       "num": "I"
+    },
+    {
+      "month": "2027-02",
+      "name": "Felsefe",
+      "question": "Bir filozof bu kitaba hangi soruyu sorardı?",
+      "hint": "Örneğin: “Bu karakter gerçekten özgür mü?”",
+      "art": "assets/img/cards/subat.svg",
+      "alt": "Kitapların üstünde baykuş",
+      "num": "II"
+    },
+    {
+      "month": "2027-03",
+      "name": "Karar",
+      "question": "Sen olsan aynı kararı verir miydin?",
+      "hint": "Bir karakterin en zor kararını seç.",
+      "art": "assets/img/cards/mart.svg",
+      "alt": "İki kapı",
+      "num": "III"
+    },
+    {
+      "month": "2027-04",
+      "name": "Mekân",
+      "question": "Hikâye başka bir yerde geçseydi ne değişirdi?",
+      "hint": "Yaşadıkları yer karakterlerin seçimlerini nasıl etkiliyor?",
+      "art": "assets/img/cards/nisan.svg",
+      "alt": "İçinde ev olan kar küresi",
+      "num": "IV"
+    },
+    {
+      "month": "2027-05",
+      "name": "Zaman",
+      "question": "Bu kitap hangi dönemi yansıtıyor?",
+      "hint": "Dönemin kuralları karakterleri nasıl etkiliyor?",
+      "art": "assets/img/cards/mayis.svg",
+      "alt": "Kum saati",
+      "num": "V"
+    },
+    {
+      "month": "2027-06",
+      "name": "İktidar",
+      "question": "Bu kitapta iktidar kimin elinde?",
+      "hint": "Kim karar veriyor, kim uymak zorunda kalıyor?",
+      "art": "assets/img/cards/haziran.svg",
+      "alt": "Satranç veziri",
+      "num": "VI"
+    },
+    {
+      "month": "2027-07",
+      "name": "Ses",
+      "question": "Kadınlar konuşuyor mu, yoksa yalnızca anlatılıyor mu?",
+      "hint": "Kadınların ne düşündüğünü kimden öğreniyorsun?",
+      "art": "assets/img/cards/temmuz.svg",
+      "alt": "Megafon",
+      "num": "VII"
+    },
+    {
+      "month": "2027-08",
+      "name": "Yazar",
+      "question": "Sence yazar ne anlatmak istemiş?",
+      "hint": "Cevabını kitaptan bir alıntıyla destekle.",
+      "art": "assets/img/cards/agustos.svg",
+      "alt": "Mikrofon",
+      "num": "VIII"
+    },
+    {
+      "month": "2027-09",
+      "name": "Çeviri",
+      "question": "Aynı cümle iki çeviride aynı şeyi söylüyor mu?",
+      "hint": "İkinci bir çeviri yoksa, sana tuhaf gelen bir cümle seç.",
+      "art": "assets/img/cards/eylul.svg",
+      "alt": "İki farklı anahtar",
+      "num": "IX"
+    },
+    {
+      "month": "2027-10",
+      "name": "Eleştiri",
+      "question": "Eleştirmenlerle aynı fikirde misin?",
+      "hint": "Kitap hakkında iki yorum oku: Hangisine, neden katılıyorsun?",
+      "art": "assets/img/cards/ekim.svg",
+      "alt": "Camları iki renk gözlük",
+      "num": "X"
+    },
+    {
+      "month": "2027-11",
+      "name": "Uyarlama",
+      "question": "Uyarlama neyi değiştirmiş, neyi dışarıda bırakmış?",
+      "hint": "Uyarlaması yoksa: Filmde mutlaka görmek istediğin sahne hangisi?",
+      "art": "assets/img/cards/kasim.svg",
+      "alt": "Film klaketi",
+      "num": "XI"
+    },
+    {
+      "month": "2027-12",
+      "name": "Sohbet",
+      "question": "Aynı kitabı bir başkası nasıl okudu?",
+      "hint": "Kitabı okuyan birine sor: “Aklında en çok ne kaldı?”",
+      "art": "assets/img/cards/aralik.svg",
+      "alt": "Karşılıklı iki fincan",
+      "num": "XII"
     }
   ]
 }

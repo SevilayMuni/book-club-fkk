@@ -74,12 +74,9 @@ If no book is `current`, the home page shows your most recent `past` book as "So
 
 The home page shows a face-down card in the corner. A tap opens it, a second tap turns it over. It shows the entry whose `month` matches the current month in the club's time zone; with no matching entry, nothing is shown.
 
-At the start of each month:
+All twelve 2027 cards are in `data/cards.json`, with their pictures in `assets/img/cards/`, so the card changes by itself on the 1st of each month. To change a card, edit its entry: `month` (`2027-02`), `num` (`II`), `name`, `question`, `hint` (the smaller line under the question; optional), `art` (the picture's path) and `alt`.
 
-1. Upload that month's picture to `assets/img/cards/` (for example `subat.svg`).
-2. In `data/cards.json`, add an entry after the previous one, with a comma between them: `month` (`2027-02`), `num` (`II`), `name`, `question`, `hint` (the smaller line under the question; optional), `art` (the picture's path) and `alt`.
-
-The repo is public, so upload a card only when its month comes.
+The repo and the site are public, so anyone who opens the data file can read later months early. For 2028, add new entries with 2028 months; without them the corner card is not shown.
 
 ## Posting an update
 
