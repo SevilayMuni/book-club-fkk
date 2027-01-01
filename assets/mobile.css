@@ -52,14 +52,31 @@ details.m-fold:not(.th-theme):not(.book-detail) { border: 2px solid var(--plum);
 .m-fold[open] { padding-bottom: .75rem; }
 .two-up section > h2 { margin-top: 2rem; }
 
-/* Okuma falı: a small button instead of a card lying over the text */
-.fal-peek { width: auto; min-height: 44px; right: 10px; animation: none; transform: none; justify-content: center; }
-.fal-peek img { display: none; }
-.fal-peek span { margin: 0; font-size: .82rem; padding: .55rem .8rem; box-shadow: 0 4px 10px rgb(43 24 48 / .3); }
+/* Home: the current book's description uses the full card width */
+.now-reading { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: .2rem 1rem; align-items: start; }
+.now-reading > .cover { --w: 96px; grid-column: 1; grid-row: 1 / span 4; }
+.now-reading > div:last-child { display: contents; }
+.now-reading > div:last-child > * { grid-column: 2; }
+.now-reading > div:last-child > p.muted, .now-reading > div:last-child > .btn-row, .now-reading > div:last-child > .card-hint { grid-column: 1 / -1; }
+.now-reading > div:last-child > p.muted { margin-top: .6rem; }
 
 /* ───────── Upright tablets (681–899px): the menu stays visible ───────── */
 @media (min-width: 681px) {
   #site-header nav a { padding-inline: .5rem; font-size: .95rem; }
+
+  /* Home: the drawing stands next to the welcome text */
+  .hero .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 1.5rem; align-items: center; }
+  .hero .hero-grid > .hero-bust { width: 100%; margin: 0; }
+
+  /* Home: pairs that were stacked now sit side by side */
+  .grid-2 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.1rem; }
+  .library { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .spine { width: calc(var(--width) * .82); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Nasıl katılırım?: introduction beside the welcome card */
+  .start-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+
   /* two announcements side by side, no lonely third card (a pinned one always shows) */
   section[aria-labelledby="latest"] .cards-grid > .card:nth-child(n+3):not(.pinned) { display: none; }
 }
@@ -81,7 +98,13 @@ details.m-fold:not(.th-theme):not(.book-detail) { border: 2px solid var(--plum);
   .hero .btn-row { flex-direction: column; gap: .7rem; }
   .hero .btn-row .btn { width: 100%; }
   .hero .join-note { font-size: .88rem; }
-  .hero-bust { width: 84px; margin-top: .5rem; }
+
+  /* Home: the drawing stands next to the introduction */
+  .hero .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(88px, 30vw, 150px); column-gap: .6rem; align-content: start; }
+  .hero .hero-grid > div:first-child { display: contents; }
+  .hero .hero-grid > div:first-child > * { grid-column: 1 / -1; }
+  .hero .hero-grid > div:first-child > .lede { grid-column: 1; grid-row: 2; font-size: 1rem; }
+  .hero .hero-grid > .hero-bust { grid-column: 2; grid-row: 2; align-self: center; width: 100%; margin: 0; }
 
   /* Home: only the newest announcement (and any pinned one); the rest are on Duyurular */
   section[aria-labelledby="latest"] .cards-grid > .card:nth-child(n+2):not(.pinned) { display: none; }
@@ -109,12 +132,4 @@ details.m-fold:not(.th-theme):not(.book-detail) { border: 2px solid var(--plum);
   .dl-previews { display: flex; overflow-x: auto; gap: .9rem; padding: 0 6px 10px 0; scroll-snap-type: x mandatory; }
   .dl-pv { flex: 0 0 68%; scroll-snap-align: start; }
   .dl-tabs { grid-template-columns: 1fr 1fr; gap: .55rem; }
-
-  /* Home: the current book's description uses the full card width */
-  .now-reading { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: .2rem 1rem; align-items: start; }
-  .now-reading > .cover { --w: 96px; grid-column: 1; grid-row: 1 / span 4; }
-  .now-reading > div:last-child { display: contents; }
-  .now-reading > div:last-child > * { grid-column: 2; }
-  .now-reading > div:last-child > p.muted, .now-reading > div:last-child > .btn-row, .now-reading > div:last-child > .card-hint { grid-column: 1 / -1; }
-  .now-reading > div:last-child > p.muted { margin-top: .6rem; }
 }
