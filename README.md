@@ -96,6 +96,8 @@ The repo is public, so upload a card only when its month comes.
 - **Palette:** text `#2F323A`, sand `#F7DBA7`, pink `#F7ACCF`, plum `#77567A`, red `#FF0035`. Red is only used for accents, because red text on this background is too faint to read comfortably.
 - **Fonts:** Baloo 2 and Nunito are included in `assets/fonts/` (SIL Open Font License, licenses alongside), so nothing is loaded from outside.
 
+**Phones and tablets.** Screens narrower than 900 px also load `assets/mobile.css` and `assets/mobile.js` (compact layout, page shortcuts, back-to-top button, sections that open and close). The laptop layout and printing do not use them. After changing either file, bump its `?v=` number in the `.html` files too.
+
 ## Things to know
 
 - **No accounts or private areas.** Anyone with the link can read the site, so keep phone numbers and addresses out of posts. The WhatsApp group link is public if you leave it in `club.json`; the approval setting is what protects the group.

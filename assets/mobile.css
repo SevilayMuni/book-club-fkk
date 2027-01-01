@@ -1,0 +1,120 @@
+/* Phones and tablets only. The HTML files load this with media="screen and (max-width: 899px)",
+   so the laptop layout and printing stay as style.css has them. Used together with mobile.js. */
+
+/* ───────── Phones and upright tablets (up to 899px) ───────── */
+
+/* Fingers need bigger targets than a mouse pointer */
+.btn-small, .chip, #site-header nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.section-head a { display: inline-block; padding: .6rem 0; }
+
+.lede, .hero .lede { font-size: 1.08rem; line-height: 1.55; }
+main { padding-bottom: 2.5rem; }
+h2 { font-size: 1.5rem; margin-top: 2rem; }
+.section-head h2 { margin-top: 2rem; }
+
+/* "On this page" shortcuts: one row that slides sideways */
+.m-toc { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 2px .6rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.m-toc::-webkit-scrollbar { display: none; }
+main > .m-toc { margin-top: 1rem; }
+.m-toc button { flex: none; min-height: 44px; padding: .25rem .9rem; border: 2px solid var(--plum); border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .98rem var(--display); cursor: pointer; }
+#app h2, #app .m-fold { scroll-margin-top: 96px; }
+
+/* Back to top */
+.m-top { position: fixed; left: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 9; width: 46px; height: 46px; border: 2.5px solid var(--plum); border-radius: 50%; background: var(--paper); color: var(--plum); font: 800 1.3rem/1 var(--display); box-shadow: 3px 3px 0 rgb(119 86 122 / .3); cursor: pointer; }
+.m-top[hidden] { display: none; }
+
+/* Home: shorter bookshelf */
+.library { gap: 1rem; padding: .9rem .8rem 3rem; }
+.books { padding-top: 24px; }
+.spine { height: calc(var(--height) * .72 + var(--up, 0px)); }
+.spine-slot { height: calc(var(--height) * .72); }
+.spine::before, .spine-slot::before { margin-top: 10px; }
+.spine::after, .spine-slot::after { margin-bottom: 10px; }
+.spine-title { font-size: 1.05rem; max-height: calc(var(--height) * .72 - 62px); }
+.spine-slot > span:first-child { font-size: 1.15rem; }
+.window-body { min-height: 0; padding: 1rem; }
+
+/* Temalar: compact headers; the numbered shortcut list repeats the stops below it */
+.th-theme { margin-top: 1.25rem; }
+.th-sky { min-height: 0; padding-bottom: 4.2rem; }
+.th-sky h2 { font-size: 1.45rem; }
+.th-sun { width: 76px; height: 76px; }
+.th-path { display: none; }
+
+/* Sections that open and close (added by mobile.js) */
+.m-fold { margin-top: 1rem; }
+details.m-fold:not(.th-theme):not(.book-detail) { border: 2px solid var(--plum); border-radius: 14px; background: var(--paper); padding: 0 .9rem; }
+.m-fold > summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; list-style: none; }
+.m-fold > summary::-webkit-details-marker { display: none; }
+.m-fold > summary::after { content: "+"; font: 800 1.5rem var(--display); color: var(--plum); }
+.m-fold[open] > summary::after { content: "−"; }
+.m-fold > summary h2, .two-up section .m-fold > summary h2, .dl .m-fold > summary h2 { margin: 0; padding: 0; background: none; font-size: 1.15rem; }
+.m-fold[open] { padding-bottom: .75rem; }
+.two-up section > h2 { margin-top: 2rem; }
+
+/* Okuma falı: a small button instead of a card lying over the text */
+.fal-peek { width: auto; min-height: 44px; right: 10px; animation: none; transform: none; justify-content: center; }
+.fal-peek img { display: none; }
+.fal-peek span { margin: 0; font-size: .82rem; padding: .55rem .8rem; box-shadow: 0 4px 10px rgb(43 24 48 / .3); }
+
+/* ───────── Upright tablets (681–899px): the menu stays visible ───────── */
+@media (min-width: 681px) {
+  #site-header nav a { padding-inline: .5rem; font-size: .95rem; }
+  /* two announcements side by side, no lonely third card (a pinned one always shows) */
+  section[aria-labelledby="latest"] .cards-grid > .card:nth-child(n+3):not(.pinned) { display: none; }
+}
+
+/* ───────── Phones (up to 680px) ───────── */
+@media (max-width: 680px) {
+  /* Menu: an even two-column grid */
+  #site-header .bar { padding: .65rem 0 .55rem; }
+  #site-header .bar nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  #site-header .bar nav li { grid-column: auto; }
+  #site-header .bar nav a { width: 100%; }
+
+  /* Home: hero */
+  .hero { padding: 1.1rem 0 1.75rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero .lede { margin-bottom: .9rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; font-size: .95rem; margin-bottom: .5rem; }
+  .facts li { align-items: flex-start; }
+  .hero .btn-row { flex-direction: column; gap: .7rem; }
+  .hero .btn-row .btn { width: 100%; }
+  .hero .join-note { font-size: .88rem; }
+  .hero-bust { width: 84px; margin-top: .5rem; }
+
+  /* Home: only the newest announcement (and any pinned one); the rest are on Duyurular */
+  section[aria-labelledby="latest"] .cards-grid > .card:nth-child(n+2):not(.pinned) { display: none; }
+  .tiles { gap: .7rem; }
+  .tile { text-align: left; padding: .75rem 1rem; }
+
+  /* Jump menus (Kitaplar, Temalar): two columns instead of a tall stack */
+  .jump ul { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .jump a { height: 100%; padding: .45rem .7rem; }
+  .jump-title { font-size: .95rem; }
+
+  /* Books: cover beside the title, not above it */
+  .book-detail .book-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: .2rem 1rem; align-items: start; }
+  .book-head > .cover { --w: 88px; grid-column: 1; grid-row: 1 / span 5; }
+  .book-head > div:last-child { display: contents; }
+  .book-head > div:last-child > * { grid-column: 2; }
+  .book-head > div:last-child > p:not([class]), .book-head > div:last-child > .bk-toggle { grid-column: 1 / -1; }
+  .book-head > div:last-child > p:not([class]) { margin-top: .6rem; }
+  .book-head > div:last-child > .bk-toggle { justify-self: start; }
+  .book-head h3 { font-size: 1.3rem; }
+
+  /* Dijital Kitaplık: swipe through the previews */
+  .dl-shelf { display: none; }
+  .dl-body { padding: 1rem .85rem; }
+  .dl-previews { display: flex; overflow-x: auto; gap: .9rem; padding: 0 6px 10px 0; scroll-snap-type: x mandatory; }
+  .dl-pv { flex: 0 0 68%; scroll-snap-align: start; }
+  .dl-tabs { grid-template-columns: 1fr 1fr; gap: .55rem; }
+
+  /* Home: the current book's description uses the full card width */
+  .now-reading { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: .2rem 1rem; align-items: start; }
+  .now-reading > .cover { --w: 96px; grid-column: 1; grid-row: 1 / span 4; }
+  .now-reading > div:last-child { display: contents; }
+  .now-reading > div:last-child > * { grid-column: 2; }
+  .now-reading > div:last-child > p.muted, .now-reading > div:last-child > .btn-row, .now-reading > div:last-child > .card-hint { grid-column: 1 / -1; }
+  .now-reading > div:last-child > p.muted { margin-top: .6rem; }
+}
