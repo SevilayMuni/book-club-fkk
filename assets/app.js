@@ -383,8 +383,11 @@
     $('#site-header').innerHTML = `
       <div class="wrap bar">
         <a class="brand" href="index.html">${club.shortName ? `<span class="brand-mark" aria-hidden="true">${esc(club.shortName)}</span>` : ''}<span>${esc(club.name)}</span></a>
-        <nav aria-label="Ana menü"><ul>${nav}</ul></nav>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <nav id="ana-menu" aria-label="Ana menü"><ul>${nav}</ul></nav>
       </div>`;
+    const menuBtn = $('#site-header .menu-btn');
+    menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', String($('#site-header .bar').classList.toggle('open'))));
     const mail = club.contactEmail ? safeUrl('mailto:' + club.contactEmail) : '';
     $('#site-footer').innerHTML = `<span class="silver-night" aria-hidden="true"></span>${club.tagline ? `<p class="wrap foot-motto">${esc(club.tagline)}</p>` : ''}<div class="wrap foot">
       <p><strong>${esc(club.name)}</strong> · ${new Date().getFullYear()}</p>
@@ -497,6 +500,7 @@
         </div><img class="hero-bust" src="assets/img/bust-2.svg" width="600" height="826" alt="Gülümseyen, yuvarlak gözlüklü, inci kolyeli, topuzuna kalem takmış bir büst; önünde kapağında FKK yazan açık bir kitap">
       </div></section>
       <section class="wrap ${State.polls.length || State.upcoming.length ? 'grid-2' : 'stack'}" aria-label="Bu ay">${featureCard}${meetingColumn()}</section>
+      ${falCard(d.cards)}
       ${shelfHTML(shelf, picked, safeUrl(club.suggestBookLink))}
       <section class="wrap" aria-labelledby="latest">
         <div class="section-head"><h2 id="latest">Son duyurular</h2><a href="updates.html">Tüm duyurular →</a></div>
@@ -1512,6 +1516,46 @@
     $('#copy-json').addEventListener('click', () => copyText(out.textContent));
   }
 
+  /* ---------- okuma falı ---------- */
+  /* One card per month. data/cards.json holds only released cards: the repo is public,
+     so never commit a card before its month. No card for this month = nothing is shown. */
+  const FAL_BACK = 'assets/img/cards/arka.svg';
+  function falCard(data) {
+    if (!data) return '';
+    const now = todayInTz(State.tz).slice(0, 7);
+    const c = (data.cards || []).find((x) => x.month === now);
+    if (!c) return '';
+    const m = new Date(now + '-15T12:00:00Z').toLocaleDateString(LOCALE, { month: 'long', timeZone: 'UTC' });
+    return `<button type="button" class="fal-peek" aria-haspopup="dialog" aria-label="${esc(m)} falına bak">
+        <img src="${FAL_BACK}" width="300" height="480" alt=""><span>Falına bak</span></button>
+      <dialog class="fal-dialog" aria-label="${esc(m)} okuma falı">
+        <p class="fal-baslik">${esc(m)} falın</p>
+        <div class="fal-kapali">
+          <button type="button" class="fal-cevir" aria-label="Kartı çevir"><img src="${FAL_BACK}" width="300" height="480" alt=""></button>
+          <p>Karta dokun, falın açılsın.</p>
+        </div>
+        <div class="fal-acik" aria-live="polite" hidden><div class="fal-kart"><div class="fal-cerceve">
+          <p class="fal-num">${esc(c.num)}</p>
+          <img src="${esc(c.art)}" width="440" height="300" alt="${esc(c.alt)}">
+          <p class="fal-ad">${esc(c.name)}</p>
+          <p class="fal-soru">${esc(c.question)}</p>
+          ${c.hint ? `<p class="fal-ipucu">${esc(c.hint)}</p>` : ''}
+          <p class="fal-alt">Kehanet yok, soru var.</p>
+        </div></div></div>
+        <button type="button" class="fal-kapat">Kapat</button>
+      </dialog>`;
+  }
+  document.addEventListener('click', (e) => {
+    const dialog = document.querySelector('.fal-dialog');
+    if (!dialog) return;
+    if (e.target.closest('.fal-peek')) dialog.showModal();
+    else if (e.target.closest('.fal-cevir')) {
+      dialog.querySelector('.fal-kapali').hidden = true;
+      dialog.querySelector('.fal-acik').hidden = false;
+      dialog.querySelector('.fal-kapat').focus();
+    } else if (e.target.closest('.fal-kapat') || e.target === dialog) dialog.close();
+  });
+
   /* ---------- global interactions ---------- */
   let toastTimer;
   function toast(msg) {
@@ -1579,6 +1623,7 @@
       const data = { club, books, updates: Array.isArray(updates) ? updates : [] };
       /* loaded only where it is used, so a typo in it cannot break the other pages */
       if (page === 'themes') data.themes = await loadJSON('data/themes.json');
+      if (page === 'home') data.cards = await loadJSON('data/cards.json').catch(() => null);
       ({ home: pageHome, updates: pageUpdates, books: pageBooks, themes: pageThemes, library: pageLibrary, start: pageStart, admin: pageAdmin }[page] || pageHome)(data);
     } catch (err) {
       console.error(err);

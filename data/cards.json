@@ -1,0 +1,14 @@
+{
+  "year": 2027,
+  "cards": [
+    {
+      "month": "2027-01",
+      "name": "Anlatıcı",
+      "question": "Anlatıcıya güvenebilir misin?",
+      "hint": "Anlatıcının birbiriyle çelişen iki sözünü bul.",
+      "art": "assets/img/cards/ocak.svg",
+      "alt": "Maske",
+      "num": "I"
+    }
+  ]
+}
